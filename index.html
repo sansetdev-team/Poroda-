@@ -114,6 +114,17 @@ section{position:relative}
 @keyframes stitch{0%{clip-path:inset(0 0 100% 0)}100%{clip-path:inset(0 0 0 0)}}
 .glare{display:none;position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.16),transparent 45%);mix-blend-mode:screen}
 @keyframes sway{0%,100%{transform:rotateY(-9deg) rotateX(3deg)}50%{transform:rotateY(9deg) rotateX(-2deg)}}
+.bsearch{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);margin-bottom:14px;cursor:text;transition:box-shadow .2s}
+.bsearch:focus-within{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bsearch svg{width:20px;height:20px;color:var(--ink2);flex:none}
+.bsearch input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font-size:16px}
+.bsearch input::-webkit-search-cancel-button{display:none}
+.bsearch button{width:30px;height:30px;font-size:13px;color:var(--ink2);display:none}
+.bsearch.has button{display:block}
+.bnone{padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bnone b{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.bnone p{font-size:15px;color:var(--ink2);margin:6px 0 16px;line-height:1.45}
+.breed-btn mark{background:none;color:var(--red)}
 .breed-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .breed-btn{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);text-align:left;font-size:21px;font-weight:500;letter-spacing:-.02em;transition:color .2s,padding .3s var(--ease)}
 .breed-btn .th{width:52px;height:52px;flex:none;background:#000;overflow:hidden}
@@ -453,7 +464,9 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
           </div>
         </div>
         <div class="rv d1">
+          <label class="bsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bq" type="search" placeholder="Найти породу — например, йорк" autocomplete="off" enterkeyhint="search" aria-label="Поиск породы"><button type="button" id="bqClear" aria-label="Очистить">✕</button></label>
           <div class="breed-list" id="breedList"></div>
+          <div class="bnone" id="bnone" hidden><b>Такой породы пока нет в коллекции</b><p>Пришлите фото своей собаки — оцифруем портрет и вышьем его на футболке.</p><a class="btn" id="bnoneBtn" target="_blank" rel="noopener">Заказать свою породу</a></div>
           <div class="opts">
             <div class="lbl">Размер</div>
             <div class="sizes" id="sizes"></div>
@@ -601,7 +614,7 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
 
 <script>
 /* DEFAULT DATA (copy of data.json, used if data.json can't be loaded) */
-window.DEFAULT_DATA = {"hero": {"eyebrow": "Вышивка пород на футболках", "title": "Порода — это про людей и их собак.", "subtitle": "Выберите свою породу и носите её с собой.", "tagline": "Своя порода. Своя история."}, "zoom": {"title": "Каждый стежок — характер.", "text": "Портрет собаки вышивается нитью по оцифрованному эскизу. Плотная гладь, красная рамка, чёрная оверсайз-футболка.", "image": "img/hero_shirt.jpg"}, "emotional": "Не обязательно, чтобы собака жила с вами сейчас. Это может быть собака, о которой вы мечтаете. Собака из детства. Пёс близкого человека. Или просто та порода, которая всегда вам нравилась. У каждой вышивки может быть своя причина. Иногда это любовь. Иногда память. Иногда мечта. Но почти всегда — это способ носить рядом того, кто для вас важен.", "constructor": {"title": "Выберите свою породу", "caption": "Ту, что живёт рядом. Ту, о которой мечтаете. Ту, которую помните.", "hint": "Нажмите на породу — и она появится на футболке", "sizes": "S, M, L, XL, XXL", "price": ""}, "breeds": [{"id": "yorkie", "name": "Йоркширский терьер", "image": "img/yorkie_hd.jpg", "visible": true}, {"id": "spitz", "name": "Шпиц", "image": "img/spitz_hd.jpg", "visible": true}, {"id": "bullterrier", "name": "Бультерьер", "image": "img/bullterrier_hd.jpg", "visible": true}, {"id": "canecorso", "name": "Кане-корсо", "image": "img/canecorso_hd.jpg", "visible": true}], "custom": {"title": "Вышивка вашего питомца", "text": "Пришлите фото своей собаки — оцифруем портрет, добавим кличку и вышьем на футболке."}, "keychain": {"title": "Лапка в каждом конверте.", "text": "Брелок на чёрном кольце-тросике мы кладём в конверт с футболкой каждому покупателю. Бывают чёрные, прозрачные и красные."}, "bowls": {"enabled": true, "badge": "Скоро", "title": "Именные миски для собак.", "text": "Миска под заказ с кличкой вашей собаки и несколькими цветами на выбор.", "images": ["img/bowl1.jpg", "img/bowl2.jpg", "img/bowl3.jpg", "img/bowl4.jpg"]}, "about": {"title": "Мы — Макс и Саня.", "text": "Вместе мы создаём «Породу» — бренд про людей и их собак. Макс отвечает за визуальную часть: съёмки, дизайн и контент. Саня оцифровывает дизайны, настраивает вышивку и отвечает за техническую сторону производства.", "story": "Всё началось с добермана Мо. Он прожил с нами всего пять лет, но успел стать настоящей частью нашей жизни. Наверное, если бы не он, «Породы» не было бы. Поэтому для нас вышивка — это не просто изображение собаки на футболке. Это память, любовь, мечта или история, которую хочется показать."}, "finale": {"title": "У каждой собаки есть своё место в жизни человека.", "sub": "Носи тех, кого любишь."}, "socials": {"instagram": "https://www.instagram.com/poroda.emb/", "vk": "https://vk.ru/poroda_emb", "telegram": "https://t.me/poroda_emb", "orderTg": "https://t.me/MaksimGunt", "customTg": "https://t.me/whitevoronin"}, "admin": {"passHash": "d1319b27b8c2dce05b34de58953eb20e56bd101745de5ab536bf9433b3d0116b"}, "process": {"title": "От эскиза до футболки.", "steps": [{"label": "Эскиз", "title": "Портрет породы", "text": "Рисуем характер собаки: взгляд, шерсть, посадку."}, {"label": "Оцифровка", "title": "Каждый стежок — в программе", "text": "Саня оцифровывает дизайн и настраивает вышивку."}, {"label": "Вышивка", "title": "Плотная гладь", "text": "Портрет и красная рамка вышиваются нитью."}, {"label": "Футболка", "title": "Готово к носке", "text": "Чёрная оверсайз-футболка и брелок-лапка в конверте."}]}};
+window.DEFAULT_DATA = {"hero": {"eyebrow": "Вышивка пород на футболках", "title": "Порода — это про людей и их собак.", "subtitle": "Выберите свою породу и носите её с собой.", "tagline": "Своя порода. Своя история."}, "zoom": {"title": "Каждый стежок — характер.", "text": "Портрет собаки вышивается нитью по оцифрованному эскизу. Плотная гладь, красная рамка, чёрная оверсайз-футболка.", "image": "img/hero_shirt.jpg"}, "emotional": "Не обязательно, чтобы собака жила с вами сейчас. Это может быть собака, о которой вы мечтаете. Собака из детства. Пёс близкого человека. Или просто та порода, которая всегда вам нравилась. У каждой вышивки может быть своя причина. Иногда это любовь. Иногда память. Иногда мечта. Но почти всегда — это способ носить рядом того, кто для вас важен.", "constructor": {"title": "Выберите свою породу", "caption": "Ту, что живёт рядом. Ту, о которой мечтаете. Ту, которую помните.", "hint": "Найдите свою породу или нажмите на неё — и она появится на футболке", "sizes": "S, M, L, XL, XXL", "price": ""}, "breeds": [{"id": "yorkie", "name": "Йоркширский терьер", "image": "img/yorkie_hd.jpg", "visible": true, "aliases": "йорк, йорки, йоркшир, йоркширский, yorkie, yorkshire terrier, york"}, {"id": "spitz", "name": "Шпиц", "image": "img/spitz_hd.jpg", "visible": true, "aliases": "померанский шпиц, померан, немецкий шпиц, pomeranian, spitz, шпицик"}, {"id": "bullterrier", "name": "Бультерьер", "image": "img/bullterrier_hd.jpg", "visible": true, "aliases": "бультер, булик, бультерьер, bull terrier, bullterrier, английский бультерьер"}, {"id": "canecorso", "name": "Кане-корсо", "image": "img/canecorso_hd.jpg", "visible": true, "aliases": "кане корсо, корсо, cane corso, corso, итальянский мастиф"}], "custom": {"title": "Вышивка вашего питомца", "text": "Пришлите фото своей собаки — оцифруем портрет, добавим кличку и вышьем на футболке."}, "keychain": {"title": "Лапка в каждом конверте.", "text": "Брелок на чёрном кольце-тросике мы кладём в конверт с футболкой каждому покупателю. Бывают чёрные, прозрачные и красные."}, "bowls": {"enabled": true, "badge": "Скоро", "title": "Именные миски для собак.", "text": "Миска под заказ с кличкой вашей собаки и несколькими цветами на выбор.", "images": ["img/bowl1.jpg", "img/bowl2.jpg", "img/bowl3.jpg", "img/bowl4.jpg"]}, "about": {"title": "Мы — Макс и Саня.", "text": "Вместе мы создаём «Породу» — бренд про людей и их собак. Макс отвечает за визуальную часть: съёмки, дизайн и контент. Саня оцифровывает дизайны, настраивает вышивку и отвечает за техническую сторону производства.", "story": "Всё началось с добермана Мо. Он прожил с нами всего пять лет, но успел стать настоящей частью нашей жизни. Наверное, если бы не он, «Породы» не было бы. Поэтому для нас вышивка — это не просто изображение собаки на футболке. Это память, любовь, мечта или история, которую хочется показать."}, "finale": {"title": "У каждой собаки есть своё место в жизни человека.", "sub": "Носи тех, кого любишь."}, "socials": {"instagram": "https://www.instagram.com/poroda.emb/", "vk": "https://vk.ru/poroda_emb", "telegram": "https://t.me/poroda_emb", "orderTg": "https://t.me/MaksimGunt", "customTg": "https://t.me/whitevoronin"}, "admin": {"passHash": "d1319b27b8c2dce05b34de58953eb20e56bd101745de5ab536bf9433b3d0116b"}, "process": {"title": "От эскиза до футболки.", "steps": [{"label": "Эскиз", "title": "Портрет породы", "text": "Рисуем характер собаки: взгляд, шерсть, посадку."}, {"label": "Оцифровка", "title": "Каждый стежок — в программе", "text": "Саня оцифровывает дизайн и настраивает вышивку."}, {"label": "Вышивка", "title": "Плотная гладь", "text": "Портрет и красная рамка вышиваются нитью."}, {"label": "Футболка", "title": "Готово к носке", "text": "Чёрная оверсайз-футболка и брелок-лапка в конверте."}]}};
 </script>
 
 <script>
@@ -636,7 +649,8 @@ function render(){
   (D.emotional||'').split(/\s+/).filter(Boolean).forEach(t=>{const s=document.createElement('span');s.textContent=t+' ';if(/любовь|память|мечта|важен/i.test(t))s.classList.add('r');w.appendChild(s)});
   // breeds
   const vb=visibleBreeds(); if(state.breed>=vb.length) state.breed=0;
-  $('#breedList').innerHTML=vb.map((b,i)=>`<button class="breed-btn${i===state.breed?' on':''}" data-i="${i}"><span class="th"><img src="${esc(b.image)}" alt=""></span>${esc(b.name)}<span class="ix">${String(i+1).padStart(2,'0')}</span></button>`).join('');
+  $('#breedList').innerHTML=vb.map((b,i)=>`<button class="breed-btn${i===state.breed?' on':''}" data-i="${i}"><span class="th"><img src="${esc(b.image)}" alt=""></span><span class="nm">${esc(b.name)}</span><span class="ix">${String(i+1).padStart(2,'0')}</span></button>`).join('');
+  $('#bnoneBtn').href=D.socials.customTg||'#'; filterBreeds();
   $$('.breed-btn').forEach(b=>b.onclick=()=>pickBreed(+b.dataset.i));
   const sizes=(D.constructor.sizes||'').split(',').map(s=>s.trim()).filter(Boolean);
   if(!sizes.includes(state.size)) state.size=sizes[Math.min(2,sizes.length-1)]||null;
@@ -655,6 +669,25 @@ function render(){
   [['#orderTg',S.orderTg],['#orderIg',S.instagram],['#orderVk',S.vk],['#fIg',S.instagram],['#fVk',S.vk],['#fTg',S.telegram],['#fOrder',S.orderTg],['#fCustom',S.customTg],['#customBtn',S.customTg]].forEach(([q,h])=>{$(q).href=h||'#'});
   observe();
 }
+/* ---------- breed search ---------- */
+const norm=t=>String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,'');
+function filterBreeds(){
+  const raw=$('#bq').value, q=norm(raw); const vb=visibleBreeds(); let shown=[];
+  $('.bsearch').classList.toggle('has',!!raw);
+  $$('.breed-btn').forEach(btn=>{
+    const b=vb[+btn.dataset.i]; const hay=[b.name,...String(b.aliases||'').split(',')].map(norm);
+    const ok=!q||hay.some(h=>h.includes(q)); btn.style.display=ok?'':'none'; if(ok)shown.push(+btn.dataset.i);
+    const nm=btn.querySelector('.nm'); const name=b.name;
+    if(q&&raw.trim()){const i=name.toLowerCase().replace(/ё/g,'е').indexOf(raw.trim().toLowerCase().replace(/ё/g,'е'));
+      nm.innerHTML=i<0?esc(name):esc(name.slice(0,i))+'<mark>'+esc(name.slice(i,i+raw.trim().length))+'</mark>'+esc(name.slice(i+raw.trim().length))}
+    else nm.textContent=name;
+  });
+  $('#bnone').hidden=shown.length>0;
+  return shown;
+}
+$('#bq').addEventListener('input',()=>{const s=filterBreeds(); if(s.length===1&&s[0]!==state.breed) pickBreed(s[0])});
+$('#bq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const s=filterBreeds();if(s.length){pickBreed(s[0]);e.target.blur()}}});
+$('#bqClear').onclick=()=>{$('#bq').value='';filterBreeds();$('#bq').focus()};
 function setEmb(anim=true){
   const b=visibleBreeds()[state.breed]; const e=$('#emb'), im=$('#embImg');
   if(!b){im.removeAttribute('src');return}
@@ -804,7 +837,7 @@ function admRender(){
   if(A.tab==='breeds'){
     h=`<p class="note" style="margin-bottom:16px">Фото вышивки лучше загружать вертикальным, на чёрном фоне — чёрный фон «растворяется» на футболке в конструкторе.</p>`+
     D.breeds.map((b,i)=>`<div class="br-item"><div class="pv"><img src="${esc(b.image)}"><input type="file" accept="image/*" data-img="${i}"></div>
-      <div>${F(`breeds.${i}.name`,'Название породы')}<label class="chk"><input type="checkbox" data-vis="${i}" ${b.visible!==false?'checked':''}> Показывать на сайте</label></div>
+      <div>${F(`breeds.${i}.name`,'Название породы')}${F(`breeds.${i}.aliases`,'Другие названия для поиска (через запятую)','input','йорк, yorkie')}<label class="chk"><input type="checkbox" data-vis="${i}" ${b.visible!==false?'checked':''}> Показывать на сайте</label></div>
       <div class="br-tools"><button class="ico" data-up="${i}" title="Выше">↑</button><button class="ico" data-dn="${i}" title="Ниже">↓</button><button class="ico del" data-del="${i}" title="Удалить">✕</button></div></div>`).join('')+
     `<label class="btn" style="margin-top:8px">+ Добавить породу<input type="file" accept="image/*" id="addBreed" hidden></label>`;
   }

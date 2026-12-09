@@ -14,7 +14,7 @@
   "constructor": {
     "title": "Выберите свою породу",
     "caption": "Ту, что живёт рядом. Ту, о которой мечтаете. Ту, которую помните.",
-    "hint": "Нажмите на породу — и она появится на футболке",
+    "hint": "Найдите свою породу или нажмите на неё — и она появится на футболке",
     "sizes": "S, M, L, XL, XXL",
     "price": ""
   },
@@ -23,25 +23,29 @@
       "id": "yorkie",
       "name": "Йоркширский терьер",
       "image": "img/yorkie_hd.jpg",
-      "visible": true
+      "visible": true,
+      "aliases": "йорк, йорки, йоркшир, йоркширский, yorkie, yorkshire terrier, york"
     },
     {
       "id": "spitz",
       "name": "Шпиц",
       "image": "img/spitz_hd.jpg",
-      "visible": true
+      "visible": true,
+      "aliases": "померанский шпиц, померан, немецкий шпиц, pomeranian, spitz, шпицик"
     },
     {
       "id": "bullterrier",
       "name": "Бультерьер",
       "image": "img/bullterrier_hd.jpg",
-      "visible": true
+      "visible": true,
+      "aliases": "бультер, булик, бультерьер, bull terrier, bullterrier, английский бультерьер"
     },
     {
       "id": "canecorso",
       "name": "Кане-корсо",
       "image": "img/canecorso_hd.jpg",
-      "visible": true
+      "visible": true,
+      "aliases": "кане корсо, корсо, cane corso, corso, итальянский мастиф"
     }
   ],
   "custom": {
