@@ -240,7 +240,9 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
 .j-layer{position:absolute;inset:0;will-change:transform,opacity;transform-origin:50% 45%;backface-visibility:hidden}
 .j-hero{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(9svh + 52px + env(safe-area-inset-top));background:radial-gradient(80% 55% at 50% 40%,#2a0607 0%,#000 70%)}
 .j-mirror{position:relative;width:100%;display:flex;justify-content:center;-webkit-box-reflect:below -2px linear-gradient(transparent 55%,rgba(255,255,255,.28))}
-.j-word{font-weight:800;font-size:clamp(90px,23vw,250px);letter-spacing:-.06em;line-height:.8;color:#fff;padding:0 .04em .14em;user-select:none;text-shadow:0 0.0085em 0 #D0121B,0 0.0170em 0 #C71119,0 0.0255em 0 #BE1018,0 0.0340em 0 #B50F16,0 0.0425em 0 #AC0E15,0 0.0510em 0 #A40D14,0 0.0595em 0 #9B0C12,0 0.0680em 0 #920B11,0 0.0765em 0 #890A0F,0 0.0850em 0 #81090E,0 0.0935em 0 #78080D,0 0.1020em 0 #6F070B,0 0.1105em 0 #66060A,0 0.1190em 0 #5E0509,0 .14em .06em rgba(0,0,0,.55),0 .24em .32em rgba(208,18,27,.35);transform:perspective(900px) rotateX(14deg);transform-origin:50% 100%}
+.j-word{position:relative;font-weight:800;font-size:clamp(90px,23vw,250px);letter-spacing:-.06em;line-height:.8;color:#8d9196;padding:0 .04em .14em;user-select:none;text-shadow:0 0.0085em 0 #A8A8AC,0 0.0170em 0 #9E9EA2,0 0.0255em 0 #949498,0 0.0340em 0 #8A8A8E,0 0.0425em 0 #808084,0 0.0510em 0 #76767A,0 0.0595em 0 #6C6C70,0 0.0680em 0 #626266,0 0.0765em 0 #58585C,0 0.0850em 0 #4E4E52,0 0.0935em 0 #444448,0 0.1020em 0 #3A3A3E,0 0.1105em 0 #303034,0 0.1190em 0 #26262A,0 .14em .06em rgba(0,0,0,.6),0 .24em .32em rgba(208,18,27,.28);transform:perspective(900px) rotateX(14deg);transform-origin:50% 100%}
+.j-word::after{content:attr(data-t);position:absolute;left:0;top:0;padding:0 .04em;text-shadow:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.95) 45%,transparent 60%) no-repeat,linear-gradient(180deg,#ffffff 0%,#eef0f2 20%,#a7acb2 44%,#f7f8f9 52%,#c9cdd1 68%,#7c8187 100%);background-size:250% 100%,100% 100%;background-position:150% 0,0 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:chrome 5s ease-in-out infinite}
+@keyframes chrome{0%,35%{background-position:150% 0,0 0}75%,100%{background-position:-60% 0,0 0}}
 .j-hero .stage{position:relative;width:100%;height:30svh;margin:-1svh 0 0;-webkit-box-reflect:below -4px linear-gradient(transparent 62%,rgba(255,255,255,.22));z-index:1}
 .j-hero .stage .fallback{width:auto;height:80%}
 .j-floor{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 35%,#000 80%);pointer-events:none}
@@ -409,7 +411,7 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
     <div class="j-pin">
       <div class="j-layer j-hero" id="jHero">
         <div class="j-mirror">
-          <div class="j-word" aria-hidden="true">PORODA</div>
+          <div class="j-word" aria-hidden="true" data-t="PORODA">PORODA</div>
         </div>
         <div class="stage nogl" id="stage">
           <canvas id="paw3d" aria-label="3D-лапа Poroda"></canvas>
