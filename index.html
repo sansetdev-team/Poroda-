@@ -141,7 +141,9 @@ section{position:relative}
 .size:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .size.on{background:var(--ink);color:#fff;box-shadow:none}
 .order-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;align-items:center}
-.ord{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.ord{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.ord-b{font:inherit;text-align:left;cursor:pointer;border:0}
+@media (max-width:520px){.ord-b:not(.main){flex-direction:column;align-items:flex-start;gap:8px;padding:12px}.ord-b:not(.main) b{font-size:14px}}
 .ord-b{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s,box-shadow .2s}
 .ord-b svg{width:24px;height:24px;flex:none}
 .ord-b span{display:flex;flex-direction:column;line-height:1.2;min-width:0}
@@ -304,6 +306,68 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
   .slant.s1 img,.slant.s2 img,.slant.s3 img{padding:26% 20% 32%}
   .slant .lab,.slant .tt{z-index:5}
 }
+
+
+/* ===== checkout ===== */
+.co{position:fixed;inset:0;z-index:250;visibility:hidden}
+.co.open{visibility:visible}
+.co-shade{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .35s}
+.co.open .co-shade{opacity:1}
+.co-panel{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s var(--ease)}
+.co.open .co-panel{transform:none}
+.co-head{display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 22px 16px;border-bottom:1px solid var(--line)}
+.co-head h2{font-size:22px;font-weight:600;letter-spacing:-.03em}
+.co-x{width:40px;height:40px;font-size:16px}
+.co-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 22px}
+.co-sec{padding:22px 0;border-bottom:1px solid var(--line)}
+.co-lbl{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.co-item{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.co-item img{width:64px;height:80px;object-fit:cover;background:#000;flex:none}
+.co-item b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.co-item span{font-size:13px;color:var(--ink2)}
+.co-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.co-f{margin-bottom:12px;min-width:0}
+.co-f label{display:block;font-size:13px;color:var(--ink2);margin-bottom:6px}
+.co-f input,.co-f select,.co-f textarea{width:100%;height:48px;border:1px solid var(--line);background:#fff;padding:0 14px;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+.co-f select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23666' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.co-f textarea{height:84px;padding:12px 14px;resize:vertical;line-height:1.4}
+.co-f input:focus,.co-f select:focus,.co-f textarea:focus{border-color:var(--ink)}
+.co-f.bad input,.co-f.bad select{border-color:var(--red);background:#fff6f6}
+.co-qty{display:flex;height:48px;border:1px solid var(--line)}
+.co-qty button{width:48px;font-size:20px}
+.co-qty input{flex:1;border:0!important;text-align:center;height:100%;padding:0;font-weight:600}
+.co-del{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.co-opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);cursor:pointer}
+.co-opt input{margin-top:3px;accent-color:var(--red);width:18px;height:18px;flex:none}
+.co-opt b{display:block;font-size:15px;font-weight:600}
+.co-opt small{display:block;font-size:13px;color:var(--ink2);margin-top:3px;line-height:1.35}
+.co-opt .pr{margin-left:auto;font-weight:600;white-space:nowrap;font-size:15px}
+.co-opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.co-line{display:flex;justify-content:space-between;font-size:15px;padding:5px 0;gap:12px}
+.co-line b{font-weight:500;white-space:nowrap}
+.co-line.tot{font-size:22px;font-weight:600;letter-spacing:-.02em;padding-top:12px}
+.co-line.tot b{font-weight:700}
+.co-ok{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink2);line-height:1.45;margin-top:16px;cursor:pointer}
+.co-ok input{width:18px;height:18px;accent-color:var(--red);flex:none;margin-top:1px}
+.co-ok a{color:var(--ink);text-decoration:underline}
+.co-ok.bad span{color:var(--red)}
+.co-err{color:var(--red);font-size:14px;margin-top:12px;min-height:1px}
+.co-foot{padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.co-pay{width:100%;height:56px;font-size:17px}
+.co-pay[disabled]{opacity:.6;pointer-events:none}
+.co-foot p{font-size:12px;color:var(--ink2);text-align:center;margin-top:8px}
+.co-done{position:fixed;inset:0;z-index:260;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:22px}
+.co-done[hidden]{display:none}
+.co-done-in{background:#fff;max-width:420px;width:100%;padding:36px 28px;text-align:center}
+.co-done-in svg{width:56px;height:56px;color:var(--red);margin:0 auto 14px;display:block}
+.co-done-in h2{font-size:26px;font-weight:600;letter-spacing:-.03em}
+.co-done-in p{color:var(--ink2);margin:10px 0 22px;line-height:1.5}
+body.co-lock{overflow:hidden}
+@media (max-width:520px){.co-row2{grid-template-columns:1fr}.co-row2 .co-f:has(#coSize),.co-row2 .co-f:has(.co-qty){}}
+.del-row{display:grid;grid-template-columns:1.4fr .6fr auto;gap:10px;align-items:end;background:#fff;border:1px solid var(--line);padding:14px;margin-bottom:10px}
+.del-row .fld{margin:0}
+.del-row .note{grid-column:1/-1}
+@media (max-width:760px){.del-row{grid-template-columns:1fr auto}.del-row .fld:first-child{grid-column:1/-1}}
 
 /* ============ ADMIN ============ */
 #admin{position:fixed;inset:0;z-index:300;background:#fff;display:none;font-size:14px}
@@ -478,7 +542,8 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
           <div class="order-row">
             <span class="price" id="price"></span>
             <div class="ord">
-              <a class="ord-b main" id="orderTg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1 .2 1.3l4.6 1.4 1.8 5.5c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.2-2.2 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.3-.5-1.8-1.1-1.9zM9.6 14.4l8.2-7.4-6.5 8.2-.3 3.3-1.4-4.1z" fill="currentColor"/></svg><span><b>Заказать в Telegram</b><small>Ответим и оформим заказ</small></span><i>→</i></a>
+              <button type="button" class="ord-b main" id="checkoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14"/><path d="M2.5 10h19M6 15h4"/></svg><span><b>Оформить заказ</b><small id="checkoutSub">Оплата картой или СБП через ЮKassa</small></span><i>→</i></button>
+              <a class="ord-b" id="orderTg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1 .2 1.3l4.6 1.4 1.8 5.5c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.2-2.2 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.3-.5-1.8-1.1-1.9zM9.6 14.4l8.2-7.4-6.5 8.2-.3 3.3-1.4-4.1z" fill="currentColor"/></svg><span><b>Telegram</b><small>Написать</small></span></a>
               <a class="ord-b" id="orderIg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span><b>Instagram</b><small>Директ</small></span></a>
               <a class="ord-b" id="orderVk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.8 17.5C6.6 17.5 3.1 13.3 3 6.3h3.1c.1 5.1 2.4 7.3 4.2 7.8V6.3h2.9v4.4c1.8-.2 3.7-2.2 4.3-4.4h2.9c-.5 2.7-2.5 4.7-3.9 5.5 1.4.7 3.7 2.4 4.5 5.6h-3.2c-.7-2.1-2.4-3.8-4.6-4v4h-.4z" fill="currentColor"/></svg><span><b>ВКонтакте</b><small>Сообщения</small></span></a>
             </div>
@@ -583,6 +648,53 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
 
 <div class="toast" id="toast"></div>
 
+<!-- ================= CHECKOUT ================= -->
+<div class="co" id="co" aria-hidden="true">
+  <div class="co-shade" data-close></div>
+  <form class="co-panel" id="coForm" novalidate>
+    <div class="co-head"><h2>Оформление заказа</h2><button type="button" class="co-x" data-close aria-label="Закрыть">✕</button></div>
+    <div class="co-body">
+      <section class="co-sec">
+        <div class="co-lbl">Ваш заказ</div>
+        <div class="co-item"><img id="coImg" alt=""><div><b id="coBreed"></b><span>Вышивка на чёрной оверсайз-футболке</span></div></div>
+        <div class="co-row2">
+          <div class="co-f"><label for="coSize">Размер</label><select id="coSize" name="size"></select></div>
+          <div class="co-f"><label>Количество</label><div class="co-qty"><button type="button" id="qMinus" aria-label="Меньше">−</button><input id="coQty" name="qty" value="1" inputmode="numeric" readonly><button type="button" id="qPlus" aria-label="Больше">+</button></div></div>
+        </div>
+      </section>
+      <section class="co-sec">
+        <div class="co-lbl">Получатель</div>
+        <div class="co-f"><label for="coName">Имя и фамилия *</label><input id="coName" name="name" autocomplete="name" required maxlength="80" placeholder="Иван Петров"></div>
+        <div class="co-row2">
+          <div class="co-f"><label for="coPhone">Телефон *</label><input id="coPhone" name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="+7 999 123-45-67"></div>
+          <div class="co-f"><label for="coEmail">Email для чека *</label><input id="coEmail" name="email" type="email" autocomplete="email" required maxlength="80" placeholder="mail@example.ru"></div>
+        </div>
+        <div class="co-f"><label for="coTg">Telegram для связи</label><input id="coTg" name="tg" maxlength="40" placeholder="@username"></div>
+      </section>
+      <section class="co-sec">
+        <div class="co-lbl">Доставка</div>
+        <div class="co-del" id="coDel"></div>
+        <div class="co-row2">
+          <div class="co-f"><label for="coCity">Город *</label><input id="coCity" name="city" autocomplete="address-level2" required maxlength="60" placeholder="Москва"></div>
+          <div class="co-f"><label for="coZip">Индекс</label><input id="coZip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="6" placeholder="101000"></div>
+        </div>
+        <div class="co-f"><label for="coAddr" id="coAddrLbl">Адрес или пункт выдачи *</label><input id="coAddr" name="address" autocomplete="street-address" required maxlength="160" placeholder="Улица, дом, квартира или адрес ПВЗ"></div>
+        <div class="co-f"><label for="coCom">Комментарий к заказу</label><textarea id="coCom" name="comment" maxlength="400" placeholder="Например, удобное время для звонка"></textarea></div>
+      </section>
+      <section class="co-sec co-sum">
+        <div class="co-line"><span id="coLineItem">Футболка</span><b id="coLineItemSum"></b></div>
+        <div class="co-line"><span>Доставка</span><b id="coLineDel"></b></div>
+        <div class="co-line tot"><span>Итого</span><b id="coTotal"></b></div>
+        <label class="co-ok"><input type="checkbox" id="coAgree" required><span id="coAgreeTxt"></span></label>
+        <div class="co-err" id="coErr" role="alert"></div>
+      </section>
+    </div>
+    <div class="co-foot"><button class="btn co-pay" id="coPay" type="submit">Перейти к оплате</button><p id="coFootNote">Вы перейдёте на защищённую страницу ЮKassa</p></div>
+  </form>
+</div>
+<div class="co-done" id="coDone" hidden><div class="co-done-in"><svg><use href="#paw"/></svg><h2 id="coDoneT">Спасибо за заказ!</h2><p id="coDoneP"></p><button class="btn" id="coDoneOk">Хорошо</button></div></div>
+
+
 <!-- ================= ADMIN ================= -->
 <div id="admin">
   <div class="adm-login" id="admLogin">
@@ -601,6 +713,7 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
     <button class="adm-tab" data-t="breeds">Породы</button>
     <button class="adm-tab" data-t="shop">Заказ и цена</button>
     <button class="adm-tab" data-t="extras">Миски и брелок</button>
+    <button class="adm-tab" data-t="pay">Оплата</button>
     <button class="adm-tab" data-t="contacts">Контакты</button>
     <button class="adm-tab" data-t="publish">Публикация</button>
     <div class="sp"></div>
@@ -618,7 +731,7 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
 
 <script>
 /* DEFAULT DATA (copy of data.json, used if data.json can't be loaded) */
-window.DEFAULT_DATA = {"hero": {"eyebrow": "Вышивка пород на футболках", "title": "Порода — это про людей и их собак.", "subtitle": "Выберите свою породу и носите её с собой.", "tagline": "Своя порода. Своя история."}, "zoom": {"title": "Каждый стежок — характер.", "text": "Портрет собаки вышивается нитью по оцифрованному эскизу. Плотная гладь, красная рамка, чёрная оверсайз-футболка.", "image": "img/hero_shirt.jpg"}, "emotional": "Не обязательно, чтобы собака жила с вами сейчас. Это может быть собака, о которой вы мечтаете. Собака из детства. Пёс близкого человека. Или просто та порода, которая всегда вам нравилась. У каждой вышивки может быть своя причина. Иногда это любовь. Иногда память. Иногда мечта. Но почти всегда — это способ носить рядом того, кто для вас важен.", "constructor": {"title": "Выберите свою породу", "caption": "Ту, что живёт рядом. Ту, о которой мечтаете. Ту, которую помните.", "hint": "Найдите свою породу или нажмите на неё — и она появится на футболке", "sizes": "S, M, L, XL, XXL", "price": ""}, "breeds": [{"id": "yorkie", "name": "Йоркширский терьер", "image": "img/yorkie_hd.jpg", "visible": true, "aliases": "йорк, йорки, йоркшир, йоркширский, yorkie, yorkshire terrier, york"}, {"id": "spitz", "name": "Шпиц", "image": "img/spitz_hd.jpg", "visible": true, "aliases": "померанский шпиц, померан, немецкий шпиц, pomeranian, spitz, шпицик"}, {"id": "bullterrier", "name": "Бультерьер", "image": "img/bullterrier_hd.jpg", "visible": true, "aliases": "бультер, булик, бультерьер, bull terrier, bullterrier, английский бультерьер"}, {"id": "canecorso", "name": "Кане-корсо", "image": "img/canecorso_hd.jpg", "visible": true, "aliases": "кане корсо, корсо, cane corso, corso, итальянский мастиф"}], "custom": {"title": "Вышивка вашего питомца", "text": "Пришлите фото своей собаки — оцифруем портрет, добавим кличку и вышьем на футболке."}, "keychain": {"title": "Лапка в каждом конверте.", "text": "Брелок на чёрном кольце-тросике мы кладём в конверт с футболкой каждому покупателю. Бывают чёрные, прозрачные и красные."}, "bowls": {"enabled": true, "badge": "Скоро", "title": "Именные миски для собак.", "text": "Миска под заказ с кличкой вашей собаки и несколькими цветами на выбор.", "images": ["img/bowl1.jpg", "img/bowl2.jpg", "img/bowl3.jpg", "img/bowl4.jpg"]}, "about": {"title": "Мы — Макс и Саня.", "text": "Вместе мы создаём «Породу» — бренд про людей и их собак. Макс отвечает за визуальную часть: съёмки, дизайн и контент. Саня оцифровывает дизайны, настраивает вышивку и отвечает за техническую сторону производства.", "story": "Всё началось с добермана Мо. Он прожил с нами всего пять лет, но успел стать настоящей частью нашей жизни. Наверное, если бы не он, «Породы» не было бы. Поэтому для нас вышивка — это не просто изображение собаки на футболке. Это память, любовь, мечта или история, которую хочется показать."}, "finale": {"title": "У каждой собаки есть своё место в жизни человека.", "sub": "Носи тех, кого любишь."}, "socials": {"instagram": "https://www.instagram.com/poroda.emb/", "vk": "https://vk.ru/poroda_emb", "telegram": "https://t.me/poroda_emb", "orderTg": "https://t.me/MaksimGunt", "customTg": "https://t.me/whitevoronin"}, "admin": {"passHash": "d1319b27b8c2dce05b34de58953eb20e56bd101745de5ab536bf9433b3d0116b"}, "process": {"title": "От эскиза до футболки.", "steps": [{"label": "Эскиз", "title": "Портрет породы", "text": "Рисуем характер собаки: взгляд, шерсть, посадку."}, {"label": "Оцифровка", "title": "Каждый стежок — в программе", "text": "Саня оцифровывает дизайн и настраивает вышивку."}, {"label": "Вышивка", "title": "Плотная гладь", "text": "Портрет и красная рамка вышиваются нитью."}, {"label": "Футболка", "title": "Готово к носке", "text": "Чёрная оверсайз-футболка и брелок-лапка в конверте."}]}};
+window.DEFAULT_DATA = {"hero": {"eyebrow": "Вышивка пород на футболках", "title": "Порода — это про людей и их собак.", "subtitle": "Выберите свою породу и носите её с собой.", "tagline": "Своя порода. Своя история."}, "zoom": {"title": "Каждый стежок — характер.", "text": "Портрет собаки вышивается нитью по оцифрованному эскизу. Плотная гладь, красная рамка, чёрная оверсайз-футболка.", "image": "img/hero_shirt.jpg"}, "emotional": "Не обязательно, чтобы собака жила с вами сейчас. Это может быть собака, о которой вы мечтаете. Собака из детства. Пёс близкого человека. Или просто та порода, которая всегда вам нравилась. У каждой вышивки может быть своя причина. Иногда это любовь. Иногда память. Иногда мечта. Но почти всегда — это способ носить рядом того, кто для вас важен.", "constructor": {"title": "Выберите свою породу", "caption": "Ту, что живёт рядом. Ту, о которой мечтаете. Ту, которую помните.", "hint": "Найдите свою породу или нажмите на неё — и она появится на футболке", "sizes": "S, M, L, XL, XXL", "price": ""}, "breeds": [{"id": "yorkie", "name": "Йоркширский терьер", "image": "img/yorkie_hd.jpg", "visible": true, "aliases": "йорк, йорки, йоркшир, йоркширский, yorkie, yorkshire terrier, york"}, {"id": "spitz", "name": "Шпиц", "image": "img/spitz_hd.jpg", "visible": true, "aliases": "померанский шпиц, померан, немецкий шпиц, pomeranian, spitz, шпицик"}, {"id": "bullterrier", "name": "Бультерьер", "image": "img/bullterrier_hd.jpg", "visible": true, "aliases": "бультер, булик, бультерьер, bull terrier, bullterrier, английский бультерьер"}, {"id": "canecorso", "name": "Кане-корсо", "image": "img/canecorso_hd.jpg", "visible": true, "aliases": "кане корсо, корсо, cane corso, corso, итальянский мастиф"}], "custom": {"title": "Вышивка вашего питомца", "text": "Пришлите фото своей собаки — оцифруем портрет, добавим кличку и вышьем на футболке."}, "keychain": {"title": "Лапка в каждом конверте.", "text": "Брелок на чёрном кольце-тросике мы кладём в конверт с футболкой каждому покупателю. Бывают чёрные, прозрачные и красные."}, "bowls": {"enabled": true, "badge": "Скоро", "title": "Именные миски для собак.", "text": "Миска под заказ с кличкой вашей собаки и несколькими цветами на выбор.", "images": ["img/bowl1.jpg", "img/bowl2.jpg", "img/bowl3.jpg", "img/bowl4.jpg"]}, "about": {"title": "Мы — Макс и Саня.", "text": "Вместе мы создаём «Породу» — бренд про людей и их собак. Макс отвечает за визуальную часть: съёмки, дизайн и контент. Саня оцифровывает дизайны, настраивает вышивку и отвечает за техническую сторону производства.", "story": "Всё началось с добермана Мо. Он прожил с нами всего пять лет, но успел стать настоящей частью нашей жизни. Наверное, если бы не он, «Породы» не было бы. Поэтому для нас вышивка — это не просто изображение собаки на футболке. Это память, любовь, мечта или история, которую хочется показать."}, "finale": {"title": "У каждой собаки есть своё место в жизни человека.", "sub": "Носи тех, кого любишь."}, "socials": {"instagram": "https://www.instagram.com/poroda.emb/", "vk": "https://vk.ru/poroda_emb", "telegram": "https://t.me/poroda_emb", "orderTg": "https://t.me/MaksimGunt", "customTg": "https://t.me/whitevoronin"}, "admin": {"passHash": "d1319b27b8c2dce05b34de58953eb20e56bd101745de5ab536bf9433b3d0116b"}, "process": {"title": "От эскиза до футболки.", "steps": [{"label": "Эскиз", "title": "Портрет породы", "text": "Рисуем характер собаки: взгляд, шерсть, посадку."}, {"label": "Оцифровка", "title": "Каждый стежок — в программе", "text": "Саня оцифровывает дизайн и настраивает вышивку."}, {"label": "Вышивка", "title": "Плотная гладь", "text": "Портрет и красная рамка вышиваются нитью."}, {"label": "Футболка", "title": "Готово к носке", "text": "Чёрная оверсайз-футболка и брелок-лапка в конверте."}]}, "payment": {"priceNum": 0, "endpoint": "", "offerUrl": "", "privacyUrl": "", "delivery": [{"name": "СДЭК — до пункта выдачи", "price": 0, "note": "Стоимость по тарифу СДЭК, оплачивается при получении"}, {"name": "Почта России", "price": 0, "note": "Стоимость по тарифу Почты, оплачивается при получении"}]}};
 </script>
 
 <script>
@@ -660,7 +773,7 @@ function render(){
   if(!sizes.includes(state.size)) state.size=sizes[Math.min(2,sizes.length-1)]||null;
   $('#sizes').innerHTML=sizes.map(s=>`<button class="size${s===state.size?' on':''}">${esc(s)}</button>`).join('');
   $$('.size').forEach(b=>b.onclick=()=>{state.size=b.textContent;$$('.size').forEach(x=>x.classList.toggle('on',x===b))});
-  $('#price').textContent=D.constructor.price||'';
+  $('#price').textContent=D.constructor.price||(priceNum()?fmt(priceNum()):'');
   setEmb(false);
   // grid
   $('#grid').innerHTML=vb.map((b,i)=>`<div class="card rv" data-i="${i}"><div class="in3d"><img src="${esc(b.image)}" alt="${esc(b.name)}" loading="lazy"><div class="cap"><b>${esc(b.name)}</b><span>Вышивка · чёрная оверсайз-футболка</span></div></div></div>`).join('');
@@ -761,6 +874,112 @@ function jFrame(force){
 let jRun=false;
 function jKick(){ if(jRun) return; jRun=true; (function loop(){ const more=jFrame(false); if(more) requestAnimationFrame(loop); else jRun=false })() }
 
+
+/* =============== CHECKOUT =============== */
+const fmt=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n))+'\u00a0₽';
+const priceNum=()=>Number((D.payment||{}).priceNum)||0;
+const CO={qty:1,del:0};
+function coDeliv(){return ((D.payment||{}).delivery||[]).filter(x=>x&&x.name)}
+function openCheckout(){
+  const b=visibleBreeds()[state.breed]; if(!b){toast('Выберите породу');return}
+  $('#coImg').src=b.image; $('#coBreed').textContent=b.name;
+  const sizes=(D.constructor.sizes||'').split(',').map(x=>x.trim()).filter(Boolean);
+  $('#coSize').innerHTML=sizes.map(x=>`<option${x===state.size?' selected':''}>${esc(x)}</option>`).join('');
+  const dl=coDeliv(); if(CO.del>=dl.length) CO.del=0;
+  $('#coDel').innerHTML=dl.map((d,i)=>`<label class="co-opt"><input type="radio" name="del" value="${i}"${i===CO.del?' checked':''}><span><b>${esc(d.name)}</b>${d.note?`<small>${esc(d.note)}</small>`:''}</span><span class="pr">${Number(d.price)>0?fmt(Number(d.price)):'—'}</span></label>`).join('');
+  $$('#coDel input').forEach(r=>r.onchange=()=>{CO.del=+r.value;coCalc()});
+  const P=D.payment||{};
+  $('#coAgreeTxt').innerHTML='Согласен(на) с '+(P.offerUrl?`<a href="${esc(P.offerUrl)}" target="_blank" rel="noopener">условиями оферты</a>`:'условиями заказа')+' и '+(P.privacyUrl?`<a href="${esc(P.privacyUrl)}" target="_blank" rel="noopener">обработкой персональных данных</a>`:'обработкой персональных данных');
+  try{const sv=JSON.parse(localStorage.getItem('poroda_buyer')||'{}');['name','phone','email','tg','city','zip','address'].forEach(k=>{const el=$('#coForm [name='+k+']');if(el&&!el.value&&sv[k])el.value=sv[k]})}catch(e){}
+  const live=!!P.endpoint;
+  $('#coPay').dataset.live=live?'1':'';
+  $('#coFootNote').textContent=live?'Вы перейдёте на защищённую страницу оплаты ЮKassa':'Онлайн-оплата скоро заработает — пока заказ уйдёт нам в Telegram';
+  $('#coErr').textContent=''; $$('#coForm .bad').forEach(x=>x.classList.remove('bad'));
+  coCalc();
+  $('#co').classList.add('open'); $('#co').setAttribute('aria-hidden','false'); document.body.classList.add('co-lock');
+}
+function closeCheckout(){$('#co').classList.remove('open');$('#co').setAttribute('aria-hidden','true');document.body.classList.remove('co-lock')}
+function coCalc(){
+  const pr=priceNum(), d=coDeliv()[CO.del], dp=d?Number(d.price)||0:0;
+  $('#coQty').value=CO.qty;
+  $('#coLineItem').textContent=`Футболка × ${CO.qty}`;
+  $('#coLineItemSum').textContent=pr?fmt(pr*CO.qty):'по запросу';
+  $('#coLineDel').textContent=d?(dp>0?fmt(dp):(d.note?'при получении':'бесплатно')):'—';
+  const tot=pr*CO.qty+dp;
+  $('#coTotal').textContent=pr?fmt(tot):'—';
+  const live=$('#coPay').dataset.live==='1';
+  $('#coPay').textContent=live&&pr?`Оплатить ${fmt(tot)}`:'Отправить заказ';
+  const needZip=d&&/почт/i.test(d.name); $('#coZip').required=!!needZip; $('#coZip').previousElementSibling.textContent='Индекс'+(needZip?' *':'');
+}
+$('#checkoutBtn').onclick=openCheckout;
+$$('#co [data-close]').forEach(x=>x.onclick=closeCheckout);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#co').classList.contains('open'))closeCheckout()});
+$('#qMinus').onclick=()=>{CO.qty=Math.max(1,CO.qty-1);coCalc()};
+$('#qPlus').onclick=()=>{CO.qty=Math.min(10,CO.qty+1);coCalc()};
+$('#coSize').onchange=e=>{state.size=e.target.value;$$('.size').forEach(x=>x.classList.toggle('on',x.textContent===state.size))};
+function coCollect(){
+  const f=$('#coForm'), g=n=>(f.elements[n]?.value||'').trim();
+  const o={breed:visibleBreeds()[state.breed]?.name||'',breedId:visibleBreeds()[state.breed]?.id||'',size:g('size'),qty:CO.qty,
+    name:g('name'),phone:g('phone'),email:g('email'),tg:g('tg'),delivery:CO.del,deliveryName:coDeliv()[CO.del]?.name||'',
+    city:g('city'),zip:g('zip'),address:g('address'),comment:g('comment')};
+  const bad=[];
+  if(o.name.length<2)bad.push('name');
+  if(o.phone.replace(/\D/g,'').length<10)bad.push('phone');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email))bad.push('email');
+  if(o.city.length<2)bad.push('city');
+  if(o.address.length<4)bad.push('address');
+  if($('#coZip').required&&!/^\d{6}$/.test(o.zip))bad.push('zip');
+  $$('#coForm .co-f').forEach(x=>x.classList.remove('bad'));
+  bad.forEach(n=>f.elements[n]?.closest('.co-f')?.classList.add('bad'));
+  const agree=$('#coAgree').checked; $('.co-ok').classList.toggle('bad',!agree);
+  if(bad.length){$('#coErr').textContent='Проверьте выделенные поля';f.elements[bad[0]]?.focus();return null}
+  if(!agree){$('#coErr').textContent='Нужно согласие с условиями';return null}
+  if(!o.size){$('#coErr').textContent='Выберите размер';return null}
+  return o;
+}
+function orderText(o,id){
+  return `Заказ Poroda ${id}\nПорода: ${o.breed}\nРазмер: ${o.size}\nКоличество: ${o.qty}\n\nПолучатель: ${o.name}\nТелефон: ${o.phone}\nEmail: ${o.email}${o.tg?'\nTelegram: '+o.tg:''}\n\nДоставка: ${o.deliveryName}\nГород: ${o.city}${o.zip?', '+o.zip:''}\nАдрес: ${o.address}${o.comment?'\nКомментарий: '+o.comment:''}`;
+}
+$('#coForm').addEventListener('input',e=>{e.target.closest('.co-f')?.classList.remove('bad');if(e.target.id==='coAgree')$('.co-ok').classList.remove('bad');if(!$$('#coForm .bad').length)$('#coErr').textContent=''});
+addEventListener('hashchange',()=>{if(location.hash==='#paid'){closeCheckout();checkPaid()}});
+$('#coForm').onsubmit=async e=>{
+  e.preventDefault(); $('#coErr').textContent='';
+  const o=coCollect(); if(!o) return;
+  try{localStorage.setItem('poroda_buyer',JSON.stringify({name:o.name,phone:o.phone,email:o.email,tg:o.tg,city:o.city,zip:o.zip,address:o.address}))}catch(_){}
+  const id='P'+Date.now().toString(36).toUpperCase().slice(-6);
+  const P=D.payment||{};
+  if(!P.endpoint||!priceNum()){
+    const txt=orderText(o,id);
+    try{await navigator.clipboard.writeText(txt)}catch(_){}
+    closeCheckout(); showDone('Почти готово!','Текст заказа скопирован. Сейчас откроется Telegram — вставьте его в чат, и мы пришлём реквизиты для оплаты.');
+    setTimeout(()=>{location.href=D.socials.orderTg},900); return;
+  }
+  const btn=$('#coPay'); btn.disabled=true; const t=btn.textContent; btn.textContent='Создаём платёж…';
+  try{
+    const r=await fetch(P.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,order:id})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.confirmation_url) throw new Error(j.error||'Не удалось создать платёж');
+    try{localStorage.setItem('poroda_last_pay',JSON.stringify({id:j.id,order:id,t:Date.now()}))}catch(_){}
+    location.href=j.confirmation_url;
+  }catch(err){ $('#coErr').textContent=err.message+'. Попробуйте ещё раз или напишите нам в Telegram.'; btn.disabled=false; btn.textContent=t }
+};
+function showDone(t,p){$('#coDoneT').textContent=t;$('#coDoneP').textContent=p;$('#coDone').hidden=false}
+$('#coDoneOk').onclick=()=>{$('#coDone').hidden=true;if(location.hash==='#paid')history.replaceState(null,'',location.pathname)};
+async function checkPaid(){
+  if(location.hash!=='#paid') return;
+  let last=null; try{last=JSON.parse(localStorage.getItem('poroda_last_pay')||'null')}catch(_){}
+  const P=D.payment||{};
+  if(!last||!P.endpoint){showDone('Спасибо за заказ!','Мы получили его и свяжемся с вами в ближайшее время.');return}
+  showDone('Проверяем оплату…','Секунду.');
+  try{
+    const r=await fetch(P.endpoint+(P.endpoint.includes('?')?'&':'?')+'action=status&id='+encodeURIComponent(last.id));
+    const j=await r.json();
+    if(j.status==='succeeded'||j.status==='waiting_for_capture'){showDone('Оплата прошла!',`Заказ ${last.order} оплачен. Мы свяжемся с вами, чтобы уточнить доставку.`);try{localStorage.removeItem('poroda_last_pay')}catch(_){}}
+    else if(j.status==='canceled'){showDone('Оплата не прошла','Платёж отменён — деньги не списаны. Можно оформить заказ ещё раз или написать нам в Telegram.')}
+    else showDone('Ждём подтверждения банка','Обычно это занимает минуту. Если деньги списались — мы увидим оплату и свяжемся с вами.');
+  }catch(_){showDone('Спасибо за заказ!','Если оплата прошла, мы свяжемся с вами в ближайшее время.')}
+}
+
 /* ---------- reveal ---------- */
 let io;
 function observe(){
@@ -823,7 +1042,7 @@ function F(path,label,type='input',ph=''){
   const v=esc(get(D,path)??'');
   return `<div class="fld"><label>${label}</label>${type==='textarea'?`<textarea data-p="${path}" placeholder="${esc(ph)}">${v}</textarea>`:`<input data-p="${path}" value="${v}" placeholder="${esc(ph)}">`}</div>`;
 }
-function bindInputs(){ $$('#admBody [data-p]').forEach(el=>el.oninput=()=>{set(D,el.dataset.p,el.type==='checkbox'?el.checked:el.value);dirty()}) }
+function bindInputs(){ $$('#admBody [data-p]').forEach(el=>el.oninput=()=>{let v=el.type==='checkbox'?el.checked:el.value; if(/priceNum$|delivery\.\d+\.price$/.test(el.dataset.p)) v=Number(String(v).replace(/[^\d.]/g,''))||0; set(D,el.dataset.p,v);dirty()}) }
 let isDirty=false; function dirty(){isDirty=true;$('#admSave').textContent='Сохранить черновик •'}
 function readImg(file,maxW=900){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,maxW/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.88))};im.src=r.result};r.readAsDataURL(file)})}
 
@@ -855,6 +1074,14 @@ function admRender(){
     <div class="box"><h3>Миски</h3><label class="chk" style="margin-bottom:16px"><input type="checkbox" data-p="bowls.enabled" ${D.bowls.enabled!==false?'checked':''}> Показывать блок «Миски»</label>
     ${F('bowls.badge','Плашка')}${F('bowls.title','Заголовок')}${F('bowls.text','Текст','textarea')}
     <div class="fld"><label>Фото</label><div class="bowl-adm">${(D.bowls.images||[]).map((s,i)=>`<div class="pv"><img src="${esc(s)}"><button data-bdel="${i}">✕</button></div>`).join('')}<label class="add">+<input type="file" accept="image/*" id="addBowl" hidden></label></div></div></div>`;
+  }
+  if(A.tab==='pay'){
+    D.payment=D.payment||{delivery:[]}; const P=D.payment;
+    h=`<div class="box"><h3>Цена</h3>${F('payment.priceNum','Цена футболки, ₽ (только число)','input','4900')}<p class="note">По этой цене считается сумма к оплате. Сервер проверяет цену сам по опубликованному сайту, поэтому подменить её в браузере нельзя.</p></div>
+    <div class="box"><h3>Доставка</h3>${(P.delivery||[]).map((d,i)=>`<div class="del-row">${F(`payment.delivery.${i}.name`,'Способ')}${F(`payment.delivery.${i}.price`,'Цена, ₽','input','0')}<button class="ico del" data-ddel="${i}" title="Удалить">✕</button><div class="note">${F(`payment.delivery.${i}.note`,'Подпись','input','Например: 2–5 дней, оплата при получении')}</div></div>`).join('')}
+      <button class="btn ghost" id="addDel">+ Способ доставки</button><p class="note" style="margin-top:10px">Цена 0 — доставка не входит в сумму онлайн-оплаты (например, клиент платит курьеру при получении).</p></div>
+    <div class="box"><h3>Документы</h3>${F('payment.offerUrl','Ссылка на публичную оферту','input','https://…')}${F('payment.privacyUrl','Ссылка на политику конфиденциальности','input','https://…')}<p class="note">ЮKassa требует, чтобы на сайте были оферта, политика конфиденциальности и контакты продавца.</p></div>
+    <div class="box"><h3>Сервер оплаты</h3>${F('payment.endpoint','Адрес функции оплаты','input','https://functions.yandexcloud.net/…')}<p class="note">Пока поле пустое, кнопка «Оформить заказ» собирает анкету и отправляет её в Telegram, без онлайн-оплаты. Когда сервер настроен по инструкции PAYMENT.md, вставьте сюда его адрес — и включится оплата через ЮKassa.</p></div>`;
   }
   if(A.tab==='contacts'){
     h=`<div class="box"><h3>Соцсети</h3>${F('socials.instagram','Instagram')}${F('socials.vk','VK')}${F('socials.telegram','Telegram-канал')}</div>
@@ -895,6 +1122,8 @@ function bindTab(){
   const rs=$('#resetDraft'); if(rs) rs.onclick=()=>{localStorage.removeItem(LS_DRAFT);D=structuredClone(window.PUBLISHED);isDirty=false;$('#admSave').textContent='Сохранить черновик';render();admRender();$('#draftBar').classList.remove('show');toast('Черновик сброшен')};
   const sp=$('#setPass'); if(sp) sp.onclick=async()=>{const a=$('#np1').value,b=$('#np2').value;if(a.length<6)return toast('Минимум 6 символов');if(a!==b)return toast('Пароли не совпадают');D.admin.passHash=await sha(a);dirty();toast('Пароль изменён в черновике — опубликуйте')};
   const pb=$('#ghPublish'); if(pb) pb.onclick=publish;
+  const ad=$('#addDel'); if(ad) ad.onclick=()=>{D.payment.delivery.push({name:'Новый способ',price:0,note:''});dirty();admRender()};
+  $$('[data-ddel]').forEach(b=>b.onclick=()=>{D.payment.delivery.splice(+b.dataset.ddel,1);dirty();admRender()});
 }
 let delArm=null;
 function confirmDel(name){if(delArm===name){delArm=null;return true}delArm=name;toast(`Нажмите ✕ ещё раз, чтобы удалить «${name}»`);setTimeout(()=>delArm=null,3000);return false}
@@ -928,7 +1157,7 @@ async function publish(){
 }
 addEventListener('beforeunload',e=>{if(isDirty&&$('#admin').classList.contains('open')){e.preventDefault();e.returnValue=''}});
 
-load().then(()=>{onScroll();if(location.hash==='#admin')openAdmin()});
+load().then(()=>{onScroll();if(location.hash==='#admin')openAdmin();checkPaid()});
 })();
 </script>
 

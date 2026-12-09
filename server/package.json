@@ -1,0 +1,9 @@
+{
+  "name": "poroda-payments",
+  "version": "1.0.0",
+  "description": "Poroda: оплата через ЮKassa и уведомления о заказах в Telegram (Yandex Cloud Functions)",
+  "main": "index.js",
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true
+}
