@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/800.css">
 <style>
 :root{
   --red:#D0121B; --red-d:#A30C14; --ink:#1D1D1F; --ink2:#6E6E73; --line:#D2D2D7;
@@ -32,7 +33,7 @@ button{cursor:pointer;border:0;background:none}
 .nav{position:fixed;inset:0 0 auto;z-index:50;height:calc(52px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08);transition:background .4s}
 .nav.dark{background:rgba(0,0,0,.72);color:#f5f5f7;border-color:rgba(255,255,255,.1)}
 .nav .wrap{height:100%;display:flex;align-items:center;gap:28px}
-.logo{display:flex;align-items:center;gap:7px;font-weight:600;font-size:21px;letter-spacing:-.04em}
+.logo{display:flex;align-items:center;gap:7px;font-weight:500;font-size:22px;letter-spacing:-.045em}
 .nav .logo{color:var(--red)}
 .logo svg{width:24px;height:24px}
 .logo sup{font-size:8px;font-weight:700;margin-left:-4px;transform:translateY(-6px)}
@@ -55,7 +56,8 @@ button{cursor:pointer;border:0;background:none}
 .menu-open .burger i:nth-child(2){top:14.5px;transform:rotate(-45deg)}
 
 /* ---------- type ---------- */
-.eyebrow{font-size:17px;font-weight:600;color:var(--red);margin-bottom:10px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.wide{font-family:"Unbounded",var(--f);font-weight:800;letter-spacing:-.02em;font-style:normal;display:inline-block;transform:skewX(-9deg)}
 .h-xl{font-size:clamp(44px,8.2vw,96px);line-height:1.02;font-weight:700;letter-spacing:-.045em}
 .h-l{font-size:clamp(36px,5.6vw,64px);line-height:1.05;font-weight:700;letter-spacing:-.04em}
 .h-m{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:600;letter-spacing:-.03em}
@@ -240,7 +242,7 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
 .j-layer{position:absolute;inset:0;will-change:transform,opacity;transform-origin:50% 45%;backface-visibility:hidden}
 .j-hero{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(9svh + 52px + env(safe-area-inset-top));background:radial-gradient(80% 55% at 50% 40%,#2a0607 0%,#000 70%)}
 .j-mirror{position:relative;width:100%;display:flex;justify-content:center;-webkit-box-reflect:below -2px linear-gradient(transparent 55%,rgba(255,255,255,.28))}
-.j-word{position:relative;font-weight:700;font-size:clamp(90px,23vw,250px);letter-spacing:-.06em;line-height:.8;color:#8d9196;padding:0 .04em .14em;user-select:none;text-shadow:0 0.0085em 0 #A8A8AC,0 0.0170em 0 #9E9EA2,0 0.0255em 0 #949498,0 0.0340em 0 #8A8A8E,0 0.0425em 0 #808084,0 0.0510em 0 #76767A,0 0.0595em 0 #6C6C70,0 0.0680em 0 #626266,0 0.0765em 0 #58585C,0 0.0850em 0 #4E4E52,0 0.0935em 0 #444448,0 0.1020em 0 #3A3A3E,0 0.1105em 0 #303034,0 0.1190em 0 #26262A,0 .14em .06em rgba(0,0,0,.6),0 .24em .32em rgba(208,18,27,.28);transform:perspective(900px) rotateX(14deg);transform-origin:50% 100%}
+.j-word{position:relative;font-weight:500;font-size:clamp(90px,23vw,250px);letter-spacing:-.06em;line-height:.8;color:#8d9196;padding:0 .04em .14em;user-select:none;text-shadow:0 0.0085em 0 #A8A8AC,0 0.0170em 0 #9E9EA2,0 0.0255em 0 #949498,0 0.0340em 0 #8A8A8E,0 0.0425em 0 #808084,0 0.0510em 0 #76767A,0 0.0595em 0 #6C6C70,0 0.0680em 0 #626266,0 0.0765em 0 #58585C,0 0.0850em 0 #4E4E52,0 0.0935em 0 #444448,0 0.1020em 0 #3A3A3E,0 0.1105em 0 #303034,0 0.1190em 0 #26262A,0 .14em .06em rgba(0,0,0,.6),0 .24em .32em rgba(208,18,27,.28);transform:perspective(900px) rotateX(14deg);transform-origin:50% 100%}
 .j-word::after{content:attr(data-t);position:absolute;left:0;top:0;padding:0 .04em;text-shadow:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.95) 45%,transparent 60%) no-repeat,linear-gradient(180deg,#ffffff 0%,#eef0f2 20%,#a7acb2 44%,#f7f8f9 52%,#c9cdd1 68%,#7c8187 100%);background-size:250% 100%,100% 100%;background-position:150% 0,0 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:chrome 5s ease-in-out infinite}
 @keyframes chrome{0%,35%{background-position:150% 0,0 0}75%,100%{background-position:-60% 0,0 0}}
 .j-hero .stage{position:relative;width:100%;height:30svh;margin:-1svh 0 0;-webkit-box-reflect:below -4px linear-gradient(transparent 62%,rgba(255,255,255,.22));z-index:1}
@@ -521,7 +523,7 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
   <section class="pad gray-s" id="bowls">
     <div class="wrap center">
       <div class="badge rv" data-k="bowls.badge"></div>
-      <h2 class="h-l rv d1" data-k="bowls.title"></h2>
+      <h2 class="h-l rv d1"><span class="wide" data-k="bowls.title"></span></h2>
       <p class="lead rv d2" style="margin-top:14px" data-k="bowls.text"></p>
       <div class="bowls" id="bowlGrid"></div>
     </div>
