@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://sansetdev-team.github.io/Poroda-/img/og.jpg">
 <meta property="og:url" content="https://sansetdev-team.github.io/Poroda-/card/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23D0121B'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='25' cy='42' r='11'/%3E%3Ccircle cx='40' cy='25' r='11'/%3E%3Ccircle cx='60' cy='25' r='11'/%3E%3Ccircle cx='75' cy='42' r='11'/%3E%3Cpath d='M50 50C63 50 74 60 76 71 78 83 69 89 61 87 56 86 54 84 50 84S44 86 39 87C31 89 22 83 24 71 26 60 37 50 50 50Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FF2C2C'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='25' cy='42' r='11'/%3E%3Ccircle cx='40' cy='25' r='11'/%3E%3Ccircle cx='60' cy='25' r='11'/%3E%3Ccircle cx='75' cy='42' r='11'/%3E%3Cpath d='M50 50C63 50 74 60 76 71 78 83 69 89 61 87 56 86 54 84 50 84S44 86 39 87C31 89 22 83 24 71 26 60 37 50 50 50Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/700.css">
@@ -21,7 +21,7 @@
 /* VOICE: тёмная, дорогая, как фирменная бирка; IDEA: визитка-бирка Poroda с металлическим логотипом;
    PICTURE: металлическое PORODA с отражением и красной лапой; COLOUR: чёрный, красный нитки #D0121B, сталь;
    TYPE: Helvetica Neue / Inter; LAYOUT: одна колонка ≤460px, острые углы */
-:root{--red:#D0121B;--red-d:#A30C14;--ink:#F5F5F7;--mute:#8E8E93;--line:rgba(255,255,255,.12);--f:"Helvetica Neue",Helvetica,"Inter",-apple-system,Arial,sans-serif;color-scheme:dark}
+:root{--red:#D0121B;--logo:#FF2C2C;--red-d:#A30C14;--ink:#F5F5F7;--mute:#8E8E93;--line:rgba(255,255,255,.12);--f:"Helvetica Neue",Helvetica,"Inter",-apple-system,Arial,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0!important;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{font:16px/1.5 var(--f);color:var(--ink);background:#000;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100svh}
@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top .tag{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 .lang{height:30px;min-width:40px;padding:0 9px;font-size:12px;font-weight:600;letter-spacing:.06em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .hero{text-align:center;position:relative}
-.paw{width:74px;height:74px;color:var(--red);margin:0 auto 14px;display:block;filter:drop-shadow(0 8px 24px rgba(208,18,27,.55));animation:float 5s ease-in-out infinite}
+.paw{width:74px;height:74px;color:var(--logo);margin:0 auto 14px;display:block;filter:drop-shadow(0 8px 24px rgba(255,44,44,.5));animation:float 5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-6px) rotate(-4deg)}}
 .word{position:relative;display:inline-block;font-weight:700;font-size:clamp(64px,21vw,96px);line-height:.85;letter-spacing:-.06em;color:#8d9196;padding:0 .04em .12em;
   text-shadow:0 .008em 0 #a8a8ac,0 .016em 0 #9b9ba0,0 .024em 0 #8e8e93,0 .032em 0 #7f7f84,0 .04em 0 #707075,0 .048em 0 #616166,0 .056em 0 #525257,0 .064em 0 #434348,0 .072em 0 #34343a,0 .08em 0 #26262b,0 .13em .06em rgba(0,0,0,.6),0 .22em .3em rgba(208,18,27,.3);
@@ -110,7 +110,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ghead h2{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
 .ghead a{font-size:13px;color:var(--mute)}
 .gift{display:flex;gap:12px;align-items:center;margin-top:14px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;color:#c7c7cc}
-.gift svg{width:26px;height:26px;color:var(--red);flex:none}
+.gift svg{width:26px;height:26px;color:var(--logo);flex:none}
 </style>
   <div class="ghead"><h2 data-i="coll">Коллекция</h2><a href="../#collection" data-i="all">Вся коллекция →</a></div>
   <div class="gal" id="gal"></div>

@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sansetdev-team.github.io/Poroda-/img/og.jpg">
 <link rel="canonical" href="https://sansetdev-team.github.io/Poroda-/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23D0121B'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='25' cy='42' r='11'/%3E%3Ccircle cx='40' cy='25' r='11'/%3E%3Ccircle cx='60' cy='25' r='11'/%3E%3Ccircle cx='75' cy='42' r='11'/%3E%3Cpath d='M50 50C63 50 74 60 76 71 78 83 69 89 61 87 56 86 54 84 50 84S44 86 39 87C31 89 22 83 24 71 26 60 37 50 50 50Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FF2C2C'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='25' cy='42' r='11'/%3E%3Ccircle cx='40' cy='25' r='11'/%3E%3Ccircle cx='60' cy='25' r='11'/%3E%3Ccircle cx='75' cy='42' r='11'/%3E%3Cpath d='M50 50C63 50 74 60 76 71 78 83 69 89 61 87 56 86 54 84 50 84S44 86 39 87C31 89 22 83 24 71 26 60 37 50 50 50Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/600.css">
@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/800.css">
 <style>
 :root{
-  --red:#D0121B; --red-d:#A30C14; --ink:#1D1D1F; --ink2:#6E6E73; --line:#D2D2D7;
+  --red:#D0121B; --logo:#FF2C2C; --red-d:#A30C14; --ink:#1D1D1F; --ink2:#6E6E73; --line:#D2D2D7;
   --bg:#FFFFFF; --bg2:#F5F5F7; --dark:#000000; --dark2:#1C1C1E;
   --f:"Helvetica Neue","Neue Haas Grotesk Display Pro",Helvetica,"Inter",Arial,sans-serif;
   --ease:cubic-bezier(.2,.7,.1,1);
@@ -47,7 +47,7 @@ button{cursor:pointer;border:0;background:none}
 .nav.dark{background:rgba(0,0,0,.72);color:#f5f5f7;border-color:rgba(255,255,255,.1)}
 .nav .wrap{height:100%;display:flex;align-items:center;gap:28px}
 .logo{display:flex;align-items:center;gap:7px;font-weight:500;font-size:22px;letter-spacing:-.045em}
-.nav .logo{color:var(--red)}
+.nav .logo{color:var(--logo)}
 .logo svg{width:24px;height:24px}
 .logo sup{font-size:8px;font-weight:700;margin-left:-4px;transform:translateY(-6px)}
 .nav-links{display:flex;gap:26px;margin-left:auto;font-size:13px;opacity:.85}
@@ -558,7 +558,7 @@ body.co-lock{overflow:hidden}
 .note{font-size:13px;color:var(--ink2);line-height:1.5}
 .adm-login{position:absolute;inset:0;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;z-index:5}
 .adm-login form{width:min(360px,90%);text-align:center}
-.adm-login svg{width:56px;height:56px;color:var(--red);margin:0 auto 20px}
+.adm-login svg{width:56px;height:56px;color:var(--logo);margin:0 auto 20px}
 .adm-login h2{font-size:28px;font-weight:600;letter-spacing:-.03em;margin-bottom:24px}
 .adm-login input{width:100%;height:50px;background:#1c1c1e;border:1px solid #333;color:#fff;padding:0 16px;font-size:16px;outline:none;margin-bottom:12px}
 .adm-login input:focus{border-color:var(--red)}
@@ -792,7 +792,7 @@ body.co-lock{overflow:hidden}
   <div class="wrap">
     <div class="foot">
       <div>
-        <a href="#top" class="logo" style="color:var(--ink);margin-bottom:12px"><svg style="color:var(--red)"><use href="#paw"/></svg>Poroda<sup>©</sup></a>
+        <a href="#top" class="logo" style="color:var(--ink);margin-bottom:12px"><svg style="color:var(--logo)"><use href="#paw"/></svg>Poroda<sup>©</sup></a>
         <p style="max-width:36ch;line-height:1.6">Личная принадлежность к породе. Футболки с вышивкой пород собак.</p>
       </div>
       <div>
@@ -898,7 +898,7 @@ body.co-lock{overflow:hidden}
     </form>
   </div>
   <aside class="adm-side">
-    <div class="logo"><svg style="color:var(--red)"><use href="#paw"/></svg>Poroda<sup>©</sup></div>
+    <div class="logo"><svg style="color:var(--logo)"><use href="#paw"/></svg>Poroda<sup>©</sup></div>
     <button class="adm-tab on" data-t="orders">Заказы</button>
     <button class="adm-tab" data-t="texts">Тексты</button>
     <button class="adm-tab" data-t="breeds">Породы</button>
@@ -1765,7 +1765,7 @@ try{
   const shapes=[ring(20,40,10,4.2),ring(37,20,10,4.2),ring(63,20,10,4.2),ring(80,40,10,4.2),pad];
   const geo=new THREE.ExtrudeGeometry(shapes,{depth:.34,bevelEnabled:true,bevelThickness:.06,bevelSize:.035,bevelSegments:6,curveSegments:64});
   geo.center();
-  const mat=new THREE.MeshPhysicalMaterial({color:0xD0121B,roughness:.22,metalness:.05,clearcoat:1,clearcoatRoughness:.08,sheen:.3});
+  const mat=new THREE.MeshPhysicalMaterial({color:0xFF2C2C,roughness:.22,metalness:.05,clearcoat:1,clearcoatRoughness:.08,sheen:.3});
   const paw=new THREE.Mesh(geo,mat); const g=new THREE.Group(); g.add(paw); scene.add(g);
   const dl=new THREE.DirectionalLight(0xffffff,1.4); dl.position.set(3,4,5); scene.add(dl);
   scene.add(new THREE.AmbientLight(0xffffff,.25));
