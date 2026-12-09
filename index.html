@@ -6,7 +6,20 @@
 <title>Poroda — вышивка пород на футболках</title>
 <meta name="claude:search" content="Сайт бренда Poroda: футболки с вышивкой пород собак в стиле Apple, красно-белая гамма, острые углы. Вращающаяся 3D-лапа, приближение вышивки при прокрутке, конструктор с выбором породы и размера. Встроенная админка для текстов, пород, мисок и контактов.">
 <meta name="description" content="Poroda — бренд про людей и их собак. Футболки с вышивкой пород.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Poroda">
+<meta property="og:title" content="Poroda — вышивка пород на футболках">
+<meta property="og:description" content="Выберите свою породу — и она появится на футболке. Портреты собак, вышитые нитью на чёрных оверсайз-футболках.">
+<meta property="og:image" content="https://sansetdev-team.github.io/Poroda-/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sansetdev-team.github.io/Poroda-/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sansetdev-team.github.io/Poroda-/img/og.jpg">
+<link rel="canonical" href="https://sansetdev-team.github.io/Poroda-/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23D0121B'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='25' cy='42' r='11'/%3E%3Ccircle cx='40' cy='25' r='11'/%3E%3Ccircle cx='60' cy='25' r='11'/%3E%3Ccircle cx='75' cy='42' r='11'/%3E%3Cpath d='M50 50C63 50 74 60 76 71 78 83 69 89 61 87 56 86 54 84 50 84S44 86 39 87C31 89 22 83 24 71 26 60 37 50 50 50Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/500.css">
@@ -389,6 +402,56 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
 .share{height:4px;background:var(--bg2);margin-top:4px}.share i{display:block;height:100%;background:var(--red)}
 @media (max-width:760px){.adm-me{display:none}.kpis{grid-template-columns:1fr 1fr}.grp{grid-template-columns:1fr}.st-row{grid-template-columns:1fr}.st-act{justify-content:flex-start}}
 
+
+/* ===== lang, size chart, track, preorder, share ===== */
+.lang{height:30px;min-width:38px;padding:0 8px;font-size:12px;font-weight:600;letter-spacing:.06em;box-shadow:inset 0 0 0 1px currentColor;opacity:.8;margin-left:auto}
+.lang:hover{opacity:1}
+.nav-links{margin-left:28px}
+@media (max-width:900px){.lang{margin-left:auto}.burger{margin-left:10px}}
+@media (min-width:901px){.nav-links{margin-left:auto}.lang{margin-left:0}}
+.opts .lbl{display:flex;align-items:center;justify-content:space-between}
+.szlink{font-size:12px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.szlink:hover{color:var(--red)}
+.mini-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+.mini-links button{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink2)}
+.mini-links button:hover{color:var(--red)}
+.mini-links svg{width:17px;height:17px}
+.mod{position:fixed;inset:0;z-index:270;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.mod[hidden]{display:none}
+.mod-in{position:relative;background:#fff;width:min(520px,100%);max-height:100%;overflow:auto;padding:28px 22px 24px}
+.mod-in h3{font-size:24px;font-weight:600;letter-spacing:-.03em;margin-bottom:14px;padding-right:40px}
+.mod-x{position:absolute;top:14px;right:14px;width:40px;height:40px;font-size:16px}
+.mod-note{font-size:14px;color:var(--ink2);line-height:1.5;margin:12px 0}
+.sz{width:100%;border-collapse:collapse;font-size:15px}
+.sz th,.sz td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:center}
+.sz td{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sz th{font-size:11px;font-weight:600;color:var(--ink2);letter-spacing:.02em;line-height:1.25;vertical-align:bottom}
+.sz td:first-child,.sz th:first-child{text-align:left;font-weight:600}
+.sz tr.on td{background:var(--bg2)}
+.tr-f{display:flex;flex-direction:column;gap:10px}
+.tr-f input{height:48px;border:1px solid var(--line);padding:0 14px;font-size:16px;outline:none}
+.tr-f input:focus{border-color:var(--ink)}
+.tr-res{margin-top:16px}
+.tr-card{border:1px solid var(--line);border-left:3px solid var(--red);padding:16px}
+.tr-card b{font-size:20px;letter-spacing:-.02em;display:block;margin-bottom:4px}
+.tr-card p{font-size:14px;color:var(--ink2);margin-top:4px}
+.tr-steps{display:flex;gap:4px;margin:12px 0 6px}
+.tr-steps i{flex:1;height:4px;background:var(--line)}
+.tr-steps i.on{background:var(--red)}
+.tr-err{color:var(--red);font-size:14px}
+.pre{max-width:720px;margin:48px auto 0;background:#fff;padding:28px 22px;text-align:left;position:relative}
+.pre h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.pre p{font-size:15px;color:var(--ink2);margin:6px 0 16px;line-height:1.45}
+.pre-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.pre-g input,.pre-g select{height:48px;border:1px solid var(--line);background:#fff;padding:0 14px;font-size:16px;outline:none;width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+.pre-g select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23666' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.pre-g input:focus,.pre-g select:focus{border-color:var(--ink)}
+.pre-g .bad{border-color:var(--red);background:#fff6f6}
+.pre-msg{font-size:14px;margin-top:12px;min-height:1px}
+.pre-msg.ok{color:#1d6b33}.pre-msg.bad{color:var(--red)}
+@media (max-width:600px){.pre-g{grid-template-columns:1fr}}
+.oc-n+.oc-n{margin-top:6px}
+
 /* ===== abroad note ===== */
 .abroad{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px 16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);border-left:3px solid var(--red);transition:box-shadow .2s}
 .abroad:hover{box-shadow:inset 0 0 0 1px var(--ink)}
@@ -555,6 +618,7 @@ body.co-lock{overflow:hidden}
       <a href="#about">О бренде</a>
       <a href="#contacts">Контакты</a>
     </nav>
+    <button class="lang" id="langBtn" type="button" aria-label="Язык / Language">EN</button>
     <a href="#builder" class="btn sm">Выбрать породу</a>
     <button class="burger" id="burger" aria-label="Меню"><i></i><i></i></button>
   </div>
@@ -626,7 +690,7 @@ body.co-lock{overflow:hidden}
           <div class="breed-list" id="breedList"></div>
           <div class="bnone" id="bnone" hidden><b>Такой породы пока нет в коллекции</b><p>Пришлите фото своей собаки — оцифруем портрет и вышьем его на футболке.</p><a class="btn" id="bnoneBtn" target="_blank" rel="noopener">Заказать свою породу</a></div>
           <div class="opts">
-            <div class="lbl">Размер</div>
+            <div class="lbl"><span>Размер</span> <button type="button" class="szlink" id="szLink" hidden>Таблица размеров</button></div>
             <div class="sizes" id="sizes"></div>
           </div>
           <div class="order-row">
@@ -640,6 +704,7 @@ body.co-lock{overflow:hidden}
           </div>
           <a class="abroad" id="abroad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span><b data-k="payment.abroadTitle"></b><small data-k="payment.abroadText"></small></span><i>→</i></a>
           <p class="hint" data-k="constructor.hint"></p>
+          <div class="mini-links"><button type="button" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg><span>Поделиться породой</span></button><button type="button" class="trk-open" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>Где мой заказ?</span></button></div>
         </div>
       </div>
     </div>
@@ -682,6 +747,18 @@ body.co-lock{overflow:hidden}
       <h2 class="h-l rv d1"><span class="wide" data-k="bowls.title"></span></h2>
       <p class="lead rv d2" style="margin-top:14px" data-k="bowls.text"></p>
       <div class="bowls" id="bowlGrid"></div>
+      <form class="pre rv" id="preForm" novalidate>
+        <h3 data-kx="bowls.preorder.title"></h3><p data-kx="bowls.preorder.text"></p>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="pre-g">
+          <input name="pet" maxlength="30" placeholder="Кличка собаки *" required>
+          <select name="color" id="preColor"></select>
+          <input name="name" maxlength="60" placeholder="Ваше имя" autocomplete="name">
+          <input name="contact" maxlength="60" placeholder="Телефон или Telegram *" required>
+        </div>
+        <button class="btn" type="submit">Хочу такую миску</button>
+        <div class="pre-msg" id="preMsg" role="status"></div>
+      </form>
     </div>
   </section>
 
@@ -728,6 +805,7 @@ body.co-lock{overflow:hidden}
         <h4>Заказ</h4>
         <a id="fOrder" target="_blank" rel="noopener">Заказ из коллекции — Макс</a>
         <a id="fCustom" target="_blank" rel="noopener">Индивидуальный — Саня</a>
+        <a href="#" class="trk-open" hidden>Где мой заказ?</a>
       </div>
     </div>
     <div class="copy">
@@ -784,7 +862,11 @@ body.co-lock{overflow:hidden}
     <div class="co-foot"><button class="btn co-pay" id="coPay" type="submit">Перейти к оплате</button><p id="coFootNote">Вы перейдёте на защищённую страницу ЮKassa</p></div>
   </form>
 </div>
-<div class="co-done" id="coDone" hidden><div class="co-done-in"><svg><use href="#paw"/></svg><h2 id="coDoneT">Спасибо за заказ!</h2><p id="coDoneP"></p><button class="btn" id="coDoneOk">Хорошо</button></div></div>
+<div class="mod" id="szMod" hidden><div class="mod-in"><button class="mod-x" data-mclose aria-label="Закрыть">✕</button><h3>Таблица размеров</h3><div class="tbl-w"><table class="sz" id="szTbl"></table></div><p class="mod-note" id="szNote"></p></div></div>
+<div class="mod" id="trMod" hidden><div class="mod-in"><button class="mod-x" data-mclose aria-label="Закрыть">✕</button><h3>Где мой заказ?</h3><p class="mod-note">Введите номер заказа и 4 последние цифры телефона, который вы указали в анкете.</p>
+  <form id="trForm" class="tr-f"><input id="trId" placeholder="Номер заказа, например P1A2B3" autocapitalize="characters" autocomplete="off" spellcheck="false"><input id="trPh" placeholder="4 последние цифры телефона" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn" type="submit">Проверить</button></form>
+  <div class="tr-res" id="trRes"></div></div></div>
+<div class="co-done" id="coDone" hidden><div class="co-done-in"><svg><use href="#paw"/></svg><h2 id="coDoneT">Спасибо за заказ!</h2><p id="coDoneP"></p><button class="btn" id="coDoneOk">Хорошо</button><button class="btn ghost trk-open" id="coDoneTrk" hidden style="margin-top:8px">Где мой заказ?</button></div></div>
 
 
 <!-- ================= ADMIN ================= -->
@@ -821,6 +903,7 @@ body.co-lock{overflow:hidden}
     <button class="adm-tab" data-t="breeds">Породы</button>
     <button class="adm-tab" data-t="shop">Заказ и цена</button>
     <button class="adm-tab" data-t="extras">Миски и брелок</button>
+    <button class="adm-tab" data-t="en">English</button>
     <button class="adm-tab" data-t="pay" data-role="owner">Оплата</button>
     <button class="adm-tab" data-t="contacts" data-role="owner">Контакты</button>
     <button class="adm-tab" data-t="staff" data-role="owner" data-srv="1">Сотрудники</button>
@@ -852,13 +935,30 @@ body.co-lock{overflow:hidden}
 
 <script>
 /* DEFAULT DATA (copy of data.json, used if data.json can't be loaded) */
-window.DEFAULT_DATA = {"hero": {"eyebrow": "Вышивка пород на футболках", "title": "Порода — это про людей и их собак.", "subtitle": "Выберите свою породу и носите её с собой.", "tagline": "Своя порода. Своя история."}, "zoom": {"title": "Каждый стежок — характер.", "text": "Портрет собаки вышивается нитью по оцифрованному эскизу. Плотная гладь, красная рамка, чёрная оверсайз-футболка.", "image": "img/hero_shirt.jpg"}, "emotional": "Не обязательно, чтобы собака жила с вами сейчас. Это может быть собака, о которой вы мечтаете. Собака из детства. Пёс близкого человека. Или просто та порода, которая всегда вам нравилась. У каждой вышивки может быть своя причина. Иногда это любовь. Иногда память. Иногда мечта. Но почти всегда — это способ носить рядом того, кто для вас важен.", "constructor": {"title": "Выберите свою породу", "caption": "Ту, что живёт рядом. Ту, о которой мечтаете. Ту, которую помните.", "hint": "Найдите свою породу или нажмите на неё — и она появится на футболке", "sizes": "S, M, L, XL, XXL", "price": ""}, "breeds": [{"id": "yorkie", "name": "Йоркширский терьер", "image": "img/yorkie_hd.jpg", "visible": true, "aliases": "йорк, йорки, йоркшир, йоркширский, yorkie, yorkshire terrier, york"}, {"id": "spitz", "name": "Шпиц", "image": "img/spitz_hd.jpg", "visible": true, "aliases": "померанский шпиц, померан, немецкий шпиц, pomeranian, spitz, шпицик"}, {"id": "bullterrier", "name": "Бультерьер", "image": "img/bullterrier_hd.jpg", "visible": true, "aliases": "бультер, булик, бультерьер, bull terrier, bullterrier, английский бультерьер"}, {"id": "canecorso", "name": "Кане-корсо", "image": "img/canecorso_hd.jpg", "visible": true, "aliases": "кане корсо, корсо, cane corso, corso, итальянский мастиф"}], "custom": {"title": "Вышивка вашего питомца", "text": "Пришлите фото своей собаки — оцифруем портрет, добавим кличку и вышьем на футболке."}, "keychain": {"title": "Лапка в каждом конверте.", "text": "Брелок на чёрном кольце-тросике мы кладём в конверт с футболкой каждому покупателю. Бывают чёрные, прозрачные и красные."}, "bowls": {"enabled": true, "badge": "Скоро", "title": "Именные миски для собак.", "text": "Миска под заказ с кличкой вашей собаки и несколькими цветами на выбор.", "images": ["img/bowl1.jpg", "img/bowl2.jpg", "img/bowl3.jpg", "img/bowl4.jpg"]}, "about": {"title": "Мы — Макс и Саня.", "text": "Вместе мы создаём «Породу» — бренд про людей и их собак. Макс отвечает за визуальную часть: съёмки, дизайн и контент. Саня оцифровывает дизайны, настраивает вышивку и отвечает за техническую сторону производства.", "story": "Всё началось с добермана Мо. Он прожил с нами всего пять лет, но успел стать настоящей частью нашей жизни. Наверное, если бы не он, «Породы» не было бы. Поэтому для нас вышивка — это не просто изображение собаки на футболке. Это память, любовь, мечта или история, которую хочется показать."}, "finale": {"title": "У каждой собаки есть своё место в жизни человека.", "sub": "Носи тех, кого любишь."}, "socials": {"instagram": "https://www.instagram.com/poroda.emb/", "vk": "https://vk.ru/poroda_emb", "telegram": "https://t.me/poroda_emb", "orderTg": "https://t.me/MaksimGunt", "customTg": "https://t.me/whitevoronin"}, "admin": {"passHash": "d1319b27b8c2dce05b34de58953eb20e56bd101745de5ab536bf9433b3d0116b"}, "process": {"title": "От эскиза до футболки.", "steps": [{"label": "Эскиз", "title": "Портрет породы", "text": "Рисуем характер собаки: взгляд, шерсть, посадку."}, {"label": "Оцифровка", "title": "Каждый стежок — в программе", "text": "Саня оцифровывает дизайн и настраивает вышивку."}, {"label": "Вышивка", "title": "Плотная гладь", "text": "Портрет и красная рамка вышиваются нитью."}, {"label": "Футболка", "title": "Готово к носке", "text": "Чёрная оверсайз-футболка и брелок-лапка в конверте."}]}, "payment": {"priceNum": 0, "endpoint": "", "offerUrl": "", "privacyUrl": "", "delivery": [{"name": "СДЭК — до пункта выдачи", "price": 0, "note": "Стоимость по тарифу СДЭК, оплачивается при получении"}, {"name": "Почта России", "price": 0, "note": "Стоимость по тарифу Почты, оплачивается при получении"}, {"name": "Wildberries — до пункта выдачи", "price": 0, "note": "Стоимость по тарифу Wildberries, оплачивается при получении"}, {"name": "Ozon — до пункта выдачи", "price": 0, "note": "Стоимость по тарифу Ozon, оплачивается при получении"}], "abroadTitle": "Оплата из-за рубежа", "abroadText": "Карты иностранных банков не принимаются онлайн — напишите нам в Telegram, подберём удобный способ оплаты. Paying from abroad? Message us on Telegram."}, "orders": {"endpoint": ""}};
+window.DEFAULT_DATA = {"hero": {"eyebrow": "Вышивка пород на футболках", "title": "Порода — это про людей и их собак.", "subtitle": "Выберите свою породу и носите её с собой.", "tagline": "Своя порода. Своя история."}, "zoom": {"title": "Каждый стежок — характер.", "text": "Портрет собаки вышивается нитью по оцифрованному эскизу. Плотная гладь, красная рамка, чёрная оверсайз-футболка.", "image": "img/hero_shirt.jpg"}, "emotional": "Не обязательно, чтобы собака жила с вами сейчас. Это может быть собака, о которой вы мечтаете. Собака из детства. Пёс близкого человека. Или просто та порода, которая всегда вам нравилась. У каждой вышивки может быть своя причина. Иногда это любовь. Иногда память. Иногда мечта. Но почти всегда — это способ носить рядом того, кто для вас важен.", "constructor": {"title": "Выберите свою породу", "caption": "Ту, что живёт рядом. Ту, о которой мечтаете. Ту, которую помните.", "hint": "Найдите свою породу или нажмите на неё — и она появится на футболке", "sizes": "S, M, L, XL, XXL", "price": "", "sizeChart": {"cols": ["Длина, см", "Ширина, см", "Длина рукава, см"], "rows": {}, "note": "Размеры в сантиметрах. Футболка оверсайз — сидит свободно."}}, "breeds": [{"id": "yorkie", "name": "Йоркширский терьер", "image": "img/yorkie_hd.jpg", "visible": true, "aliases": "йорк, йорки, йоркшир, йоркширский, yorkie, yorkshire terrier, york", "nameEn": "Yorkshire Terrier"}, {"id": "spitz", "name": "Шпиц", "image": "img/spitz_hd.jpg", "visible": true, "aliases": "померанский шпиц, померан, немецкий шпиц, pomeranian, spitz, шпицик", "nameEn": "Spitz"}, {"id": "bullterrier", "name": "Бультерьер", "image": "img/bullterrier_hd.jpg", "visible": true, "aliases": "бультер, булик, бультерьер, bull terrier, bullterrier, английский бультерьер", "nameEn": "Bull Terrier"}, {"id": "canecorso", "name": "Кане-корсо", "image": "img/canecorso_hd.jpg", "visible": true, "aliases": "кане корсо, корсо, cane corso, corso, итальянский мастиф", "nameEn": "Cane Corso"}], "custom": {"title": "Вышивка вашего питомца", "text": "Пришлите фото своей собаки — оцифруем портрет, добавим кличку и вышьем на футболке."}, "keychain": {"title": "Лапка в каждом конверте.", "text": "Брелок на чёрном кольце-тросике мы кладём в конверт с футболкой каждому покупателю. Бывают чёрные, прозрачные и красные."}, "bowls": {"enabled": true, "badge": "Скоро", "title": "Именные миски для собак.", "text": "Миска под заказ с кличкой вашей собаки и несколькими цветами на выбор.", "images": ["img/bowl1.jpg", "img/bowl2.jpg", "img/bowl3.jpg", "img/bowl4.jpg"], "preorder": {"enabled": true, "title": "Узнать о запуске первым", "text": "Оставьте кличку и контакт — напишем, как только миски появятся.", "colors": "Красный, Фиолетовый, Чёрный"}}, "about": {"title": "Мы — Макс и Саня.", "text": "Вместе мы создаём «Породу» — бренд про людей и их собак. Макс отвечает за визуальную часть: съёмки, дизайн и контент. Саня оцифровывает дизайны, настраивает вышивку и отвечает за техническую сторону производства.", "story": "Всё началось с добермана Мо. Он прожил с нами всего пять лет, но успел стать настоящей частью нашей жизни. Наверное, если бы не он, «Породы» не было бы. Поэтому для нас вышивка — это не просто изображение собаки на футболке. Это память, любовь, мечта или история, которую хочется показать."}, "finale": {"title": "У каждой собаки есть своё место в жизни человека.", "sub": "Носи тех, кого любишь."}, "socials": {"instagram": "https://www.instagram.com/poroda.emb/", "vk": "https://vk.ru/poroda_emb", "telegram": "https://t.me/poroda_emb", "orderTg": "https://t.me/MaksimGunt", "customTg": "https://t.me/whitevoronin"}, "admin": {"passHash": "d1319b27b8c2dce05b34de58953eb20e56bd101745de5ab536bf9433b3d0116b"}, "process": {"title": "От эскиза до футболки.", "steps": [{"label": "Эскиз", "title": "Портрет породы", "text": "Рисуем характер собаки: взгляд, шерсть, посадку."}, {"label": "Оцифровка", "title": "Каждый стежок — в программе", "text": "Саня оцифровывает дизайн и настраивает вышивку."}, {"label": "Вышивка", "title": "Плотная гладь", "text": "Портрет и красная рамка вышиваются нитью."}, {"label": "Футболка", "title": "Готово к носке", "text": "Чёрная оверсайз-футболка и брелок-лапка в конверте."}]}, "payment": {"priceNum": 0, "endpoint": "", "offerUrl": "", "privacyUrl": "", "delivery": [{"name": "СДЭК — до пункта выдачи", "price": 0, "note": "Стоимость по тарифу СДЭК, оплачивается при получении"}, {"name": "Почта России", "price": 0, "note": "Стоимость по тарифу Почты, оплачивается при получении"}, {"name": "Wildberries — до пункта выдачи", "price": 0, "note": "Стоимость по тарифу Wildberries, оплачивается при получении"}, {"name": "Ozon — до пункта выдачи", "price": 0, "note": "Стоимость по тарифу Ozon, оплачивается при получении"}], "abroadTitle": "Оплата из-за рубежа", "abroadText": "Карты иностранных банков не принимаются онлайн — напишите нам в Telegram, подберём удобный способ оплаты. Paying from abroad? Message us on Telegram."}, "orders": {"endpoint": ""}, "en": {"hero": {"eyebrow": "Dog breed embroidery on T-shirts", "title": "Poroda is about people and their dogs.", "subtitle": "Choose your breed and carry it with you."}, "zoom": {"title": "Every stitch has character.", "text": "Each portrait is embroidered from a digitised sketch: dense satin stitch, a red frame and a black oversized T-shirt."}, "emotional": "Your dog doesn't have to live with you right now. It can be the dog you dream of. The dog from your childhood. A loved one's dog. Or simply the breed you have always loved. Every embroidery can have its own reason. Sometimes it is love. Sometimes memory. Sometimes a dream. But almost always it is a way to carry someone who matters to you.", "constructor": {"title": "Choose your breed", "caption": "The one by your side. The one you dream of. The one you remember.", "hint": "Find your breed or tap it — and it appears on the T-shirt", "sizeChart": {"cols": ["Length, cm", "Width, cm", "Sleeve, cm"], "note": "Measurements in centimetres. Oversized fit."}}, "custom": {"title": "Your own dog", "text": "Send us a photo of your dog — we'll digitise the portrait, add the name and embroider it on a T-shirt."}, "keychain": {"title": "A paw in every envelope.", "text": "Every order comes with a paw keychain on a black steel-cable ring. They come in black, clear and red."}, "bowls": {"badge": "Coming soon", "title": "Personalised dog bowls.", "text": "Made to order with your dog's name and a choice of colours.", "preorder": {"title": "Be the first to know", "text": "Leave your dog's name and a contact — we'll message you as soon as the bowls are available.", "colors": "Red, Purple, Black"}}, "about": {"title": "We are Max and Sanya.", "text": "Together we make Poroda — a brand about people and their dogs. Max handles the visuals: photo shoots, design and content. Sanya digitises the designs, sets up the embroidery and runs the technical side of production.", "story": "It all started with Mo, our Dobermann. He was with us for only five years, but he became a real part of our lives. Without him, there would probably be no Poroda. That's why, for us, embroidery is not just a picture of a dog on a T-shirt. It's a memory, love, a dream or a story worth showing."}, "finale": {"title": "Every dog has its place in a person's life.", "sub": "Wear the ones you love."}, "process": {"title": "From sketch to T-shirt.", "steps": [{"label": "Sketch", "title": "A breed portrait", "text": "We draw the dog's character: the gaze, the coat, the posture."}, {"label": "Digitising", "title": "Every stitch, programmed", "text": "Sanya digitises the design and sets up the embroidery."}, {"label": "Embroidery", "title": "Dense satin stitch", "text": "The portrait and the red frame are embroidered in thread."}, {"label": "T-shirt", "title": "Ready to wear", "text": "A black oversized T-shirt and a paw keychain in the envelope."}]}, "payment": {"abroadTitle": "Paying from abroad", "abroadText": "Cards issued outside Russia can't be accepted online — message us on Telegram and we'll find a convenient way to pay.", "delivery": [{"name": "CDEK — pick-up point", "note": "CDEK rates apply, paid on delivery"}, {"name": "Russian Post", "note": "Post rates apply, paid on delivery"}, {"name": "Wildberries — pick-up point", "note": "Wildberries rates apply, paid on delivery"}, {"name": "Ozon — pick-up point", "note": "Ozon rates apply, paid on delivery"}]}}};
 </script>
 
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const LS_DRAFT='poroda_draft_v1', LS_GH='poroda_gh_v1';
+/* ---------- язык ---------- */
+const EN={"Коллекция": "Collection", "Процесс": "Process", "Конструктор": "Builder", "Аксессуары": "Accessories", "О бренде": "About", "Контакты": "Contacts", "Выбрать породу": "Choose your breed", "Вы видите черновик из админки — он ещё не опубликован": "You are viewing an unpublished draft from the admin panel", "Смотреть коллекцию": "See the collection", "Листайте": "Scroll", "Такой породы пока нет в коллекции": "This breed isn't in the collection yet", "Пришлите фото своей собаки — оцифруем портрет и вышьем его на футболке.": "Send us a photo of your dog — we'll digitise the portrait and embroider it on a T-shirt.", "Заказать свою породу": "Order your breed", "Размер": "Size", "Оформить заказ": "Place an order", "Оплата картой или СБП через ЮKassa": "Card or SBP payment via YooKassa", "Написать": "Message us", "Директ": "Direct", "ВКонтакте": "VK", "Сообщения": "Messages", "Портреты, вышитые": "Portraits embroidered", "нитью.": "in thread.", "В подарок": "Free gift", "Индивидуально": "Made to order", "Написать в Telegram": "Message us on Telegram", "Носи тех, кого любишь — У каждой породы своя история — Ваша собака. Ваша история —": "Wear the ones you love — Every breed has its story — Your dog. Your story —", "Личная принадлежность к породе. Футболки с вышивкой пород собак.": "Personal affiliation to the breed. T-shirts with embroidered dog breeds.", "Соцсети": "Social", "Telegram-канал": "Telegram channel", "Заказ": "Orders", "Заказ из коллекции — Макс": "Collection orders — Max", "Индивидуальный — Саня": "Custom orders — Sanya", "Poroda. Все права защищены.": "Poroda. All rights reserved.", "Вход для администратора": "Admin login", "Оформление заказа": "Checkout", "Ваш заказ": "Your order", "Вышивка на чёрной оверсайз-футболке": "Embroidery on a black oversized T-shirt", "Количество": "Quantity", "Получатель": "Recipient", "Имя и фамилия *": "Full name *", "Телефон *": "Phone *", "Email для чека *": "Email for the receipt *", "Telegram для связи": "Telegram (optional)", "Доставка": "Delivery", "Город *": "City *", "Индекс": "Postcode", "Индекс *": "Postcode *", "Адрес или пункт выдачи *": "Address or pick-up point *", "Комментарий к заказу": "Order comment", "Футболка": "T-shirt", "Итого": "Total", "Перейти к оплате": "Proceed to payment", "Вы перейдёте на защищённую страницу ЮKassa": "You'll be redirected to the secure YooKassa page", "Спасибо за заказ!": "Thank you for your order!", "Хорошо": "OK", "Таблица размеров": "Size chart", "Поделиться породой": "Share this breed", "Где мой заказ?": "Where is my order?", "Хочу такую миску": "I want this bowl", "Проверить": "Check", "Введите номер заказа и 4 последние цифры телефона, который вы указали в анкете.": "Enter your order number and the last 4 digits of the phone number you gave at checkout.", "Иван Петров": "John Smith", "Москва": "City", "Найти породу — например, йорк": "Find a breed — e.g. yorkie", "Например, удобное время для звонка": "E.g. best time to call", "Улица, дом, квартира или адрес ПВЗ": "Street, house, flat or pick-up point address", "Кличка собаки *": "Dog's name *", "Ваше имя": "Your name", "Телефон или Telegram *": "Phone or Telegram *", "Номер заказа, например P1A2B3": "Order number, e.g. P1A2B3", "4 последние цифры телефона": "Last 4 digits of your phone", "Закрыть": "Close", "Меньше": "Less", "Больше": "More", "Меню": "Menu", "Очистить": "Clear", "Поиск породы": "Search breeds", "Чёрная оверсайз-футболка": "Black oversized T-shirt", "Брелок-лапка Poroda": "Poroda paw keychain", "Вышивка · чёрная оверсайз-футболка": "Embroidery · black oversized T-shirt", "Футболка × ": "T-shirt × ", "по запросу": "on request", "при получении": "paid on delivery", "бесплатно": "free", "Оплатить": "Pay", "Отправить заказ": "Send order", "Вы перейдёте на защищённую страницу оплаты ЮKassa": "You'll be redirected to the secure YooKassa payment page", "Онлайн-оплата скоро заработает — пока заказ уйдёт нам в Telegram": "Online payment is coming soon — for now your order will be sent to us on Telegram", "Проверьте выделенные поля": "Please check the highlighted fields", "Нужно согласие с условиями": "Please accept the terms", "Выберите размер": "Please choose a size", "Выберите породу": "Please choose a breed", "Создаём платёж…": "Creating payment…", "Отправляем заказ…": "Sending order…", "Почти готово!": "Almost done!", "Заказ принят!": "Order received!", "Проверяем оплату…": "Checking payment…", "Секунду.": "Just a second.", "Оплата прошла!": "Payment successful!", "Оплата не прошла": "Payment failed", "Ждём подтверждения банка": "Waiting for the bank", "Текст заказа скопирован — вставьте его в чат": "Order text copied — paste it into the chat", "Ссылка скопирована": "Link copied", "Узнать о запуске первым": "Be the first to know", "Заявка принята! Напишем, как только миски появятся.": "Request received! We'll contact you as soon as the bowls are available.", "Укажите кличку и контакт для связи": "Please enter the dog's name and a contact", "Не удалось отправить. Напишите нам в Telegram.": "Couldn't send. Please message us on Telegram.", "Заказ не найден. Проверьте номер и цифры телефона": "Order not found. Check the number and phone digits", "Укажите номер заказа и 4 последние цифры телефона": "Enter the order number and last 4 phone digits", "Трек-номер": "Tracking number", "Новый": "New", "В работе": "In progress", "Оплачен": "Paid", "Отправлен": "Shipped", "Выполнен": "Completed", "Отменён": "Cancelled", "Онлайн-оплата скоро заработает": "Online payment coming soon", "Размеры в сантиметрах. Футболка оверсайз — сидит свободно.": "Measurements in cm. Oversized fit."};
+let LANG=(()=>{try{const v=localStorage.getItem('poroda_lang');if(v)return v}catch(_){}return /^ru|^be|^uk|^kk|^hy/i.test(navigator.language||'ru')?'ru':'en'})();
+const t=s=>LANG==='en'&&EN[s]!==undefined?EN[s]:s;
+const STATIC=[];
+function collectStatic(){
+  const roots=['.nav','#draftBar','main','footer','#co','#coDone','#szMod','#trMod'].map(q=>document.querySelector(q)).filter(Boolean);
+  for(const r of roots){
+    const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('[data-k],[data-kx],#breedList,#grid,#slants,#words,#sizes,#coDel,.adm')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    let n; while(n=w.nextNode()){const k=n.nodeValue.trim(); if(EN[k]!==undefined) STATIC.push({n,k,lead:n.nodeValue.match(/^\s*/)[0],tail:n.nodeValue.match(/\s*$/)[0]})}
+    r.querySelectorAll('[placeholder],[aria-label],[alt]').forEach(el=>['placeholder','aria-label','alt'].forEach(a=>{const v=el.getAttribute(a); if(v&&EN[v]!==undefined) STATIC.push({el,a,k:v})}));
+  }
+}
+function applyStatic(){
+  for(const x of STATIC){const v=t(x.k); if(x.n) x.n.nodeValue=x.lead+v+x.tail; else x.el.setAttribute(x.a,v)}
+  document.documentElement.lang=LANG; const lb=document.getElementById('langBtn'); if(lb) lb.textContent=LANG==='en'?'RU':'EN';
+}
 let D=null, state={breed:0,size:null};
 
 const get=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
@@ -879,15 +979,19 @@ async function load(){
 
 /* ---------- render site ---------- */
 function visibleBreeds(){return D.breeds.filter(b=>b.visible!==false)}
+const tx=p=>{if(LANG==='en'){const v=get(D.en||{},p);if(v!=null&&String(v).trim()!=='')return v}return get(D,p)??''};
+const bn=b=>LANG==='en'&&b.nameEn?b.nameEn:b.name;
 function render(){
-  $$('[data-k]').forEach(el=>{el.textContent=get(D,el.dataset.k)??''});
+  $$('[data-k]').forEach(el=>{el.textContent=tx(el.dataset.k)});
+  $$('[data-kx]').forEach(el=>{el.textContent=tx(el.dataset.kx)});
+  applyStatic(); renderExtras();
   renderProcess();
   // words
   const w=$('#words'); w.innerHTML=''; if(window.__EL)window.__EL.lastN=-1;
-  (D.emotional||'').split(/\s+/).filter(Boolean).forEach(t=>{const s=document.createElement('span');s.textContent=t+' ';if(/любовь|память|мечта|важен/i.test(t))s.classList.add('r');w.appendChild(s)});
+  String(tx('emotional')).split(/\s+/).filter(Boolean).forEach(x=>{const s=document.createElement('span');s.textContent=x+' ';if(/любовь|память|мечта|важен|love|memor|dream|matter/i.test(x))s.classList.add('r');w.appendChild(s)});
   // breeds
   const vb=visibleBreeds(); if(state.breed>=vb.length) state.breed=0;
-  $('#breedList').innerHTML=vb.map((b,i)=>`<button class="breed-btn${i===state.breed?' on':''}" data-i="${i}"><span class="th"><img src="${esc(b.image)}" alt=""></span><span class="nm">${esc(b.name)}</span><span class="ix">${String(i+1).padStart(2,'0')}</span></button>`).join('');
+  $('#breedList').innerHTML=vb.map((b,i)=>`<button class="breed-btn${i===state.breed?' on':''}" data-i="${i}"><span class="th"><img src="${esc(b.image)}" alt=""></span><span class="nm">${esc(bn(b))}</span><span class="ix">${String(i+1).padStart(2,'0')}</span></button>`).join('');
   $('#bnoneBtn').href=D.socials.customTg||'#'; filterBreeds();
   $$('.breed-btn').forEach(b=>b.onclick=()=>pickBreed(+b.dataset.i));
   const sizes=(D.constructor.sizes||'').split(',').map(s=>s.trim()).filter(Boolean);
@@ -897,7 +1001,7 @@ function render(){
   $('#price').textContent=D.constructor.price||(priceNum()?fmt(priceNum()):'');
   setEmb(false);
   // grid
-  $('#grid').innerHTML=vb.map((b,i)=>`<div class="card rv" data-i="${i}"><div class="in3d"><img src="${esc(b.image)}" alt="${esc(b.name)}" loading="lazy"><div class="cap"><b>${esc(b.name)}</b><span>Вышивка · чёрная оверсайз-футболка</span></div></div></div>`).join('');
+  $('#grid').innerHTML=vb.map((b,i)=>`<div class="card rv" data-i="${i}"><div class="in3d"><img src="${esc(b.image)}" alt="${esc(bn(b))}" loading="lazy"><div class="cap"><b>${esc(bn(b))}</b><span>${t('Вышивка · чёрная оверсайз-футболка')}</span></div></div></div>`).join('');
   $$('.card').forEach(c=>{c.onclick=()=>{pickBreed(+c.dataset.i);$('#builder').scrollIntoView({behavior:'smooth'})};tilt(c,c.querySelector('.in3d'),8)});
   // bowls
   $('#bowls').style.display=D.bowls.enabled===false?'none':'';
@@ -913,9 +1017,9 @@ function filterBreeds(){
   const raw=$('#bq').value, q=norm(raw); const vb=visibleBreeds(); let shown=[];
   $('.bsearch').classList.toggle('has',!!raw);
   $$('.breed-btn').forEach(btn=>{
-    const b=vb[+btn.dataset.i]; const hay=[b.name,...String(b.aliases||'').split(',')].map(norm);
+    const b=vb[+btn.dataset.i]; const hay=[b.name,b.nameEn||'',...String(b.aliases||'').split(',')].map(norm);
     const ok=!q||hay.some(h=>h.includes(q)); btn.style.display=ok?'':'none'; if(ok)shown.push(+btn.dataset.i);
-    const nm=btn.querySelector('.nm'); const name=b.name;
+    const nm=btn.querySelector('.nm'); const name=bn(b);
     if(q&&raw.trim()){const i=name.toLowerCase().replace(/ё/g,'е').indexOf(raw.trim().toLowerCase().replace(/ё/g,'е'));
       nm.innerHTML=i<0?esc(name):esc(name.slice(0,i))+'<mark>'+esc(name.slice(i,i+raw.trim().length))+'</mark>'+esc(name.slice(i+raw.trim().length))}
     else nm.textContent=name;
@@ -929,7 +1033,7 @@ $('#bqClear').onclick=()=>{$('#bq').value='';filterBreeds();$('#bq').focus()};
 function setEmb(anim=true){
   const b=visibleBreeds()[state.breed]; const e=$('#emb'), im=$('#embImg');
   if(!b){im.removeAttribute('src');return}
-  im.src=b.image; im.alt='Вышивка: '+b.name;
+  im.src=b.image; im.alt=bn(b);
   if(anim){e.classList.remove('stitch');void e.offsetWidth;e.classList.add('stitch')}
 }
 function pickBreed(i){
@@ -938,7 +1042,7 @@ function pickBreed(i){
 $('#orderTg').onclick=async()=>{
   const b=visibleBreeds()[state.breed];
   const txt=`Здравствуйте! Хочу футболку Poroda с вышивкой «${b?b.name:''}», размер ${state.size||'—'}.`;
-  try{await navigator.clipboard.writeText(txt);toast('Текст заказа скопирован — вставьте его в чат')}catch(e){toast(txt)}
+  try{await navigator.clipboard.writeText(txt);toast(t('Текст заказа скопирован — вставьте его в чат'))}catch(e){toast(txt)}
 };
 
 
@@ -962,7 +1066,7 @@ function renderProcess(){
   const P=D.process||{}; const st=P.steps||[];
   const b=visibleBreeds()[0]; const img=b?b.image:'';
   const pics=[img,img,img,D.zoom.image||'img/hero_shirt.jpg'];
-  $('#slants').innerHTML=st.slice(0,4).map((x,i)=>`<div class="slant s${i+1}"><img src="${esc(pics[i])}" alt="" loading="lazy"><div class="lab">${esc(x.label)}</div><div class="tt">${esc(x.title)}<small>${esc(x.text)}</small></div></div>`).join('');
+  $('#slants').innerHTML=st.slice(0,4).map((x,i)=>`<div class="slant s${i+1}"><img src="${esc(pics[i])}" alt="" loading="lazy"><div class="lab">${esc(tx(`process.steps.${i}.label`))}</div><div class="tt">${esc(tx(`process.steps.${i}.title`))}<small>${esc(tx(`process.steps.${i}.text`))}</small></div></div>`).join('');
   J.slants=$$('.slant');
 }
 /* ---- journey engine: smoothed scroll scrubbing ---- */
@@ -996,25 +1100,80 @@ let jRun=false;
 function jKick(){ if(jRun) return; jRun=true; (function loop(){ const more=jFrame(false); if(more) requestAnimationFrame(loop); else jRun=false })() }
 
 
+
+/* ---------- extras: size chart, track, preorder, share, lang ---------- */
+function sizeChart(){const c=D.constructor.sizeChart||{};const rows=c.rows||{};const sizes=(D.constructor.sizes||'').split(',').map(x=>x.trim()).filter(Boolean);
+  const cols=(c.cols||[]).map((x,i)=>LANG==='en'?(get(D.en||{},`constructor.sizeChart.cols.${i}`)||x):x);
+  const has=sizes.some(z=>(rows[z]?Object.values(rows[z]):[]).some(v=>String(v).trim()));
+  return {has,cols,rows,sizes,note:tx('constructor.sizeChart.note')}}
+function renderExtras(){
+  const sc=sizeChart(); $('#szLink').hidden=!sc.has;
+  const E=!!D.orders?.endpoint; $$('.trk-open').forEach(x=>{if(x.id!=='coDoneTrk')x.hidden=!E});
+  const pr=D.bowls.preorder||{}; $('#preForm').style.display=pr.enabled===false?'none':'';
+  const cols=String(tx('bowls.preorder.colors')||'').split(',').map(x=>x.trim()).filter(Boolean);
+  $('#preColor').innerHTML=`<option value="">${LANG==='en'?'Bowl colour':'Цвет миски'}</option>`+cols.map(c=>`<option>${esc(c)}</option>`).join('');
+}
+$('#szLink').onclick=()=>{const sc=sizeChart();
+  $('#szTbl').innerHTML=`<thead><tr><th>${LANG==='en'?'Size':'Размер'}</th>${sc.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${sc.sizes.map(z=>`<tr class="${z===state.size?'on':''}"><td>${esc(z)}</td>${sc.cols.map((_,i)=>`<td>${esc((sc.rows[z]||{})[i]||'—')}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#szNote').textContent=sc.note||''; $('#szMod').hidden=false};
+$$('[data-mclose]').forEach(b=>b.onclick=()=>b.closest('.mod').hidden=true);
+$$('.mod').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.hidden=true}));
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.mod').forEach(m=>m.hidden=true)});
+/* track */
+const TRS=['Новый','В работе','Оплачен','Отправлен','Выполнен'];
+function openTrack(id,ph){$('#trMod').hidden=false;$('#trRes').innerHTML='';if(id)$('#trId').value=id;if(ph)$('#trPh').value=ph;($('#trId').value?$('#trPh'):$('#trId')).focus();if(id&&ph)$('#trForm').requestSubmit()}
+$$('.trk-open').forEach(b=>{if(b.id!=='coDoneTrk')b.addEventListener('click',e=>{e.preventDefault();let l={};try{l=JSON.parse(localStorage.getItem('poroda_last_order')||'{}')}catch(_){}openTrack(l.id,'')})});
+$('#trForm').onsubmit=async e=>{e.preventDefault();const R=$('#trRes');R.innerHTML='<p class="mod-note">…</p>';
+  try{const r=await fetch(D.orders.endpoint,{method:'POST',body:JSON.stringify({action:'track',id:$('#trId').value.trim(),phone4:$('#trPh').value.trim()})});const j=await r.json();
+    if(j.error)throw new Error(t(j.error)||j.error);
+    const i=TRS.indexOf(j.status), cancel=j.status==='Отменён';
+    R.innerHTML=`<div class="tr-card"><span class="mod-note" style="margin:0">${esc(j.id)} · ${new Date(j.created).toLocaleDateString(LANG==='en'?'en-GB':'ru-RU')}</span><b>${esc(t(j.status))}</b>
+      ${cancel?'':`<div class="tr-steps">${TRS.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`}
+      <p>${esc(j.breed)} · ${esc(j.size)}${Number(j.qty)>1?' × '+esc(j.qty):''} · ${esc(j.delivery)}</p>${j.track?`<p><b style="display:inline;font-size:14px">${t('Трек-номер')}:</b> ${esc(j.track)}</p>`:''}</div>`;
+  }catch(x){R.innerHTML=`<p class="tr-err">${esc(x.message||'')}</p>`}};
+/* bowls preorder */
+$('#preForm').onsubmit=async e=>{e.preventDefault();const f=e.target,M=$('#preMsg');M.className='pre-msg';M.textContent='';
+  const o={pet:f.pet.value.trim(),color:f.color.value,name:f.name.value.trim(),contact:f.contact.value.trim(),website:f.website.value};
+  f.pet.classList.toggle('bad',!o.pet);f.contact.classList.toggle('bad',o.contact.length<4);
+  if(!o.pet||o.contact.length<4){M.className='pre-msg bad';M.textContent=t('Укажите кличку и контакт для связи');return}
+  const btn=f.querySelector('.btn');btn.disabled=true;
+  try{
+    if(D.orders?.endpoint){const r=await fetch(D.orders.endpoint,{method:'POST',body:JSON.stringify({action:'preorder',preorder:o})});const j=await r.json();if(j.error)throw new Error(j.error)}
+    else{const txt=`Хочу именную миску Poroda\nКличка: ${o.pet}\nЦвет: ${o.color||'—'}\nИмя: ${o.name}\nКонтакт: ${o.contact}`;try{await navigator.clipboard.writeText(txt)}catch(_){}setTimeout(()=>location.href=D.socials.orderTg,600)}
+    f.reset();M.className='pre-msg ok';M.textContent=t('Заявка принята! Напишем, как только миски появятся.');
+  }catch(x){M.className='pre-msg bad';M.textContent=t('Не удалось отправить. Напишите нам в Telegram.')}
+  btn.disabled=false};
+/* share breed */
+$('#shareBtn').onclick=async()=>{const b=visibleBreeds()[state.breed];if(!b)return;const url=location.origin+location.pathname+'#b-'+encodeURIComponent(b.id);
+  const title='Poroda — '+bn(b);
+  if(navigator.share){try{await navigator.share({title,url});return}catch(_){}}
+  try{await navigator.clipboard.writeText(url);toast(t('Ссылка скопирована'))}catch(_){toast(url)}};
+function openBreedFromHash(){const m=/^#b-(.+)$/.exec(location.hash);if(!m)return;const id=decodeURIComponent(m[1]);const i=visibleBreeds().findIndex(b=>b.id===id);
+  if(i>=0){pickBreed(i);setTimeout(()=>$('#builder').scrollIntoView({behavior:'smooth'}),300)}}
+addEventListener('hashchange',openBreedFromHash);
+/* language */
+$('#langBtn').onclick=()=>{LANG=LANG==='en'?'ru':'en';try{localStorage.setItem('poroda_lang',LANG)}catch(_){}render();filterBreeds()};
+
 /* =============== CHECKOUT =============== */
 const fmt=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n))+'\u00a0₽';
 const priceNum=()=>Number((D.payment||{}).priceNum)||0;
 const CO={qty:1,del:0};
 function coDeliv(){return ((D.payment||{}).delivery||[]).filter(x=>x&&x.name)}
 function openCheckout(){
-  const b=visibleBreeds()[state.breed]; if(!b){toast('Выберите породу');return}
-  $('#coImg').src=b.image; $('#coBreed').textContent=b.name;
+  const b=visibleBreeds()[state.breed]; if(!b){toast(t('Выберите породу'));return}
+  $('#coImg').src=b.image; $('#coBreed').textContent=bn(b);
   const sizes=(D.constructor.sizes||'').split(',').map(x=>x.trim()).filter(Boolean);
   $('#coSize').innerHTML=sizes.map(x=>`<option${x===state.size?' selected':''}>${esc(x)}</option>`).join('');
   const dl=coDeliv(); if(CO.del>=dl.length) CO.del=0;
-  $('#coDel').innerHTML=dl.map((d,i)=>`<label class="co-opt"><input type="radio" name="del" value="${i}"${i===CO.del?' checked':''}><span><b>${esc(d.name)}</b>${d.note?`<small>${esc(d.note)}</small>`:''}</span><span class="pr">${Number(d.price)>0?fmt(Number(d.price)):'—'}</span></label>`).join('');
+  $('#coDel').innerHTML=dl.map((d,i)=>`<label class="co-opt"><input type="radio" name="del" value="${i}"${i===CO.del?' checked':''}><span><b>${esc(tx(`payment.delivery.${i}.name`))}</b>${d.note?`<small>${esc(tx(`payment.delivery.${i}.note`))}</small>`:''}</span><span class="pr">${Number(d.price)>0?fmt(Number(d.price)):'—'}</span></label>`).join('');
   $$('#coDel input').forEach(r=>r.onchange=()=>{CO.del=+r.value;coCalc()});
   const P=D.payment||{};
-  $('#coAgreeTxt').innerHTML='Согласен(на) с '+(P.offerUrl?`<a href="${esc(P.offerUrl)}" target="_blank" rel="noopener">условиями оферты</a>`:'условиями заказа')+' и '+(P.privacyUrl?`<a href="${esc(P.privacyUrl)}" target="_blank" rel="noopener">обработкой персональных данных</a>`:'обработкой персональных данных');
+  const en=LANG==='en';
+  $('#coAgreeTxt').innerHTML=(en?'I agree to the ':'Согласен(на) с ')+(P.offerUrl?`<a href="${esc(P.offerUrl)}" target="_blank" rel="noopener">${en?'terms of sale':'условиями оферты'}</a>`:(en?'order terms':'условиями заказа'))+(en?' and the ':' и ')+(P.privacyUrl?`<a href="${esc(P.privacyUrl)}" target="_blank" rel="noopener">${en?'processing of personal data':'обработкой персональных данных'}</a>`:(en?'processing of personal data':'обработкой персональных данных'));
   try{const sv=JSON.parse(localStorage.getItem('poroda_buyer')||'{}');['name','phone','email','tg','city','zip','address'].forEach(k=>{const el=$('#coForm [name='+k+']');if(el&&!el.value&&sv[k])el.value=sv[k]})}catch(e){}
   const live=!!P.endpoint;
   $('#coPay').dataset.live=live?'1':'';
-  $('#coFootNote').textContent=live?'Вы перейдёте на защищённую страницу оплаты ЮKassa':'Онлайн-оплата скоро заработает — пока заказ уйдёт нам в Telegram';
+  $('#coFootNote').textContent=live?t('Вы перейдёте на защищённую страницу оплаты ЮKassa'):(D.orders?.endpoint?'':t('Онлайн-оплата скоро заработает — пока заказ уйдёт нам в Telegram'));
   $('#coErr').textContent=''; $$('#coForm .bad').forEach(x=>x.classList.remove('bad'));
   coCalc();
   $('#co').classList.add('open'); $('#co').setAttribute('aria-hidden','false'); document.body.classList.add('co-lock');
@@ -1023,14 +1182,14 @@ function closeCheckout(){$('#co').classList.remove('open');$('#co').setAttribute
 function coCalc(){
   const pr=priceNum(), d=coDeliv()[CO.del], dp=d?Number(d.price)||0:0;
   $('#coQty').value=CO.qty;
-  $('#coLineItem').textContent=`Футболка × ${CO.qty}`;
-  $('#coLineItemSum').textContent=pr?fmt(pr*CO.qty):'по запросу';
-  $('#coLineDel').textContent=d?(dp>0?fmt(dp):(d.note?'при получении':'бесплатно')):'—';
+  $('#coLineItem').textContent=t('Футболка × ')+CO.qty;
+  $('#coLineItemSum').textContent=pr?fmt(pr*CO.qty):t('по запросу');
+  $('#coLineDel').textContent=d?(dp>0?fmt(dp):(d.note?t('при получении'):t('бесплатно'))):'—';
   const tot=pr*CO.qty+dp;
   $('#coTotal').textContent=pr?fmt(tot):'—';
   const live=$('#coPay').dataset.live==='1';
-  $('#coPay').textContent=live&&pr?`Оплатить ${fmt(tot)}`:'Отправить заказ';
-  const needZip=d&&/почт/i.test(d.name); $('#coZip').required=!!needZip; $('#coZip').previousElementSibling.textContent='Индекс'+(needZip?' *':'');
+  $('#coPay').textContent=live&&pr?`${t('Оплатить')} ${fmt(tot)}`:t('Отправить заказ');
+  const needZip=d&&/почт/i.test(d.name); $('#coZip').required=!!needZip; $('#coZip').previousElementSibling.textContent=t('Индекс'+(needZip?' *':''));
 }
 $('#checkoutBtn').onclick=openCheckout;
 $$('#co [data-close]').forEach(x=>x.onclick=closeCheckout);
@@ -1040,7 +1199,7 @@ $('#qPlus').onclick=()=>{CO.qty=Math.min(10,CO.qty+1);coCalc()};
 $('#coSize').onchange=e=>{state.size=e.target.value;$$('.size').forEach(x=>x.classList.toggle('on',x.textContent===state.size))};
 function coCollect(){
   const f=$('#coForm'), g=n=>(f.elements[n]?.value||'').trim();
-  const o={breed:visibleBreeds()[state.breed]?.name||'',breedId:visibleBreeds()[state.breed]?.id||'',size:g('size'),qty:CO.qty,
+  const o={lang:LANG,breed:visibleBreeds()[state.breed]?.name||'',breedId:visibleBreeds()[state.breed]?.id||'',size:g('size'),qty:CO.qty,
     name:g('name'),phone:g('phone'),email:g('email'),tg:g('tg'),delivery:CO.del,deliveryName:coDeliv()[CO.del]?.name||'',
     city:g('city'),zip:g('zip'),address:g('address'),comment:g('comment'),website:g('website')};
   const bad=[];
@@ -1053,9 +1212,9 @@ function coCollect(){
   $$('#coForm .co-f').forEach(x=>x.classList.remove('bad'));
   bad.forEach(n=>f.elements[n]?.closest('.co-f')?.classList.add('bad'));
   const agree=$('#coAgree').checked; $('.co-ok').classList.toggle('bad',!agree);
-  if(bad.length){$('#coErr').textContent='Проверьте выделенные поля';f.elements[bad[0]]?.focus();return null}
-  if(!agree){$('#coErr').textContent='Нужно согласие с условиями';return null}
-  if(!o.size){$('#coErr').textContent='Выберите размер';return null}
+  if(bad.length){$('#coErr').textContent=t('Проверьте выделенные поля');f.elements[bad[0]]?.focus();return null}
+  if(!agree){$('#coErr').textContent=t('Нужно согласие с условиями');return null}
+  if(!o.size){$('#coErr').textContent=t('Выберите размер');return null}
   return o;
 }
 function orderText(o,id){
@@ -1073,37 +1232,39 @@ $('#coForm').onsubmit=async e=>{
   o.payment=online?'ожидает оплаты онлайн':'не оплачен';
   let oid=null;
   if(D.orders?.endpoint){
-    const b0=$('#coPay'); b0.disabled=true; const t0=b0.textContent; b0.textContent='Отправляем заказ…';
+    const b0=$('#coPay'); b0.disabled=true; const t0=b0.textContent; b0.textContent=t('Отправляем заказ…');
     try{const r=await fetch(D.orders.endpoint,{method:'POST',body:JSON.stringify({action:'create',order:o})});const j=await r.json();if(j.error)throw new Error(j.error);oid=j.id}
     catch(err){ if(/спам|Слишком/i.test(err.message||'')){$('#coErr').textContent=err.message;b0.disabled=false;b0.textContent=t0;return} oid=null }
     b0.disabled=false; b0.textContent=t0;
   }
   if(!online&&oid){
-    closeCheckout(); showDone('Заказ принят!',`Номер заказа — ${oid}. Мы свяжемся с вами по телефону или в Telegram, чтобы подтвердить заказ и договориться об оплате.`); return;
+    closeCheckout(); try{localStorage.setItem('poroda_last_order',JSON.stringify({id:oid,ph:o.phone.replace(/\D/g,'').slice(-4)}))}catch(_){}
+    showDone(t('Заказ принят!'),LANG==='en'?`Your order number is ${oid}. We'll contact you by phone or Telegram to confirm the order and payment.`:`Номер заказа — ${oid}. Мы свяжемся с вами по телефону или в Telegram, чтобы подтвердить заказ и договориться об оплате.`,true); return;
   }
   if(!online){
     const txt=orderText(o,id);
     try{await navigator.clipboard.writeText(txt)}catch(_){}
-    closeCheckout(); showDone('Почти готово!','Текст заказа скопирован. Сейчас откроется Telegram — вставьте его в чат, и мы пришлём реквизиты для оплаты.');
+    closeCheckout(); showDone(t('Почти готово!'),LANG==='en'?'Your order text has been copied. Telegram will open now — paste it into the chat and we will send you payment details.':'Текст заказа скопирован. Сейчас откроется Telegram — вставьте его в чат, и мы пришлём реквизиты для оплаты.');
     setTimeout(()=>{location.href=D.socials.orderTg},900); return;
   }
-  const btn=$('#coPay'); btn.disabled=true; const t=btn.textContent; btn.textContent='Создаём платёж…';
+  const btn=$('#coPay'); btn.disabled=true; const t0=btn.textContent; btn.textContent=t('Создаём платёж…');
   try{
     const r=await fetch(P.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,order:oid||id})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.confirmation_url) throw new Error(j.error||'Не удалось создать платёж');
     try{localStorage.setItem('poroda_last_pay',JSON.stringify({id:j.id,order:id,t:Date.now()}))}catch(_){}
     location.href=j.confirmation_url;
-  }catch(err){ $('#coErr').textContent=err.message+'. Попробуйте ещё раз или напишите нам в Telegram.'; btn.disabled=false; btn.textContent=t }
+  }catch(err){ $('#coErr').textContent=err.message+'. Попробуйте ещё раз или напишите нам в Telegram.'; btn.disabled=false; btn.textContent=t0 }
 };
-function showDone(t,p){$('#coDoneT').textContent=t;$('#coDoneP').textContent=p;$('#coDone').hidden=false}
+function showDone(ti,p,trk){$('#coDoneT').textContent=ti;$('#coDoneP').textContent=p;$('#coDoneTrk').hidden=!(trk&&D.orders?.endpoint);$('#coDone').hidden=false}
+$('#coDoneTrk').onclick=()=>{$('#coDone').hidden=true;let l={};try{l=JSON.parse(localStorage.getItem('poroda_last_order')||'{}')}catch(_){}openTrack(l.id,l.ph)};
 $('#coDoneOk').onclick=()=>{$('#coDone').hidden=true;if(location.hash==='#paid')history.replaceState(null,'',location.pathname)};
 async function checkPaid(){
   if(location.hash!=='#paid') return;
   let last=null; try{last=JSON.parse(localStorage.getItem('poroda_last_pay')||'null')}catch(_){}
   const P=D.payment||{};
   if(!last||!P.endpoint){showDone('Спасибо за заказ!','Мы получили его и свяжемся с вами в ближайшее время.');return}
-  showDone('Проверяем оплату…','Секунду.');
+  showDone(t('Проверяем оплату…'),t('Секунду.'));
   try{
     const r=await fetch(P.endpoint+(P.endpoint.includes('?')?'&':'?')+'action=status&id='+encodeURIComponent(last.id));
     const j=await r.json();
@@ -1262,6 +1423,10 @@ function admRender(){
   }
   if(A.tab==='shop'){
     h=`<div class="box"><h3>Цена и размеры</h3>${F('constructor.price','Цена (оставьте пустым, чтобы скрыть)','input','например, 4 900 ₽')}${F('constructor.sizes','Размеры через запятую')}</div>
+    <div class="box"><h3>Таблица размеров</h3><p class="note" style="margin-bottom:12px">Пока все клетки пустые, ссылка «Таблица размеров» на сайте не показывается.</p>
+      <div class="tbl-w"><table class="tbl"><thead><tr><th>Размер</th>${[0,1,2].map(i=>`<th><input data-p="constructor.sizeChart.cols.${i}" value="${esc(get(D,'constructor.sizeChart.cols.'+i)??'')}" style="width:100%;min-width:90px;border:1px solid var(--line);padding:6px;font-size:13px"></th>`).join('')}</tr></thead>
+      <tbody>${(D.constructor.sizes||'').split(',').map(z=>z.trim()).filter(Boolean).map(z=>`<tr><td><b>${esc(z)}</b></td>${[0,1,2].map(i=>`<td><input data-p="constructor.sizeChart.rows.${esc(z)}.${i}" value="${esc(get(D,`constructor.sizeChart.rows.${z}.${i}`)??'')}" inputmode="decimal" style="width:100%;min-width:60px;border:1px solid var(--line);padding:6px;font-size:14px"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      ${F('constructor.sizeChart.note','Примечание под таблицей')}</div>
     <div class="box"><h3>Индивидуальный заказ</h3>${F('custom.title','Заголовок')}${F('custom.text','Текст','textarea')}</div>
     <p class="note">Кнопка «Заказать в Telegram» копирует текст заказа (порода + размер) и открывает чат по ссылке «Заказ из коллекции» во вкладке «Контакты».</p>`;
   }
@@ -1269,7 +1434,20 @@ function admRender(){
     h=`<div class="box"><h3>Брелок</h3>${F('keychain.title','Заголовок')}${F('keychain.text','Текст','textarea')}</div>
     <div class="box"><h3>Миски</h3><label class="chk" style="margin-bottom:16px"><input type="checkbox" data-p="bowls.enabled" ${D.bowls.enabled!==false?'checked':''}> Показывать блок «Миски»</label>
     ${F('bowls.badge','Плашка')}${F('bowls.title','Заголовок')}${F('bowls.text','Текст','textarea')}
+    <label class="chk" style="margin:6px 0 16px"><input type="checkbox" data-p="bowls.preorder.enabled" ${D.bowls.preorder?.enabled!==false?'checked':''}> Показывать форму предзаказа</label>${F('bowls.preorder.title','Заголовок формы предзаказа')}${F('bowls.preorder.text','Текст формы')}${F('bowls.preorder.colors','Цвета мисок через запятую')}
     <div class="fld"><label>Фото</label><div class="bowl-adm">${(D.bowls.images||[]).map((s,i)=>`<div class="pv"><img src="${esc(s)}"><button data-bdel="${i}">✕</button></div>`).join('')}<label class="add">+<input type="file" accept="image/*" id="addBowl" hidden></label></div></div></div>`;
+  }
+  if(A.tab==='en'){
+    D.en=D.en||{}; const E=(p,l,ta)=>F('en.'+p,l+(get(D,p)?` <span style="text-transform:none;letter-spacing:0;font-weight:400">· RU: ${esc(String(get(D,p)).slice(0,60))}${String(get(D,p)).length>60?'…':''}</span>`:''),ta?'textarea':'input');
+    h=`<p class="note" style="margin-bottom:16px">Английская версия включается кнопкой EN в шапке сайта, а у посетителей с нерусским браузером — сама. Пустое поле — на сайте будет русский текст.</p>
+    <div class="box"><h3>Породы</h3>${D.breeds.map((b,i)=>F(`breeds.${i}.nameEn`,b.name)).join('')}</div>
+    <div class="box"><h3>Первый экран</h3>${E('hero.eyebrow','Надзаголовок')}${E('hero.title','Слоган',1)}${E('hero.subtitle','Подзаголовок')}</div>
+    <div class="box"><h3>Процесс</h3>${E('process.title','Заголовок')}${(D.process?.steps||[]).map((x,i)=>E(`process.steps.${i}.label`,`Панель ${i+1}: метка`)+E(`process.steps.${i}.title`,'Заголовок')+E(`process.steps.${i}.text`,'Подпись')).join('')}</div>
+    <div class="box"><h3>Эмоциональный текст</h3>${E('emotional','Текст',1)}</div>
+    <div class="box"><h3>Конструктор</h3>${E('constructor.title','Заголовок')}${E('constructor.caption','Подпись')}${E('constructor.hint','Подсказка')}${E('constructor.sizeChart.note','Примечание к таблице размеров')}${[0,1,2].map(i=>E(`constructor.sizeChart.cols.${i}`,`Колонка размеров ${i+1}`)).join('')}</div>
+    <div class="box"><h3>Индивидуальный заказ, брелок, миски</h3>${E('custom.title','Заголовок')}${E('custom.text','Текст',1)}${E('keychain.title','Брелок: заголовок')}${E('keychain.text','Брелок: текст',1)}${E('bowls.badge','Миски: плашка')}${E('bowls.title','Миски: заголовок')}${E('bowls.text','Миски: текст',1)}${E('bowls.preorder.title','Предзаказ: заголовок')}${E('bowls.preorder.text','Предзаказ: текст')}${E('bowls.preorder.colors','Цвета через запятую')}</div>
+    <div class="box"><h3>О бренде и финал</h3>${E('about.title','Заголовок')}${E('about.text','Кто мы',1)}${E('about.story','История',1)}${E('finale.title','Финальная строка',1)}${E('finale.sub','Подпись')}</div>
+    <div class="box"><h3>Доставка и оплата из-за рубежа</h3>${(D.payment?.delivery||[]).map((d,i)=>E(`payment.delivery.${i}.name`,'Способ')+E(`payment.delivery.${i}.note`,'Подпись')).join('')}${E('payment.abroadTitle','Плашка: заголовок')}${E('payment.abroadText','Плашка: текст',1)}</div>`;
   }
   if(A.tab==='pay'){
     D.payment=D.payment||{delivery:[]}; const P=D.payment;
@@ -1374,17 +1552,18 @@ async function renderOrders(){
 function drawOrders(){
   const B=$('#admBody'), L=OR.list||[], q=OR.q.toLowerCase().replace(/\D/g,'')||null, qt=OR.q.toLowerCase();
   const cnt=s=>L.filter(o=>o.status===s).length;
+  if(OR.f==='bowls') return drawPreorders();
   const shown=L.filter(o=>(OR.f==='all'||o.status===OR.f)&&(!qt||[o.id,o.name,o.phone,o.email,o.tg,o.breed,o.city,o.address,o.note].join(' ').toLowerCase().includes(qt)||(q&&String(o.phone).replace(/\D/g,'').includes(q))));
   const dt=v=>{const d=new Date(v);return isNaN(d)?'':d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
   B.innerHTML=`<div class="or-bar"><input id="orQ" type="search" placeholder="Поиск: номер, имя, телефон, город…" value="${esc(OR.q)}"><button class="btn sm ghost" id="orRef">Обновить</button><button class="btn sm ghost" id="orCsv">CSV</button><button class="btn sm ghost" id="orSet">Настройки</button></div>
-    <div class="chips"><button class="chip${OR.f==='all'?' on':''}" data-f="all">Все<i>${L.length}</i></button>${OR.statuses.map(s=>`<button class="chip${OR.f===s?' on':''}" data-f="${esc(s)}">${esc(s)}<i>${cnt(s)}</i></button>`).join('')}</div>
+    <div class="chips"><button class="chip${OR.f==='all'?' on':''}" data-f="all">Все<i>${L.length}</i></button>${OR.statuses.map(s=>`<button class="chip${OR.f===s?' on':''}" data-f="${esc(s)}">${esc(s)}<i>${cnt(s)}</i></button>`).join('')}<button class="chip${OR.f==='bowls'?' on':''}" data-f="bowls">🥣 Миски${OR.pre?`<i>${OR.pre.length}</i>`:''}</button></div>
     ${shown.map(o=>`<div class="oc" data-s="${esc(o.status)}" data-id="${esc(o.id)}">
       <div class="oc-h"><b>${esc(o.id)}</b><span>${dt(o.created)}</span><select data-st>${OR.statuses.map(s=>`<option${s===o.status?' selected':''}>${esc(s)}</option>`).join('')}</select></div>
       <div class="oc-m">${esc(o.breed)} · ${esc(o.size)}${Number(o.qty)>1?' × '+esc(o.qty):''}${Number(o.total)?` · <b>${fmt(Number(o.total))}</b>`:''} <span class="tag">${esc(o.payment||'не оплачен')}</span></div>
       <p>👤 ${esc(o.name)} · <a href="tel:${esc(String(o.phone).replace(/[^\d+]/g,''))}">${esc(o.phone)}</a>${o.email?` · ${esc(o.email)}`:''}${o.tg?` · ${esc(o.tg)}`:''}</p>
       <p>🚚 ${esc(o.delivery)} — ${esc(o.city)}${o.zip?', '+esc(o.zip):''}, ${esc(o.address)}</p>
       ${o.comment?`<p>📝 ${esc(o.comment)}</p>`:''}
-      <div class="oc-n"><input data-note value="${esc(o.note||'')}" placeholder="Заметка: трек-номер, договорённости"><button class="btn sm ghost" data-copy>Копировать</button></div></div>`).join('')||'<p class="note">Заказов нет</p>'}`;
+      <div class="oc-n"><input data-track value="${esc(o.track||'')}" placeholder="Трек-номер (увидит покупатель)"></div><div class="oc-n"><input data-note value="${esc(o.note||'')}" placeholder="Заметка для себя"><button class="btn sm ghost" data-copy>Копировать</button></div>${o.lang==='en'?'<p>🌍 Заказ с английской версии сайта</p>':''}</div>`).join('')||'<p class="note">Заказов нет</p>'}`;
   $('#orQ').oninput=e=>{OR.q=e.target.value;const pos=e.target.selectionStart;drawOrders();const i=$('#orQ');i.focus();i.setSelectionRange(pos,pos)};
   $('#orRef').onclick=()=>{OR.list=null;renderOrders()};
   $('#orSet').onclick=()=>{OR.settings=true;renderOrders()};
@@ -1392,13 +1571,23 @@ function drawOrders(){
     const rows=shown.map(o=>[o.id,dt(o.created),o.status,o.breed,o.size,o.qty,o.name,o.phone,o.email,o.tg,o.delivery,o.city,o.zip,o.address,o.comment,o.total,o.payment,o.note].map(q).join(';'));
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+[H.map(q).join(';'),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='poroda-orders.csv';a.click()};
   $$('.chip').forEach(c=>c.onclick=()=>{OR.f=c.dataset.f;drawOrders()});
+  if(!OR.pre) oapi({action:'preorders'}).then(j=>{OR.pre=j.preorders;const c=$('.chip[data-f="bowls"]');if(c&&!c.querySelector('i'))c.insertAdjacentHTML('beforeend',`<i>${OR.pre.length}</i>`)}).catch(()=>{});
   $$('.oc').forEach(card=>{const id=card.dataset.id, o=L.find(x=>x.id===id);
     card.querySelector('[data-st]').onchange=async e=>{const v=e.target.value;try{await oapi({action:'update',id,status:v});o.status=v;card.dataset.s=v;toast(`Заказ ${id}: ${v}`)}catch(x){toast(x.message);e.target.value=o.status}};
     const n=card.querySelector('[data-note]'); n.onchange=async()=>{try{await oapi({action:'update',id,note:n.value});o.note=n.value;toast('Заметка сохранена')}catch(x){toast(x.message)}};
+    const tr=card.querySelector('[data-track]'); tr.onchange=async()=>{try{await oapi({action:'update',id,track:tr.value});o.track=tr.value;toast('Трек-номер сохранён')}catch(x){toast(x.message)}};
     card.querySelector('[data-copy]').onclick=async()=>{const t=`${o.name}\n${o.phone}\n${o.delivery}\n${o.city}${o.zip?', '+o.zip:''}\n${o.address}\n${o.breed}, ${o.size}${Number(o.qty)>1?' × '+o.qty:''}`;try{await navigator.clipboard.writeText(t);toast('Данные для отправки скопированы')}catch(_){toast(t)}};
   });
 }
 
+async function drawPreorders(){
+  const B=$('#admBody'); if(!OR.pre){B.innerHTML='<p class="note">Загружаю…</p>';try{OR.pre=(await oapi({action:'preorders'})).preorders}catch(e){B.innerHTML=`<div class="status bad" style="display:block">${esc(e.message)}</div>`;return}}
+  const P=OR.pre, dt=v=>{const d=new Date(v);return isNaN(d)?'':d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+  B.innerHTML=`<div class="or-bar"><button class="btn sm ghost" id="orBack">← К заказам</button><button class="btn sm ghost" id="prRef">Обновить</button></div>
+    <div class="box"><h3>Предзаказ мисок · ${P.length}</h3>${P.length?`<div class="tbl-w"><table class="tbl"><thead><tr><th>Дата</th><th>Кличка</th><th>Цвет</th><th>Имя</th><th>Контакт</th><th>Комментарий</th></tr></thead><tbody>${P.map(x=>`<tr><td>${dt(x.created)}</td><td><b>${esc(x.pet)}</b></td><td>${esc(x.color)}</td><td>${esc(x.name)}</td><td>${esc(x.contact)}</td><td>${esc(x.comment)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Заявок пока нет</p>'}
+    <p class="note" style="margin-top:12px">Заявки лежат на листе «Миски — предзаказ» в той же Google Таблице.</p></div>`;
+  $('#orBack').onclick=()=>{OR.f='all';drawOrders()}; $('#prRef').onclick=()=>{OR.pre=null;drawPreorders()};
+}
 /* ---- публикация через сервер ---- */
 async function publishServer(){
   const st=$('#pubStatus'); st.className='status ok'; st.textContent='Публикую…';
@@ -1540,7 +1729,8 @@ async function publish(){
 }
 addEventListener('beforeunload',e=>{if(isDirty&&$('#admin').classList.contains('open')){e.preventDefault();e.returnValue=''}});
 
-load().then(()=>{onScroll();if(location.hash==='#admin')openAdmin();checkPaid()});
+collectStatic();
+load().then(()=>{onScroll();if(location.hash==='#admin')openAdmin();checkPaid();openBreedFromHash()});
 })();
 </script>
 

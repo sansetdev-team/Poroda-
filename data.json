@@ -16,7 +16,16 @@
     "caption": "Ту, что живёт рядом. Ту, о которой мечтаете. Ту, которую помните.",
     "hint": "Найдите свою породу или нажмите на неё — и она появится на футболке",
     "sizes": "S, M, L, XL, XXL",
-    "price": ""
+    "price": "",
+    "sizeChart": {
+      "cols": [
+        "Длина, см",
+        "Ширина, см",
+        "Длина рукава, см"
+      ],
+      "rows": {},
+      "note": "Размеры в сантиметрах. Футболка оверсайз — сидит свободно."
+    }
   },
   "breeds": [
     {
@@ -24,28 +33,32 @@
       "name": "Йоркширский терьер",
       "image": "img/yorkie_hd.jpg",
       "visible": true,
-      "aliases": "йорк, йорки, йоркшир, йоркширский, yorkie, yorkshire terrier, york"
+      "aliases": "йорк, йорки, йоркшир, йоркширский, yorkie, yorkshire terrier, york",
+      "nameEn": "Yorkshire Terrier"
     },
     {
       "id": "spitz",
       "name": "Шпиц",
       "image": "img/spitz_hd.jpg",
       "visible": true,
-      "aliases": "померанский шпиц, померан, немецкий шпиц, pomeranian, spitz, шпицик"
+      "aliases": "померанский шпиц, померан, немецкий шпиц, pomeranian, spitz, шпицик",
+      "nameEn": "Spitz"
     },
     {
       "id": "bullterrier",
       "name": "Бультерьер",
       "image": "img/bullterrier_hd.jpg",
       "visible": true,
-      "aliases": "бультер, булик, бультерьер, bull terrier, bullterrier, английский бультерьер"
+      "aliases": "бультер, булик, бультерьер, bull terrier, bullterrier, английский бультерьер",
+      "nameEn": "Bull Terrier"
     },
     {
       "id": "canecorso",
       "name": "Кане-корсо",
       "image": "img/canecorso_hd.jpg",
       "visible": true,
-      "aliases": "кане корсо, корсо, cane corso, corso, итальянский мастиф"
+      "aliases": "кане корсо, корсо, cane corso, corso, итальянский мастиф",
+      "nameEn": "Cane Corso"
     }
   ],
   "custom": {
@@ -66,7 +79,13 @@
       "img/bowl2.jpg",
       "img/bowl3.jpg",
       "img/bowl4.jpg"
-    ]
+    ],
+    "preorder": {
+      "enabled": true,
+      "title": "Узнать о запуске первым",
+      "text": "Оставьте кличку и контакт — напишем, как только миски появятся.",
+      "colors": "Красный, Фиолетовый, Чёрный"
+    }
   },
   "about": {
     "title": "Мы — Макс и Саня.",
@@ -144,5 +163,104 @@
   },
   "orders": {
     "endpoint": ""
+  },
+  "en": {
+    "hero": {
+      "eyebrow": "Dog breed embroidery on T-shirts",
+      "title": "Poroda is about people and their dogs.",
+      "subtitle": "Choose your breed and carry it with you."
+    },
+    "zoom": {
+      "title": "Every stitch has character.",
+      "text": "Each portrait is embroidered from a digitised sketch: dense satin stitch, a red frame and a black oversized T-shirt."
+    },
+    "emotional": "Your dog doesn't have to live with you right now. It can be the dog you dream of. The dog from your childhood. A loved one's dog. Or simply the breed you have always loved. Every embroidery can have its own reason. Sometimes it is love. Sometimes memory. Sometimes a dream. But almost always it is a way to carry someone who matters to you.",
+    "constructor": {
+      "title": "Choose your breed",
+      "caption": "The one by your side. The one you dream of. The one you remember.",
+      "hint": "Find your breed or tap it — and it appears on the T-shirt",
+      "sizeChart": {
+        "cols": [
+          "Length, cm",
+          "Width, cm",
+          "Sleeve, cm"
+        ],
+        "note": "Measurements in centimetres. Oversized fit."
+      }
+    },
+    "custom": {
+      "title": "Your own dog",
+      "text": "Send us a photo of your dog — we'll digitise the portrait, add the name and embroider it on a T-shirt."
+    },
+    "keychain": {
+      "title": "A paw in every envelope.",
+      "text": "Every order comes with a paw keychain on a black steel-cable ring. They come in black, clear and red."
+    },
+    "bowls": {
+      "badge": "Coming soon",
+      "title": "Personalised dog bowls.",
+      "text": "Made to order with your dog's name and a choice of colours.",
+      "preorder": {
+        "title": "Be the first to know",
+        "text": "Leave your dog's name and a contact — we'll message you as soon as the bowls are available.",
+        "colors": "Red, Purple, Black"
+      }
+    },
+    "about": {
+      "title": "We are Max and Sanya.",
+      "text": "Together we make Poroda — a brand about people and their dogs. Max handles the visuals: photo shoots, design and content. Sanya digitises the designs, sets up the embroidery and runs the technical side of production.",
+      "story": "It all started with Mo, our Dobermann. He was with us for only five years, but he became a real part of our lives. Without him, there would probably be no Poroda. That's why, for us, embroidery is not just a picture of a dog on a T-shirt. It's a memory, love, a dream or a story worth showing."
+    },
+    "finale": {
+      "title": "Every dog has its place in a person's life.",
+      "sub": "Wear the ones you love."
+    },
+    "process": {
+      "title": "From sketch to T-shirt.",
+      "steps": [
+        {
+          "label": "Sketch",
+          "title": "A breed portrait",
+          "text": "We draw the dog's character: the gaze, the coat, the posture."
+        },
+        {
+          "label": "Digitising",
+          "title": "Every stitch, programmed",
+          "text": "Sanya digitises the design and sets up the embroidery."
+        },
+        {
+          "label": "Embroidery",
+          "title": "Dense satin stitch",
+          "text": "The portrait and the red frame are embroidered in thread."
+        },
+        {
+          "label": "T-shirt",
+          "title": "Ready to wear",
+          "text": "A black oversized T-shirt and a paw keychain in the envelope."
+        }
+      ]
+    },
+    "payment": {
+      "abroadTitle": "Paying from abroad",
+      "abroadText": "Cards issued outside Russia can't be accepted online — message us on Telegram and we'll find a convenient way to pay.",
+      "delivery": [
+        {
+          "name": "CDEK — pick-up point",
+          "note": "CDEK rates apply, paid on delivery"
+        },
+        {
+          "name": "Russian Post",
+          "note": "Post rates apply, paid on delivery"
+        },
+        {
+          "name": "Wildberries — pick-up point",
+          "note": "Wildberries rates apply, paid on delivery"
+        },
+        {
+          "name": "Ozon — pick-up point",
+          "note": "Ozon rates apply, paid on delivery"
+        }
+      ]
+    }
   }
 }

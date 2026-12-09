@@ -13,9 +13,11 @@
 
 var SHEET = 'Заказы';
 var HEAD = ['№', 'Дата', 'Статус', 'Порода', 'Размер', 'Кол-во', 'Имя', 'Телефон', 'Email', 'Telegram',
-            'Доставка', 'Город', 'Индекс', 'Адрес', 'Комментарий', 'Сумма', 'Оплата', 'Заметка', 'Обновлён'];
+            'Доставка', 'Город', 'Индекс', 'Адрес', 'Комментарий', 'Сумма', 'Оплата', 'Заметка', 'Обновлён', 'Трек-номер', 'Язык'];
 var KEYS = ['id', 'created', 'status', 'breed', 'size', 'qty', 'name', 'phone', 'email', 'tg',
-            'delivery', 'city', 'zip', 'address', 'comment', 'total', 'payment', 'note', 'updated'];
+            'delivery', 'city', 'zip', 'address', 'comment', 'total', 'payment', 'note', 'updated', 'track', 'lang'];
+var BOWLS = 'Миски — предзаказ';
+var BOWL_HEAD = ['Дата', 'Кличка', 'Цвет', 'Имя', 'Контакт', 'Комментарий', 'Статус'];
 var STATUSES = ['Новый', 'В работе', 'Оплачен', 'Отправлен', 'Выполнен', 'Отменён'];
 
 function doGet() { return out_({ ok: true, service: 'poroda-orders' }); }
@@ -27,11 +29,14 @@ function doPost(e) {
     var b = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     var P = PropertiesService.getScriptProperties();
     if (b.action === 'create') return out_(create_(b.order || {}, P));
+    if (b.action === 'track') return out_(track_(b));
+    if (b.action === 'preorder') return out_(preorder_(b.preorder || {}, P));
     var key = P.getProperty('ADMIN_KEY');
     if (!key) return out_({ error: 'В свойствах скрипта не задан ADMIN_KEY' });
     if (!b.key || String(b.key) !== key) return out_({ error: 'Неверный ключ доступа к заказам' });
     if (b.action === 'list') return out_(list_());
     if (b.action === 'update') return out_(update_(b));
+    if (b.action === 'preorders') return out_(preorders_());
     return out_({ error: 'Неизвестное действие' });
   } catch (err) {
     return out_({ error: String((err && err.message) || err) });
@@ -44,16 +49,26 @@ function out_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
-function sheet_() {
+function sheet_(name, head) {
+  name = name || SHEET; head = head || HEAD;
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName(SHEET);
+  var sh = ss.getSheetByName(name);
   if (!sh) {
-    sh = ss.insertSheet(SHEET);
-    sh.appendRow(HEAD);
+    sh = ss.insertSheet(name);
+    sh.appendRow(head);
     sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, HEAD.length).setFontWeight('bold');
+    sh.getRange(1, 1, 1, head.length).setFontWeight('bold');
   }
   return sh;
+}
+
+// не больше n событий за 10 минут
+function rate_(key, n) {
+  var cache = CacheService.getScriptCache();
+  var c = Number(cache.get(key) || 0);
+  if (c >= n) return false;
+  cache.put(key, String(c + 1), 600);
+  return true;
 }
 
 // Текст в ячейке: обрезаем и не даём таблице принять его за формулу
@@ -64,11 +79,7 @@ function cell_(v, n) {
 
 function create_(o, P) {
   if (o.website) return { ok: true, id: 'X' }; // ловушка для спам-ботов
-  // не больше 30 заказов за 10 минут — защита от спама
-  var cache = CacheService.getScriptCache();
-  var n = Number(cache.get('rate') || 0);
-  if (n >= 30) return { error: 'Слишком много заказов подряд. Попробуйте через несколько минут или напишите нам в Telegram.' };
-  cache.put('rate', String(n + 1), 600);
+  if (!rate_('rate', 30)) return { error: 'Слишком много заказов подряд. Попробуйте через несколько минут или напишите нам в Telegram.' };
 
   var name = cell_(o.name, 80), phone = cell_(o.phone, 24), email = cell_(o.email, 80);
   if (name.length < 2 || phone.replace(/\D/g, '').length < 10) return { error: 'Заполните имя и телефон' };
@@ -78,7 +89,7 @@ function create_(o, P) {
   var row = [id, now, 'Новый', cell_(o.breed, 60), cell_(o.size, 10), Math.max(1, Math.min(10, parseInt(o.qty, 10) || 1)),
              name, "'" + phone.replace(/^'/, ''), email, cell_(o.tg, 40), cell_(o.deliveryName, 80), cell_(o.city, 60),
              cell_(o.zip, 8), cell_(o.address, 160), cell_(o.comment, 400), Number(o.total) || 0,
-             cell_(o.payment || 'не оплачен', 40), '', now];
+             cell_(o.payment || 'не оплачен', 40), '', now, '', cell_(o.lang || 'ru', 4)];
   sheet_().appendRow(row);
 
   var tgToken = P.getProperty('TG_TOKEN'), tgChat = P.getProperty('TG_CHAT_ID');
@@ -130,9 +141,58 @@ function update_(b) {
       }
       if (b.note !== undefined) sh.getRange(r, 18).setValue(cell_(b.note, 300));
       if (b.payment !== undefined) sh.getRange(r, 17).setValue(cell_(b.payment, 40));
+      if (b.track !== undefined) sh.getRange(r, 20).setValue(cell_(b.track, 60));
       sh.getRange(r, 19).setValue(new Date());
       return { ok: true };
     }
   }
   return { error: 'Заказ не найден' };
+}
+
+// Публичная проверка статуса: номер заказа + последние 4 цифры телефона
+function track_(b) {
+  if (!rate_('track', 120)) return { error: 'Слишком много запросов. Попробуйте позже.' };
+  var id = String(b.id || '').trim().toUpperCase(), d4 = String(b.phone4 || '').replace(/\D/g, '');
+  if (!/^P[0-9A-Z]{4,10}$/.test(id) || d4.length !== 4) return { error: 'Укажите номер заказа и 4 последние цифры телефона' };
+  var sh = sheet_(), last = sh.getLastRow();
+  if (last >= 2) {
+    var vals = sh.getRange(2, 1, last - 1, KEYS.length).getValues();
+    for (var i = 0; i < vals.length; i++) {
+      var r = vals[i];
+      if (String(r[0]).toUpperCase() === id && String(r[7]).replace(/\D/g, '').slice(-4) === d4) {
+        return { ok: true, id: r[0], status: r[2], created: r[1] instanceof Date ? r[1].toISOString() : r[1],
+                 breed: r[3], size: r[4], qty: r[5], delivery: r[10], track: String(r[19] || '').replace(/^'/, '') };
+      }
+    }
+  }
+  return { error: 'Заказ не найден. Проверьте номер и цифры телефона' };
+}
+
+// Предзаказ именных мисок
+function preorder_(o, P) {
+  if (o.website) return { ok: true };
+  if (!rate_('pre', 30)) return { error: 'Слишком много заявок подряд. Попробуйте позже.' };
+  var pet = cell_(o.pet, 30), contact = cell_(o.contact, 60);
+  if (pet.length < 1 || contact.length < 4) return { error: 'Укажите кличку и контакт для связи' };
+  var row = [new Date(), pet, cell_(o.color, 30), cell_(o.name, 60), contact, cell_(o.comment, 200), 'Новый'];
+  sheet_(BOWLS, BOWL_HEAD).appendRow(row);
+  var tgToken = P.getProperty('TG_TOKEN'), tgChat = P.getProperty('TG_CHAT_ID');
+  if (tgToken && tgChat) {
+    try {
+      UrlFetchApp.fetch('https://api.telegram.org/bot' + tgToken + '/sendMessage', {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        payload: JSON.stringify({ chat_id: tgChat, text: '🥣 Предзаказ миски\nКличка: ' + pet + '\nЦвет: ' + row[2] + '\n👤 ' + row[3] + '\n📞 ' + contact + (row[5] ? '\n📝 ' + row[5] : '') })
+      });
+    } catch (e) {}
+  }
+  return { ok: true };
+}
+
+function preorders_() {
+  var sh = sheet_(BOWLS, BOWL_HEAD), last = sh.getLastRow();
+  if (last < 2) return { preorders: [] };
+  var vals = sh.getRange(2, 1, last - 1, BOWL_HEAD.length).getValues();
+  return { preorders: vals.map(function (r) {
+    return { created: r[0] instanceof Date ? r[0].toISOString() : r[0], pet: r[1], color: r[2], name: r[3], contact: String(r[4]).replace(/^'/, ''), comment: r[5], status: r[6] };
+  }).reverse() };
 }
