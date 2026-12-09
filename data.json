@@ -141,5 +141,8 @@
     ],
     "abroadTitle": "Оплата из-за рубежа",
     "abroadText": "Карты иностранных банков не принимаются онлайн — напишите нам в Telegram, подберём удобный способ оплаты. Paying from abroad? Message us on Telegram."
+  },
+  "orders": {
+    "endpoint": ""
   }
 }

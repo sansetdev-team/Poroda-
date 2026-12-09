@@ -309,6 +309,33 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
 
 
 
+
+/* ===== admin: orders ===== */
+.or-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.or-bar input{flex:1;min-width:180px;height:40px;border:1px solid var(--line);background:#fff;padding:0 12px;font-size:15px;outline:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{height:32px;padding:0 12px;font-size:13px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.chip.on{background:var(--ink);color:#fff;box-shadow:none}
+.chip i{font-style:normal;opacity:.6;margin-left:4px}
+.oc{background:#fff;border:1px solid var(--line);border-left:3px solid var(--line);padding:14px 16px;margin-bottom:8px}
+.oc[data-s="Новый"]{border-left-color:var(--red)}
+.oc[data-s="В работе"]{border-left-color:#E8A23B}
+.oc[data-s="Оплачен"]{border-left-color:#2E7D4F}
+.oc[data-s="Отправлен"]{border-left-color:#3B6FE8}
+.oc[data-s="Выполнен"]{border-left-color:#1D1D1F}
+.oc[data-s="Отменён"]{opacity:.55}
+.oc-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.oc-h b{font-size:16px;letter-spacing:-.01em}
+.oc-h span{font-size:12px;color:var(--ink2)}
+.oc-h select{margin-left:auto;height:32px;border:1px solid var(--line);background:#fff;padding:0 8px;font-size:13px}
+.oc-m{font-size:15px;margin-top:8px}
+.oc-m b{white-space:nowrap}
+.oc p{font-size:14px;color:var(--ink2);margin-top:6px;line-height:1.45}
+.oc p a{color:var(--ink);text-decoration:underline}
+.oc-n{display:flex;gap:6px;margin-top:10px}
+.oc-n input{flex:1;height:36px;border:1px solid var(--line);padding:0 10px;font-size:14px;outline:none;min-width:0}
+.oc-n input:focus{border-color:var(--ink)}
+
 /* ===== admin: server mode ===== */
 .adm-login .srv-only{display:none}
 .adm-login.srv .srv-only{display:block}
@@ -717,7 +744,7 @@ body.co-lock{overflow:hidden}
   <div class="co-shade" data-close></div>
   <form class="co-panel" id="coForm" novalidate>
     <div class="co-head"><h2>Оформление заказа</h2><button type="button" class="co-x" data-close aria-label="Закрыть">✕</button></div>
-    <div class="co-body">
+    <div class="co-body"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <section class="co-sec">
         <div class="co-lbl">Ваш заказ</div>
         <div class="co-item"><img id="coImg" alt=""><div><b id="coBreed"></b><span>Вышивка на чёрной оверсайз-футболке</span></div></div>
@@ -789,7 +816,8 @@ body.co-lock{overflow:hidden}
   </div>
   <aside class="adm-side">
     <div class="logo"><svg style="color:var(--red)"><use href="#paw"/></svg>Poroda<sup>©</sup></div>
-    <button class="adm-tab on" data-t="texts">Тексты</button>
+    <button class="adm-tab on" data-t="orders">Заказы</button>
+    <button class="adm-tab" data-t="texts">Тексты</button>
     <button class="adm-tab" data-t="breeds">Породы</button>
     <button class="adm-tab" data-t="shop">Заказ и цена</button>
     <button class="adm-tab" data-t="extras">Миски и брелок</button>
@@ -805,7 +833,7 @@ body.co-lock{overflow:hidden}
   </aside>
   <div class="adm-main">
     <div class="adm-top">
-      <h2 id="admTitle">Тексты</h2>
+      <h2 id="admTitle">Заказы</h2>
       <button class="btn sm ghost" id="admPreview">Предпросмотр</button>
       <button class="btn sm" id="admSave">Сохранить черновик</button>
     </div>
@@ -824,7 +852,7 @@ body.co-lock{overflow:hidden}
 
 <script>
 /* DEFAULT DATA (copy of data.json, used if data.json can't be loaded) */
-window.DEFAULT_DATA = {"hero": {"eyebrow": "Вышивка пород на футболках", "title": "Порода — это про людей и их собак.", "subtitle": "Выберите свою породу и носите её с собой.", "tagline": "Своя порода. Своя история."}, "zoom": {"title": "Каждый стежок — характер.", "text": "Портрет собаки вышивается нитью по оцифрованному эскизу. Плотная гладь, красная рамка, чёрная оверсайз-футболка.", "image": "img/hero_shirt.jpg"}, "emotional": "Не обязательно, чтобы собака жила с вами сейчас. Это может быть собака, о которой вы мечтаете. Собака из детства. Пёс близкого человека. Или просто та порода, которая всегда вам нравилась. У каждой вышивки может быть своя причина. Иногда это любовь. Иногда память. Иногда мечта. Но почти всегда — это способ носить рядом того, кто для вас важен.", "constructor": {"title": "Выберите свою породу", "caption": "Ту, что живёт рядом. Ту, о которой мечтаете. Ту, которую помните.", "hint": "Найдите свою породу или нажмите на неё — и она появится на футболке", "sizes": "S, M, L, XL, XXL", "price": ""}, "breeds": [{"id": "yorkie", "name": "Йоркширский терьер", "image": "img/yorkie_hd.jpg", "visible": true, "aliases": "йорк, йорки, йоркшир, йоркширский, yorkie, yorkshire terrier, york"}, {"id": "spitz", "name": "Шпиц", "image": "img/spitz_hd.jpg", "visible": true, "aliases": "померанский шпиц, померан, немецкий шпиц, pomeranian, spitz, шпицик"}, {"id": "bullterrier", "name": "Бультерьер", "image": "img/bullterrier_hd.jpg", "visible": true, "aliases": "бультер, булик, бультерьер, bull terrier, bullterrier, английский бультерьер"}, {"id": "canecorso", "name": "Кане-корсо", "image": "img/canecorso_hd.jpg", "visible": true, "aliases": "кане корсо, корсо, cane corso, corso, итальянский мастиф"}], "custom": {"title": "Вышивка вашего питомца", "text": "Пришлите фото своей собаки — оцифруем портрет, добавим кличку и вышьем на футболке."}, "keychain": {"title": "Лапка в каждом конверте.", "text": "Брелок на чёрном кольце-тросике мы кладём в конверт с футболкой каждому покупателю. Бывают чёрные, прозрачные и красные."}, "bowls": {"enabled": true, "badge": "Скоро", "title": "Именные миски для собак.", "text": "Миска под заказ с кличкой вашей собаки и несколькими цветами на выбор.", "images": ["img/bowl1.jpg", "img/bowl2.jpg", "img/bowl3.jpg", "img/bowl4.jpg"]}, "about": {"title": "Мы — Макс и Саня.", "text": "Вместе мы создаём «Породу» — бренд про людей и их собак. Макс отвечает за визуальную часть: съёмки, дизайн и контент. Саня оцифровывает дизайны, настраивает вышивку и отвечает за техническую сторону производства.", "story": "Всё началось с добермана Мо. Он прожил с нами всего пять лет, но успел стать настоящей частью нашей жизни. Наверное, если бы не он, «Породы» не было бы. Поэтому для нас вышивка — это не просто изображение собаки на футболке. Это память, любовь, мечта или история, которую хочется показать."}, "finale": {"title": "У каждой собаки есть своё место в жизни человека.", "sub": "Носи тех, кого любишь."}, "socials": {"instagram": "https://www.instagram.com/poroda.emb/", "vk": "https://vk.ru/poroda_emb", "telegram": "https://t.me/poroda_emb", "orderTg": "https://t.me/MaksimGunt", "customTg": "https://t.me/whitevoronin"}, "admin": {"passHash": "d1319b27b8c2dce05b34de58953eb20e56bd101745de5ab536bf9433b3d0116b"}, "process": {"title": "От эскиза до футболки.", "steps": [{"label": "Эскиз", "title": "Портрет породы", "text": "Рисуем характер собаки: взгляд, шерсть, посадку."}, {"label": "Оцифровка", "title": "Каждый стежок — в программе", "text": "Саня оцифровывает дизайн и настраивает вышивку."}, {"label": "Вышивка", "title": "Плотная гладь", "text": "Портрет и красная рамка вышиваются нитью."}, {"label": "Футболка", "title": "Готово к носке", "text": "Чёрная оверсайз-футболка и брелок-лапка в конверте."}]}, "payment": {"priceNum": 0, "endpoint": "", "offerUrl": "", "privacyUrl": "", "delivery": [{"name": "СДЭК — до пункта выдачи", "price": 0, "note": "Стоимость по тарифу СДЭК, оплачивается при получении"}, {"name": "Почта России", "price": 0, "note": "Стоимость по тарифу Почты, оплачивается при получении"}, {"name": "Wildberries — до пункта выдачи", "price": 0, "note": "Стоимость по тарифу Wildberries, оплачивается при получении"}, {"name": "Ozon — до пункта выдачи", "price": 0, "note": "Стоимость по тарифу Ozon, оплачивается при получении"}], "abroadTitle": "Оплата из-за рубежа", "abroadText": "Карты иностранных банков не принимаются онлайн — напишите нам в Telegram, подберём удобный способ оплаты. Paying from abroad? Message us on Telegram."}};
+window.DEFAULT_DATA = {"hero": {"eyebrow": "Вышивка пород на футболках", "title": "Порода — это про людей и их собак.", "subtitle": "Выберите свою породу и носите её с собой.", "tagline": "Своя порода. Своя история."}, "zoom": {"title": "Каждый стежок — характер.", "text": "Портрет собаки вышивается нитью по оцифрованному эскизу. Плотная гладь, красная рамка, чёрная оверсайз-футболка.", "image": "img/hero_shirt.jpg"}, "emotional": "Не обязательно, чтобы собака жила с вами сейчас. Это может быть собака, о которой вы мечтаете. Собака из детства. Пёс близкого человека. Или просто та порода, которая всегда вам нравилась. У каждой вышивки может быть своя причина. Иногда это любовь. Иногда память. Иногда мечта. Но почти всегда — это способ носить рядом того, кто для вас важен.", "constructor": {"title": "Выберите свою породу", "caption": "Ту, что живёт рядом. Ту, о которой мечтаете. Ту, которую помните.", "hint": "Найдите свою породу или нажмите на неё — и она появится на футболке", "sizes": "S, M, L, XL, XXL", "price": ""}, "breeds": [{"id": "yorkie", "name": "Йоркширский терьер", "image": "img/yorkie_hd.jpg", "visible": true, "aliases": "йорк, йорки, йоркшир, йоркширский, yorkie, yorkshire terrier, york"}, {"id": "spitz", "name": "Шпиц", "image": "img/spitz_hd.jpg", "visible": true, "aliases": "померанский шпиц, померан, немецкий шпиц, pomeranian, spitz, шпицик"}, {"id": "bullterrier", "name": "Бультерьер", "image": "img/bullterrier_hd.jpg", "visible": true, "aliases": "бультер, булик, бультерьер, bull terrier, bullterrier, английский бультерьер"}, {"id": "canecorso", "name": "Кане-корсо", "image": "img/canecorso_hd.jpg", "visible": true, "aliases": "кане корсо, корсо, cane corso, corso, итальянский мастиф"}], "custom": {"title": "Вышивка вашего питомца", "text": "Пришлите фото своей собаки — оцифруем портрет, добавим кличку и вышьем на футболке."}, "keychain": {"title": "Лапка в каждом конверте.", "text": "Брелок на чёрном кольце-тросике мы кладём в конверт с футболкой каждому покупателю. Бывают чёрные, прозрачные и красные."}, "bowls": {"enabled": true, "badge": "Скоро", "title": "Именные миски для собак.", "text": "Миска под заказ с кличкой вашей собаки и несколькими цветами на выбор.", "images": ["img/bowl1.jpg", "img/bowl2.jpg", "img/bowl3.jpg", "img/bowl4.jpg"]}, "about": {"title": "Мы — Макс и Саня.", "text": "Вместе мы создаём «Породу» — бренд про людей и их собак. Макс отвечает за визуальную часть: съёмки, дизайн и контент. Саня оцифровывает дизайны, настраивает вышивку и отвечает за техническую сторону производства.", "story": "Всё началось с добермана Мо. Он прожил с нами всего пять лет, но успел стать настоящей частью нашей жизни. Наверное, если бы не он, «Породы» не было бы. Поэтому для нас вышивка — это не просто изображение собаки на футболке. Это память, любовь, мечта или история, которую хочется показать."}, "finale": {"title": "У каждой собаки есть своё место в жизни человека.", "sub": "Носи тех, кого любишь."}, "socials": {"instagram": "https://www.instagram.com/poroda.emb/", "vk": "https://vk.ru/poroda_emb", "telegram": "https://t.me/poroda_emb", "orderTg": "https://t.me/MaksimGunt", "customTg": "https://t.me/whitevoronin"}, "admin": {"passHash": "d1319b27b8c2dce05b34de58953eb20e56bd101745de5ab536bf9433b3d0116b"}, "process": {"title": "От эскиза до футболки.", "steps": [{"label": "Эскиз", "title": "Портрет породы", "text": "Рисуем характер собаки: взгляд, шерсть, посадку."}, {"label": "Оцифровка", "title": "Каждый стежок — в программе", "text": "Саня оцифровывает дизайн и настраивает вышивку."}, {"label": "Вышивка", "title": "Плотная гладь", "text": "Портрет и красная рамка вышиваются нитью."}, {"label": "Футболка", "title": "Готово к носке", "text": "Чёрная оверсайз-футболка и брелок-лапка в конверте."}]}, "payment": {"priceNum": 0, "endpoint": "", "offerUrl": "", "privacyUrl": "", "delivery": [{"name": "СДЭК — до пункта выдачи", "price": 0, "note": "Стоимость по тарифу СДЭК, оплачивается при получении"}, {"name": "Почта России", "price": 0, "note": "Стоимость по тарифу Почты, оплачивается при получении"}, {"name": "Wildberries — до пункта выдачи", "price": 0, "note": "Стоимость по тарифу Wildberries, оплачивается при получении"}, {"name": "Ozon — до пункта выдачи", "price": 0, "note": "Стоимость по тарифу Ozon, оплачивается при получении"}], "abroadTitle": "Оплата из-за рубежа", "abroadText": "Карты иностранных банков не принимаются онлайн — напишите нам в Telegram, подберём удобный способ оплаты. Paying from abroad? Message us on Telegram."}, "orders": {"endpoint": ""}};
 </script>
 
 <script>
@@ -1014,7 +1042,7 @@ function coCollect(){
   const f=$('#coForm'), g=n=>(f.elements[n]?.value||'').trim();
   const o={breed:visibleBreeds()[state.breed]?.name||'',breedId:visibleBreeds()[state.breed]?.id||'',size:g('size'),qty:CO.qty,
     name:g('name'),phone:g('phone'),email:g('email'),tg:g('tg'),delivery:CO.del,deliveryName:coDeliv()[CO.del]?.name||'',
-    city:g('city'),zip:g('zip'),address:g('address'),comment:g('comment')};
+    city:g('city'),zip:g('zip'),address:g('address'),comment:g('comment'),website:g('website')};
   const bad=[];
   if(o.name.length<2)bad.push('name');
   if(o.phone.replace(/\D/g,'').length<10)bad.push('phone');
@@ -1040,8 +1068,20 @@ $('#coForm').onsubmit=async e=>{
   const o=coCollect(); if(!o) return;
   try{localStorage.setItem('poroda_buyer',JSON.stringify({name:o.name,phone:o.phone,email:o.email,tg:o.tg,city:o.city,zip:o.zip,address:o.address}))}catch(_){}
   const id='P'+Date.now().toString(36).toUpperCase().slice(-6);
-  const P=D.payment||{};
-  if(!P.endpoint||!priceNum()){
+  const P=D.payment||{}; const online=!!(P.endpoint&&priceNum());
+  const dl=coDeliv()[CO.del]; o.total=priceNum()?priceNum()*CO.qty+(Number(dl?.price)||0):0;
+  o.payment=online?'ожидает оплаты онлайн':'не оплачен';
+  let oid=null;
+  if(D.orders?.endpoint){
+    const b0=$('#coPay'); b0.disabled=true; const t0=b0.textContent; b0.textContent='Отправляем заказ…';
+    try{const r=await fetch(D.orders.endpoint,{method:'POST',body:JSON.stringify({action:'create',order:o})});const j=await r.json();if(j.error)throw new Error(j.error);oid=j.id}
+    catch(err){ if(/спам|Слишком/i.test(err.message||'')){$('#coErr').textContent=err.message;b0.disabled=false;b0.textContent=t0;return} oid=null }
+    b0.disabled=false; b0.textContent=t0;
+  }
+  if(!online&&oid){
+    closeCheckout(); showDone('Заказ принят!',`Номер заказа — ${oid}. Мы свяжемся с вами по телефону или в Telegram, чтобы подтвердить заказ и договориться об оплате.`); return;
+  }
+  if(!online){
     const txt=orderText(o,id);
     try{await navigator.clipboard.writeText(txt)}catch(_){}
     closeCheckout(); showDone('Почти готово!','Текст заказа скопирован. Сейчас откроется Telegram — вставьте его в чат, и мы пришлём реквизиты для оплаты.');
@@ -1049,7 +1089,7 @@ $('#coForm').onsubmit=async e=>{
   }
   const btn=$('#coPay'); btn.disabled=true; const t=btn.textContent; btn.textContent='Создаём платёж…';
   try{
-    const r=await fetch(P.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,order:id})});
+    const r=await fetch(P.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,order:oid||id})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.confirmation_url) throw new Error(j.error||'Не удалось создать платёж');
     try{localStorage.setItem('poroda_last_pay',JSON.stringify({id:j.id,order:id,t:Date.now()}))}catch(_){}
@@ -1117,7 +1157,7 @@ $$('#navLinks a').forEach(a=>a.onclick=()=>document.body.classList.remove('menu-
 $('#yr').textContent=new Date().getFullYear();
 
 /* =============== ADMIN =============== */
-const A={tab:'texts',authed:sessionStorage.getItem('poroda_auth')==='1',tok:null,user:null};
+const A={tab:'orders',authed:sessionStorage.getItem('poroda_auth')==='1',tok:null,user:null};
 try{const ss=JSON.parse(sessionStorage.getItem('poroda_sess')||'null');if(ss&&ss.exp>Date.now()){A.tok=ss.tok;A.user=ss.user}}catch(_){}
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const API=()=>(window.PUBLISHED?.payment?.endpoint||D?.payment?.endpoint||'').trim();
@@ -1200,9 +1240,10 @@ function readImg(file,maxW=900){return new Promise(res=>{const r=new FileReader(
 
 function admRender(){
   const B=$('#admBody'); let h='';
-  const tool=!['staff','finance'].includes(A.tab); $('#admSave').style.display=$('#admPreview').style.display=tool?'':'none';
+  const tool=!['staff','finance','orders'].includes(A.tab); $('#admSave').style.display=$('#admPreview').style.display=tool?'':'none';
   if(A.tab==='staff'){B.innerHTML='<p class="note">Загружаю…</p>';renderStaff();return}
   if(A.tab==='finance'){B.innerHTML='';renderFinance();return}
+  if(A.tab==='orders'){renderOrders();return}
   if(A.tab==='texts'){
     h=`<div class="box"><h3>Первый экран</h3>${F('hero.eyebrow','Надзаголовок')}${F('hero.title','Главный слоган','textarea')}${F('hero.subtitle','Подзаголовок')}</div>
     <div class="box"><h3>Сцена с футболкой (после первого экрана)</h3><div class="fld"><label>Фото (вертикальное, вышивка по центру груди)</label><div class="bowl-adm"><div class="pv"><img src="${esc(D.zoom.image||'img/hero_shirt.jpg')}"></div><label class="add" style="font-size:13px;text-align:center">Заменить<input type="file" accept="image/*" id="zoomUp" hidden></label></div></div>${F('zoom.title','Заголовок')}${F('zoom.text','Текст','textarea')}</div>
@@ -1300,6 +1341,63 @@ $('#admSave').onclick=()=>{saveDraft();toast('Черновик сохранён 
 $('#admPreview').onclick=()=>{saveDraft();closeAdmin()};
 function saveDraft(){localStorage.setItem(LS_DRAFT,JSON.stringify(D));isDirty=false;$('#admSave').textContent='Сохранить черновик';render();$('#draftBar').classList.add('show')}
 
+
+
+/* ---- заказы (Google Таблица) ---- */
+const OR={list:null,statuses:['Новый','В работе','Оплачен','Отправлен','Выполнен','Отменён'],f:'all',q:'',settings:false};
+const okey=()=>{try{return localStorage.getItem('poroda_orders_key')||''}catch(_){return ''}};
+async function oapi(body){
+  const E=(D.orders?.endpoint||'').trim(); if(!E) throw new Error('Не указан адрес таблицы заказов');
+  let r,j; try{r=await fetch(E,{method:'POST',body:JSON.stringify({...body,key:okey()})});j=await r.json()}catch(e){throw new Error('Таблица заказов недоступна. Проверьте адрес и интернет')}
+  if(j.error) throw new Error(j.error); return j;
+}
+function ordersSettings(msg){
+  const B=$('#admBody');
+  B.innerHTML=`<div class="box"><h3>Подключить таблицу заказов</h3>
+    <p class="note" style="margin-bottom:14px">Заказы с сайта сохраняются в Google Таблицу владельца, а здесь их можно смотреть и менять им статус. Это бесплатно и без карты. Как создать таблицу — в файле ORDERS.md в репозитории, это около 10 минут.</p>
+    ${F('orders.endpoint','Адрес веб-приложения Apps Script','input','https://script.google.com/macros/s/…/exec')}
+    <div class="fld"><label>Ключ доступа (ADMIN_KEY)</label><input id="orKey" type="password" value="${esc(okey())}" autocomplete="off"></div>
+    <button class="btn" id="orConnect">Подключить</button>${msg?`<div class="status bad" style="display:block">${esc(msg)}</div>`:''}
+    <p class="note" style="margin-top:12px">Ключ хранится только в этом браузере. Адрес таблицы после подключения нужно <b>опубликовать</b> (вкладка «Публикация»), чтобы сайт начал отправлять в неё заказы.</p></div>`;
+  bindInputs();
+  $('#orConnect').onclick=async()=>{try{localStorage.setItem('poroda_orders_key',$('#orKey').value.trim())}catch(_){}
+    OR.settings=false; const pubE=window.PUBLISHED?.orders?.endpoint||''; await renderOrders();
+    if((D.orders?.endpoint||'')!==pubE) toast('Подключено. Опубликуйте сайт, чтобы заказы начали приходить в таблицу');};
+}
+async function renderOrders(){
+  D.orders=D.orders||{endpoint:''};
+  if(OR.settings||!D.orders.endpoint||!okey()) return ordersSettings();
+  const B=$('#admBody'); if(!OR.list) B.innerHTML='<p class="note">Загружаю заказы…</p>';
+  try{const j=await oapi({action:'list'});OR.list=j.orders;if(j.statuses)OR.statuses=j.statuses}catch(e){return ordersSettings(e.message)}
+  if(A.tab==='orders') drawOrders();
+}
+function drawOrders(){
+  const B=$('#admBody'), L=OR.list||[], q=OR.q.toLowerCase().replace(/\D/g,'')||null, qt=OR.q.toLowerCase();
+  const cnt=s=>L.filter(o=>o.status===s).length;
+  const shown=L.filter(o=>(OR.f==='all'||o.status===OR.f)&&(!qt||[o.id,o.name,o.phone,o.email,o.tg,o.breed,o.city,o.address,o.note].join(' ').toLowerCase().includes(qt)||(q&&String(o.phone).replace(/\D/g,'').includes(q))));
+  const dt=v=>{const d=new Date(v);return isNaN(d)?'':d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+  B.innerHTML=`<div class="or-bar"><input id="orQ" type="search" placeholder="Поиск: номер, имя, телефон, город…" value="${esc(OR.q)}"><button class="btn sm ghost" id="orRef">Обновить</button><button class="btn sm ghost" id="orCsv">CSV</button><button class="btn sm ghost" id="orSet">Настройки</button></div>
+    <div class="chips"><button class="chip${OR.f==='all'?' on':''}" data-f="all">Все<i>${L.length}</i></button>${OR.statuses.map(s=>`<button class="chip${OR.f===s?' on':''}" data-f="${esc(s)}">${esc(s)}<i>${cnt(s)}</i></button>`).join('')}</div>
+    ${shown.map(o=>`<div class="oc" data-s="${esc(o.status)}" data-id="${esc(o.id)}">
+      <div class="oc-h"><b>${esc(o.id)}</b><span>${dt(o.created)}</span><select data-st>${OR.statuses.map(s=>`<option${s===o.status?' selected':''}>${esc(s)}</option>`).join('')}</select></div>
+      <div class="oc-m">${esc(o.breed)} · ${esc(o.size)}${Number(o.qty)>1?' × '+esc(o.qty):''}${Number(o.total)?` · <b>${fmt(Number(o.total))}</b>`:''} <span class="tag">${esc(o.payment||'не оплачен')}</span></div>
+      <p>👤 ${esc(o.name)} · <a href="tel:${esc(String(o.phone).replace(/[^\d+]/g,''))}">${esc(o.phone)}</a>${o.email?` · ${esc(o.email)}`:''}${o.tg?` · ${esc(o.tg)}`:''}</p>
+      <p>🚚 ${esc(o.delivery)} — ${esc(o.city)}${o.zip?', '+esc(o.zip):''}, ${esc(o.address)}</p>
+      ${o.comment?`<p>📝 ${esc(o.comment)}</p>`:''}
+      <div class="oc-n"><input data-note value="${esc(o.note||'')}" placeholder="Заметка: трек-номер, договорённости"><button class="btn sm ghost" data-copy>Копировать</button></div></div>`).join('')||'<p class="note">Заказов нет</p>'}`;
+  $('#orQ').oninput=e=>{OR.q=e.target.value;const pos=e.target.selectionStart;drawOrders();const i=$('#orQ');i.focus();i.setSelectionRange(pos,pos)};
+  $('#orRef').onclick=()=>{OR.list=null;renderOrders()};
+  $('#orSet').onclick=()=>{OR.settings=true;renderOrders()};
+  $('#orCsv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const H=['№','Дата','Статус','Порода','Размер','Кол-во','Имя','Телефон','Email','Telegram','Доставка','Город','Индекс','Адрес','Комментарий','Сумма','Оплата','Заметка'];
+    const rows=shown.map(o=>[o.id,dt(o.created),o.status,o.breed,o.size,o.qty,o.name,o.phone,o.email,o.tg,o.delivery,o.city,o.zip,o.address,o.comment,o.total,o.payment,o.note].map(q).join(';'));
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+[H.map(q).join(';'),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='poroda-orders.csv';a.click()};
+  $$('.chip').forEach(c=>c.onclick=()=>{OR.f=c.dataset.f;drawOrders()});
+  $$('.oc').forEach(card=>{const id=card.dataset.id, o=L.find(x=>x.id===id);
+    card.querySelector('[data-st]').onchange=async e=>{const v=e.target.value;try{await oapi({action:'update',id,status:v});o.status=v;card.dataset.s=v;toast(`Заказ ${id}: ${v}`)}catch(x){toast(x.message);e.target.value=o.status}};
+    const n=card.querySelector('[data-note]'); n.onchange=async()=>{try{await oapi({action:'update',id,note:n.value});o.note=n.value;toast('Заметка сохранена')}catch(x){toast(x.message)}};
+    card.querySelector('[data-copy]').onclick=async()=>{const t=`${o.name}\n${o.phone}\n${o.delivery}\n${o.city}${o.zip?', '+o.zip:''}\n${o.address}\n${o.breed}, ${o.size}${Number(o.qty)>1?' × '+o.qty:''}`;try{await navigator.clipboard.writeText(t);toast('Данные для отправки скопированы')}catch(_){toast(t)}};
+  });
+}
 
 /* ---- публикация через сервер ---- */
 async function publishServer(){
