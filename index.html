@@ -308,6 +308,60 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
 }
 
 
+
+/* ===== admin: server mode ===== */
+.adm-login .srv-only{display:none}
+.adm-login.srv .srv-only{display:block}
+.adm-login form[hidden]{display:none}
+.adm-login .lg-note{font-size:13px;color:#a1a1a6;line-height:1.5;margin:-6px 0 14px;text-align:left}
+.adm-login .lg-note b{color:#fff}
+.adm-me{padding:10px 22px;font-size:12px;color:#86868b;line-height:1.4}
+.adm-me b{display:block;color:#fff;font-size:13px}
+.keymod{position:fixed;inset:0;z-index:320;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px}
+.keymod[hidden]{display:none}
+.keymod-in{background:#fff;width:min(440px,100%);max-height:100%;overflow:auto;padding:28px 24px;text-align:center}
+.keymod-in h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
+.keymod-in p{font-size:14px;color:var(--ink2);line-height:1.5;margin-bottom:16px}
+.keymod-in .btn{width:100%;margin-bottom:10px}
+.km-qr{display:flex;justify-content:center;margin:6px 0 12px}
+.km-qr svg{width:180px;height:180px}
+.km-key{display:flex;flex-direction:column;gap:8px;align-items:stretch;margin-bottom:14px}
+.km-key code{font-family:ui-monospace,Menlo,monospace;font-size:15px;letter-spacing:.06em;background:var(--bg2);padding:12px;word-break:break-all}
+.keymod-in .note{text-align:left;font-size:12px}
+.st-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);padding:14px 16px;margin-bottom:8px}
+.st-row b{font-size:15px}
+.st-row small{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
+.st-tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;background:var(--bg2);color:var(--ink)}
+.tag.own{background:var(--red);color:#fff}
+.tag.off{background:#000;color:#fff}
+.st-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.st-act select{height:30px;border:1px solid var(--line);background:#fff;padding:0 8px;font-size:12px}
+.st-more{grid-column:1/-1;display:none;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.st-row.open .st-more{display:flex}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);padding:16px}
+.kpi span{display:block;font-size:12px;color:var(--ink2);margin-bottom:6px}
+.kpi b{font-size:22px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.kpi.main{background:#000;color:#fff;border-color:#000}
+.kpi.main span{color:#a1a1a6}
+.fin-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+.fin-ctl .fld{margin:0;min-width:140px;flex:1}
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:10px}
+.bars i{flex:1;background:var(--red);min-height:2px;position:relative}
+.bars i:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000;color:#fff;font-size:11px;font-style:normal;padding:3px 6px;white-space:nowrap;z-index:2}
+.bars-x{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:6px}
+.tbl-w{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td.r,.tbl th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl .src{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grp .box{margin:0}
+.share{height:4px;background:var(--bg2);margin-top:4px}.share i{display:block;height:100%;background:var(--red)}
+@media (max-width:760px){.adm-me{display:none}.kpis{grid-template-columns:1fr 1fr}.grp{grid-template-columns:1fr}.st-row{grid-template-columns:1fr}.st-act{justify-content:flex-start}}
+
 /* ===== abroad note ===== */
 .abroad{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px 16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);border-left:3px solid var(--red);transition:box-shadow .2s}
 .abroad:hover{box-shadow:inset 0 0 0 1px var(--ink)}
@@ -394,7 +448,7 @@ body.co-lock{overflow:hidden}
 .adm-body{padding:28px 32px 80px;max-width:900px}
 .fld{margin-bottom:18px}
 .fld label{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:7px}
-.fld input,.fld textarea,.fld select{width:100%;background:#fff;border:1px solid var(--line);padding:12px 14px;font-size:15px;outline:none;transition:border .2s}
+.fld input,.fld textarea,.fld select,.sel{width:100%;background:#fff;border:1px solid var(--line);padding:12px 14px;font-size:15px;outline:none;transition:border .2s}
 .fld textarea{min-height:110px;resize:vertical;line-height:1.45}
 .fld input:focus,.fld textarea:focus{border-color:var(--ink)}
 .box{background:#fff;padding:22px;margin-bottom:16px;border:1px solid var(--line)}
@@ -712,10 +766,25 @@ body.co-lock{overflow:hidden}
     <form id="loginForm">
       <svg><use href="#paw"/></svg>
       <h2>Админка Poroda</h2>
+      <input id="lgLogin" class="srv-only" placeholder="Логин" autocomplete="username" autocapitalize="none" spellcheck="false">
       <input type="password" id="pass" placeholder="Пароль" autocomplete="current-password">
+      <input id="lgCode" class="srv-only" placeholder="Код из Google Authenticator" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
       <button class="btn" type="submit">Войти</button>
       <div class="err" id="loginErr"></div>
       <button type="button" class="back" id="admBack">← Вернуться на сайт</button>
+    </form>
+    <form id="setupForm" hidden>
+      <svg><use href="#paw"/></svg>
+      <h2>Создание владельца</h2>
+      <p class="lg-note">Первый вход: создайте владельца админки. Код установки — значение SETUP_CODE из настроек сервера.</p>
+      <input id="suCode" placeholder="Код установки" autocomplete="off">
+      <input id="suName" placeholder="Ваше имя" autocomplete="name">
+      <input id="suLogin" placeholder="Логин (латиницей)" autocapitalize="none" spellcheck="false" autocomplete="username">
+      <input type="password" id="suPass" placeholder="Пароль (минимум 8 символов)" autocomplete="new-password">
+      <input type="password" id="suPass2" placeholder="Пароль ещё раз" autocomplete="new-password">
+      <p class="lg-note">Заранее установите на телефон бесплатное приложение <b>Google Authenticator</b> — после создания нужно будет добавить в него ключ.</p>
+      <button class="btn" type="submit">Создать владельца</button>
+      <div class="err" id="setupErr"></div>
     </form>
   </div>
   <aside class="adm-side">
@@ -724,10 +793,14 @@ body.co-lock{overflow:hidden}
     <button class="adm-tab" data-t="breeds">Породы</button>
     <button class="adm-tab" data-t="shop">Заказ и цена</button>
     <button class="adm-tab" data-t="extras">Миски и брелок</button>
-    <button class="adm-tab" data-t="pay">Оплата</button>
-    <button class="adm-tab" data-t="contacts">Контакты</button>
+    <button class="adm-tab" data-t="pay" data-role="owner">Оплата</button>
+    <button class="adm-tab" data-t="contacts" data-role="owner">Контакты</button>
+    <button class="adm-tab" data-t="staff" data-role="owner" data-srv="1">Сотрудники</button>
+    <button class="adm-tab" data-t="finance" data-role="owner" data-srv="1">Финансы</button>
     <button class="adm-tab" data-t="publish">Публикация</button>
     <div class="sp"></div>
+    <div class="adm-me" id="admMe"></div>
+    <button class="adm-tab out" id="admLogout" hidden>Выйти</button>
     <button class="adm-tab out" id="admExit">← На сайт</button>
   </aside>
   <div class="adm-main">
@@ -738,6 +811,15 @@ body.co-lock{overflow:hidden}
     </div>
     <div class="adm-body" id="admBody"></div>
   </div>
+  <div class="keymod" id="keyMod" hidden><div class="keymod-in">
+    <h3 id="kmTitle">Подключите Google Authenticator</h3>
+    <p id="kmText">Ключ показывается один раз. Добавьте его в приложение Google Authenticator на телефоне — без него войти не получится.</p>
+    <a class="btn" id="kmLink">Добавить в Authenticator</a>
+    <div class="km-qr" id="kmQr"></div>
+    <div class="km-key"><code id="kmKey"></code><button class="btn sm ghost" id="kmCopy" type="button">Скопировать ключ</button></div>
+    <p class="note">Если кнопка не сработала: в Google Authenticator нажмите «+» → «Ввести ключ настройки», аккаунт — <b id="kmAcc"></b>, вставьте ключ, тип — «По времени».</p>
+    <button class="btn ghost" id="kmDone" type="button">Готово</button>
+  </div></div>
 </div>
 
 <script>
@@ -1035,18 +1117,77 @@ $$('#navLinks a').forEach(a=>a.onclick=()=>document.body.classList.remove('menu-
 $('#yr').textContent=new Date().getFullYear();
 
 /* =============== ADMIN =============== */
-const A={tab:'texts',authed:sessionStorage.getItem('poroda_auth')==='1'};
+const A={tab:'texts',authed:sessionStorage.getItem('poroda_auth')==='1',tok:null,user:null};
+try{const ss=JSON.parse(sessionStorage.getItem('poroda_sess')||'null');if(ss&&ss.exp>Date.now()){A.tok=ss.tok;A.user=ss.user}}catch(_){}
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function openAdmin(){$('#admin').classList.add('open');document.body.style.overflow='hidden';$('#admLogin').style.display=A.authed?'none':'flex';if(!A.authed)setTimeout(()=>$('#pass').focus(),50);admRender()}
+const API=()=>(window.PUBLISHED?.payment?.endpoint||D?.payment?.endpoint||'').trim();
+const srv=()=>!!API();
+const isOwner=()=>!srv()||A.user?.role==='owner';
+async function api(action,body={}){
+  let r,j;
+  try{r=await fetch(API()+(API().includes('?')?'&':'?')+'action='+action,{method:'POST',headers:{'Content-Type':'application/json',...(A.tok?{Authorization:'Bearer '+A.tok}:{})},body:JSON.stringify(body)});j=await r.json().catch(()=>({}))}
+  catch(e){throw new Error('Сервер недоступен. Проверьте интернет')}
+  if(r.status===401&&action!=='login'){logout();throw new Error(j.error||'Войдите заново')}
+  if(!r.ok) throw new Error(j.error||('Ошибка '+r.status));
+  return j;
+}
+function setSession(tok,user,hours=12){A.tok=tok;A.user=user;try{sessionStorage.setItem('poroda_sess',JSON.stringify({tok,user,exp:Date.now()+hours*3600e3}))}catch(_){}}
+function logout(){A.tok=null;A.user=null;A.authed=false;try{sessionStorage.removeItem('poroda_sess');sessionStorage.removeItem('poroda_auth')}catch(_){}if($('#admin').classList.contains('open'))showLogin()}
+function authed(){return srv()?!!A.tok:A.authed}
+async function showLogin(){
+  const L=$('#admLogin'); L.style.display='flex'; L.classList.toggle('srv',srv());
+  $('#loginForm').hidden=false; $('#setupForm').hidden=true; $('#loginErr').textContent='';
+  if(srv()){
+    try{const st=await api('state'); if(st.setup){$('#loginForm').hidden=true;$('#setupForm').hidden=false;setTimeout(()=>$('#suCode').focus(),50);return}}
+    catch(e){$('#loginErr').textContent=e.message}
+    setTimeout(()=>$('#lgLogin').focus(),50);
+  } else setTimeout(()=>$('#pass').focus(),50);
+}
+function applyRole(){
+  $$('.adm-tab[data-t]').forEach(b=>{
+    const hide=(b.dataset.srv&&!srv())||(b.dataset.role==='owner'&&!isOwner());
+    b.style.display=hide?'none':'';
+  });
+  const cur=$(`.adm-tab[data-t="${A.tab}"]`); if(cur&&cur.style.display==='none'){A.tab='texts';$$('.adm-tab').forEach(x=>x.classList.toggle('on',x.dataset.t==='texts'));$('#admTitle').textContent='Тексты'}
+  $('#admMe').innerHTML=srv()&&A.user?`<b>${esc(A.user.name)}</b>${A.user.role==='owner'?'Владелец':'Администратор'} · ${esc(A.user.login)}`:'';
+  $('#admLogout').hidden=!(srv()&&A.user);
+}
+function openAdmin(){$('#admin').classList.add('open');document.body.style.overflow='hidden';
+  if(authed()){$('#admLogin').style.display='none';applyRole();admRender()} else {showLogin();admRender()}}
 function closeAdmin(){$('#admin').classList.remove('open');document.body.style.overflow='';if(location.hash==='#admin')history.replaceState(null,'',location.pathname)}
 $('#openAdmin').onclick=()=>{location.hash='admin'};
 addEventListener('hashchange',()=>{if(location.hash==='#admin')openAdmin()});
 $('#admBack').onclick=$('#admExit').onclick=closeAdmin;
-$('#loginForm').onsubmit=async e=>{e.preventDefault();
+$('#admLogout').onclick=()=>{logout();toast('Вы вышли из админки')};
+$('#loginForm').onsubmit=async e=>{e.preventDefault(); const err=$('#loginErr'); err.textContent='';
+  if(srv()){
+    const btn=e.target.querySelector('.btn'); btn.disabled=true;
+    try{const j=await api('login',{login:$('#lgLogin').value.trim(),password:$('#pass').value,code:$('#lgCode').value.trim()});
+      setSession(j.token,j.user,j.hours); $('#pass').value='';$('#lgCode').value=''; $('#admLogin').style.display='none'; applyRole(); admRender();}
+    catch(x){err.textContent=x.message;$('#lgCode').value='';$('#lgCode').focus()}
+    btn.disabled=false; return;
+  }
   const h=await sha($('#pass').value);
-  if(h===(window.PUBLISHED?.admin?.passHash||D.admin.passHash)||h===D.admin.passHash){A.authed=true;sessionStorage.setItem('poroda_auth','1');$('#admLogin').style.display='none';$('#loginErr').textContent=''}
-  else{$('#loginErr').textContent='Неверный пароль';$('#pass').select()}
+  if(h===(window.PUBLISHED?.admin?.passHash||D.admin?.passHash)||h===D.admin?.passHash){A.authed=true;sessionStorage.setItem('poroda_auth','1');$('#admLogin').style.display='none';applyRole();admRender()}
+  else{err.textContent='Неверный пароль';$('#pass').select()}
 };
+$('#setupForm').onsubmit=async e=>{e.preventDefault(); const err=$('#setupErr'); err.textContent='';
+  if($('#suPass').value!==$('#suPass2').value){err.textContent='Пароли не совпадают';return}
+  try{const j=await api('setup',{code:$('#suCode').value.trim(),name:$('#suName').value.trim(),login:$('#suLogin').value.trim(),password:$('#suPass').value});
+    showKey(j,$('#suLogin').value.trim().toLowerCase(),'Владелец создан',()=>{ $('#setupForm').hidden=true;$('#loginForm').hidden=false;$('#lgLogin').value=$('#suLogin').value.trim().toLowerCase();$('#pass').value='';$('#lgCode').focus();$('#loginErr').textContent='Теперь войдите: логин, пароль и код из Authenticator';});}
+  catch(x){err.textContent=x.message}
+};
+/* ---- ключ Google Authenticator ---- */
+let qrLib=null;
+function loadQr(){return qrLib||(qrLib=new Promise(res=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';sc.onload=()=>res(window.qrcode);sc.onerror=()=>res(null);document.head.appendChild(sc)}))}
+async function showKey(j,login,title,done){
+  $('#kmTitle').textContent=title||'Подключите Google Authenticator';
+  $('#kmKey').textContent=j.secret.replace(/(.{4})/g,'$1 ').trim(); $('#kmLink').href=j.otpauth; $('#kmAcc').textContent='Poroda:'+login;
+  $('#kmQr').innerHTML=''; $('#keyMod').hidden=false;
+  $('#kmCopy').onclick=async()=>{try{await navigator.clipboard.writeText(j.secret);toast('Ключ скопирован')}catch(_){toast(j.secret)}};
+  $('#kmDone').onclick=()=>{$('#keyMod').hidden=true;$('#kmKey').textContent='';done&&done()};
+  const q=await loadQr(); if(q){const qr=q(0,'M');qr.addData(j.otpauth);qr.make();$('#kmQr').innerHTML=qr.createSvgTag({cellSize:4,margin:2,scalable:true})}
+}
 $$('.adm-tab[data-t]').forEach(b=>b.onclick=()=>{A.tab=b.dataset.t;$$('.adm-tab').forEach(x=>x.classList.toggle('on',x===b));$('#admTitle').textContent=b.textContent;admRender();$('.adm-main').scrollTop=0});
 
 function F(path,label,type='input',ph=''){
@@ -1059,6 +1200,9 @@ function readImg(file,maxW=900){return new Promise(res=>{const r=new FileReader(
 
 function admRender(){
   const B=$('#admBody'); let h='';
+  const tool=!['staff','finance'].includes(A.tab); $('#admSave').style.display=$('#admPreview').style.display=tool?'':'none';
+  if(A.tab==='staff'){B.innerHTML='<p class="note">Загружаю…</p>';renderStaff();return}
+  if(A.tab==='finance'){B.innerHTML='';renderFinance();return}
   if(A.tab==='texts'){
     h=`<div class="box"><h3>Первый экран</h3>${F('hero.eyebrow','Надзаголовок')}${F('hero.title','Главный слоган','textarea')}${F('hero.subtitle','Подзаголовок')}</div>
     <div class="box"><h3>Сцена с футболкой (после первого экрана)</h3><div class="fld"><label>Фото (вертикальное, вышивка по центру груди)</label><div class="bowl-adm"><div class="pv"><img src="${esc(D.zoom.image||'img/hero_shirt.jpg')}"></div><label class="add" style="font-size:13px;text-align:center">Заменить<input type="file" accept="image/*" id="zoomUp" hidden></label></div></div>${F('zoom.title','Заголовок')}${F('zoom.text','Текст','textarea')}</div>
@@ -1093,13 +1237,23 @@ function admRender(){
       <button class="btn ghost" id="addDel">+ Способ доставки</button><p class="note" style="margin-top:10px">Цена 0 — доставка не входит в сумму онлайн-оплаты (например, клиент платит курьеру при получении).</p></div>
     <div class="box"><h3>Оплата из-за рубежа</h3>${F('payment.abroadTitle','Заголовок')}${F('payment.abroadText','Текст','textarea')}<p class="note">Плашка стоит под кнопками заказа и в анкете, ведёт в Telegram для заказов из коллекции.</p></div>
     <div class="box"><h3>Документы</h3>${F('payment.offerUrl','Ссылка на публичную оферту','input','https://…')}${F('payment.privacyUrl','Ссылка на политику конфиденциальности','input','https://…')}<p class="note">ЮKassa требует, чтобы на сайте были оферта, политика конфиденциальности и контакты продавца.</p></div>
-    <div class="box"><h3>Сервер оплаты</h3>${F('payment.endpoint','Адрес функции оплаты','input','https://functions.yandexcloud.net/…')}<p class="note">Пока поле пустое, кнопка «Оформить заказ» собирает анкету и отправляет её в Telegram, без онлайн-оплаты. Когда сервер настроен по инструкции PAYMENT.md, вставьте сюда его адрес — и включится оплата через ЮKassa.</p></div>`;
+    <div class="box"><h3>Сервер</h3>${F('payment.endpoint','Адрес сервера (функции в Яндекс Облаке)','input','https://functions.yandexcloud.net/…')}<p class="note">Один сервер отвечает за оплату ЮKassa, вход в админку с Google Authenticator, сотрудников и финансы. Пока поле пустое, заказы уходят в Telegram, а в админку входят по общему паролю. После публикации адреса вход станет по логину, паролю и коду — инструкция в файле SERVER.md.</p></div>`;
   }
   if(A.tab==='contacts'){
     h=`<div class="box"><h3>Соцсети</h3>${F('socials.instagram','Instagram')}${F('socials.vk','VK')}${F('socials.telegram','Telegram-канал')}</div>
     <div class="box"><h3>Заказы</h3>${F('socials.orderTg','Заказ из коллекции (Макс)')}${F('socials.customTg','Индивидуальный заказ (Саня)')}</div>`;
   }
-  if(A.tab==='publish'){
+  if(A.tab==='publish'&&srv()){
+    h=`<div class="box"><h3>Публикация</h3><p class="note">«Сохранить черновик» — изменения видны только в этом браузере. «Опубликовать» отправляет их на сайт вместе с новыми фото; сайт обновится примерно через минуту.${isOwner()?'':' Настройки оплаты и контакты меняет только владелец.'}</p>
+      <div style="margin-top:16px"><button class="btn" id="srvPublish">Опубликовать на сайт</button></div><div class="status" id="pubStatus"></div></div>
+    <div class="box"><h3>Мой пароль</h3><div class="fld"><label>Текущий пароль</label><input type="password" id="mpOld" autocomplete="current-password"></div><div class="row2"><div class="fld"><label>Новый пароль</label><input type="password" id="mpNew" autocomplete="new-password"></div><div class="fld"><label>Ещё раз</label><input type="password" id="mpNew2" autocomplete="new-password"></div></div>
+      <button class="btn ghost" id="mpSave">Сменить пароль</button></div>
+    <div class="box"><h3>Резервная копия</h3><div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn ghost" id="dlJson">Скачать data.json</button>
+      <label class="btn ghost">Загрузить data.json<input type="file" accept=".json" id="upJson" hidden></label>
+      <button class="btn ghost" id="resetDraft">Сбросить черновик</button></div></div>`;
+  }
+  else if(A.tab==='publish'){
     const g=JSON.parse(localStorage.getItem(LS_GH)||'{}');
     h=`<div class="box"><h3>Как это работает</h3><p class="note">«Сохранить черновик» — изменения видны только в этом браузере. Чтобы их увидели все, нажмите «Опубликовать»: админка запишет <b>data.json</b> и новые фото прямо в GitHub-репозиторий сайта, и GitHub Pages обновит сайт через ~1 минуту.</p></div>
     <div class="box"><h3>GitHub</h3><div class="row2">
@@ -1134,6 +1288,9 @@ function bindTab(){
   const rs=$('#resetDraft'); if(rs) rs.onclick=()=>{localStorage.removeItem(LS_DRAFT);D=structuredClone(window.PUBLISHED);isDirty=false;$('#admSave').textContent='Сохранить черновик';render();admRender();$('#draftBar').classList.remove('show');toast('Черновик сброшен')};
   const sp=$('#setPass'); if(sp) sp.onclick=async()=>{const a=$('#np1').value,b=$('#np2').value;if(a.length<6)return toast('Минимум 6 символов');if(a!==b)return toast('Пароли не совпадают');D.admin.passHash=await sha(a);dirty();toast('Пароль изменён в черновике — опубликуйте')};
   const pb=$('#ghPublish'); if(pb) pb.onclick=publish;
+  const sp2=$('#srvPublish'); if(sp2) sp2.onclick=publishServer;
+  const mp=$('#mpSave'); if(mp) mp.onclick=async()=>{if($('#mpNew').value!==$('#mpNew2').value)return toast('Пароли не совпадают');
+    try{const j=await api('myPassword',{old:$('#mpOld').value,password:$('#mpNew').value});setSession(j.token,A.user);['mpOld','mpNew','mpNew2'].forEach(i=>$('#'+i).value='');toast('Пароль изменён')}catch(e){toast(e.message)}};
   const ad=$('#addDel'); if(ad) ad.onclick=()=>{D.payment.delivery.push({name:'Новый способ',price:0,note:''});dirty();admRender()};
   $$('[data-ddel]').forEach(b=>b.onclick=()=>{D.payment.delivery.splice(+b.dataset.ddel,1);dirty();admRender()});
 }
@@ -1142,6 +1299,122 @@ function confirmDel(name){if(delArm===name){delArm=null;return true}delArm=name;
 $('#admSave').onclick=()=>{saveDraft();toast('Черновик сохранён в этом браузере')};
 $('#admPreview').onclick=()=>{saveDraft();closeAdmin()};
 function saveDraft(){localStorage.setItem(LS_DRAFT,JSON.stringify(D));isDirty=false;$('#admSave').textContent='Сохранить черновик';render();$('#draftBar').classList.add('show')}
+
+
+/* ---- публикация через сервер ---- */
+async function publishServer(){
+  const st=$('#pubStatus'); st.className='status ok'; st.textContent='Публикую…';
+  try{
+    const out=structuredClone(D); let n=0;
+    const up=async(src,name)=>{if(!String(src).startsWith('data:'))return src; st.textContent=`Загружаю фото ${++n}…`; return (await api('upload',{name,dataUrl:src})).path};
+    for(const b of out.breeds) b.image=await up(b.image,b.id||'breed');
+    for(let i=0;i<out.bowls.images.length;i++) out.bowls.images[i]=await up(out.bowls.images[i],'bowl');
+    if(out.zoom?.image) out.zoom.image=await up(out.zoom.image,'zoom');
+    st.textContent='Сохраняю на сайт…';
+    const j=await api('publish',{data:out});
+    D=out; window.PUBLISHED=structuredClone(out); isDirty=false; $('#admSave').textContent='Сохранить черновик';
+    try{localStorage.removeItem(LS_DRAFT)}catch(_){}; $('#draftBar').classList.remove('show');
+    st.className='status ok'; st.textContent='Опубликовано'+(n?` (фото: ${n})`:'')+'. Сайт обновится примерно через минуту.'+(j.keptOwnerFields?' Настройки оплаты и контакты не менялись — это делает владелец.':'');
+  }catch(e){st.className='status bad';st.textContent='Ошибка публикации: '+e.message}
+}
+
+/* ---- сотрудники ---- */
+async function renderStaff(){
+  const B=$('#admBody');
+  let list=[]; try{list=(await api('users')).users}catch(e){B.innerHTML=`<div class="status bad" style="display:block">${esc(e.message)}</div>`;return}
+  if(A.tab!=='staff') return;
+  B.innerHTML=`<div class="box"><h3>Добавить сотрудника</h3>
+    <div class="row2"><div class="fld"><label>Имя</label><input id="nsName" placeholder="Саша"></div><div class="fld"><label>Логин (латиницей)</label><input id="nsLogin" placeholder="sasha" autocapitalize="none" spellcheck="false"></div></div>
+    <div class="row2"><div class="fld"><label>Временный пароль (минимум 8 символов)</label><input id="nsPass" autocomplete="new-password"></div>
+    <div class="fld"><label>Роль</label><select id="nsRole" class="sel"><option value="admin">Администратор — тексты, породы, фото</option><option value="owner">Владелец — всё, включая оплату, сотрудников и финансы</option></select></div></div>
+    <button class="btn" id="nsAdd">Добавить</button><p class="note" style="margin-top:10px">После добавления появится ключ для Google Authenticator. Передайте его и пароль сотруднику лично, не в общем чате.</p></div>
+    <div class="box"><h3>Сотрудники · ${list.length}</h3>${list.map(u=>{const me=u.login===A.user?.login;return `<div class="st-row" data-l="${esc(u.login)}">
+      <div><b>${esc(u.name)}</b>${me?' <small style="display:inline">(вы)</small>':''}<small>${esc(u.login)} · с ${new Date(u.created).toLocaleDateString('ru-RU')}</small>
+        <div class="st-tags"><span class="tag ${u.role==='owner'?'own':''}">${u.role==='owner'?'Владелец':'Администратор'}</span>${u.active?'':'<span class="tag off">Отключён</span>'}</div></div>
+      <div class="st-act">${me?'':`<select data-role><option value="admin"${u.role==='admin'?' selected':''}>Администратор</option><option value="owner"${u.role==='owner'?' selected':''}>Владелец</option></select>
+        <button class="btn sm ghost" data-act="${u.active?'off':'on'}">${u.active?'Отключить':'Включить'}</button>`}<button class="btn sm ghost" data-act="more">Ещё</button></div>
+      <div class="st-more"><button class="btn sm ghost" data-act="pw">Сбросить пароль</button><button class="btn sm ghost" data-act="2fa">Новый ключ Authenticator</button>${me?'':'<button class="btn sm ghost" data-act="del" style="color:var(--red)">Удалить</button>'}</div></div>`}).join('')}
+    <p class="note">Отключённый сотрудник сразу теряет доступ, но остаётся в списке — его можно включить обратно. «Удалить» убирает его совсем. Себя отключить или удалить нельзя, и хотя бы один владелец должен остаться.</p></div>`;
+  $('#nsAdd').onclick=async()=>{
+    const login=$('#nsLogin').value.trim().toLowerCase();
+    try{const j=await api('userCreate',{name:$('#nsName').value.trim(),login,password:$('#nsPass').value,role:$('#nsRole').value});
+      showKey(j,login,'Сотрудник добавлен',renderStaff);}catch(e){toast(e.message)}};
+  $$('.st-row').forEach(row=>{
+    const login=row.dataset.l, upd=async(body,msg)=>{try{const j=await api('userUpdate',{login,...body});if(j.secret)showKey(j,login,'Новый ключ для '+login,renderStaff);else{toast(msg);renderStaff()}}catch(e){toast(e.message)}};
+    row.querySelector('[data-role]')?.addEventListener('change',e=>upd({role:e.target.value},'Роль изменена'));
+    row.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+      const a=b.dataset.act;
+      if(a==='more') return row.classList.toggle('open');
+      if(a==='off') return upd({active:false},'Сотрудник отключён');
+      if(a==='on') return upd({active:true},'Сотрудник включён');
+      if(a==='2fa') return confirmDel('ключ '+login)&&upd({reset2fa:true});
+      if(a==='del') return confirmDel(login)&&upd({op:'delete'},'Сотрудник удалён');
+      if(a==='pw'){const pw=Math.random().toString(36).slice(2,8)+Math.random().toString(36).slice(2,6).toUpperCase();
+        if(!confirmDel('пароль '+login))return; upd({password:pw},'Пароль сброшен').then(()=>showTemp(login,pw));}
+    });
+  });
+}
+function showTemp(login,pw){$('#kmTitle').textContent='Новый пароль для '+login;$('#kmText').textContent='Передайте пароль сотруднику лично. После входа он сможет сменить его во вкладке «Публикация».';
+  $('#kmKey').textContent=pw;$('#kmLink').style.display='none';$('#kmQr').innerHTML='';$('#keyMod').hidden=false;$('#kmAcc').textContent=login;
+  $('#kmCopy').onclick=async()=>{try{await navigator.clipboard.writeText(pw);toast('Скопировано')}catch(_){}};
+  $('#kmDone').onclick=()=>{$('#keyMod').hidden=true;$('#kmLink').style.display='';$('#kmText').textContent='Ключ показывается один раз. Добавьте его в приложение Google Authenticator на телефоне — без него войти не получится.'}}
+
+/* ---- финансы ---- */
+const FIN={preset:'month',from:'',to:'',data:null};
+const dstr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function finRange(){
+  const n=new Date(), d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()); let a,b=new Date(d0.getTime()+864e5);
+  switch(FIN.preset){
+    case 'today':a=d0;break;
+    case '7':a=new Date(d0.getTime()-6*864e5);break;
+    case '30':a=new Date(d0.getTime()-29*864e5);break;
+    case 'month':a=new Date(n.getFullYear(),n.getMonth(),1);break;
+    case 'prev':a=new Date(n.getFullYear(),n.getMonth()-1,1);b=new Date(n.getFullYear(),n.getMonth(),1);break;
+    case 'year':a=new Date(n.getFullYear(),0,1);break;
+    default:{const f=new Date(FIN.from+'T00:00'),t=new Date(FIN.to+'T00:00');a=isNaN(f)?d0:f;b=isNaN(t)?b:new Date(t.getTime()+864e5)}
+  }
+  return [a,b];
+}
+async function renderFinance(){
+  const B=$('#admBody'); const [a,b]=finRange();
+  if(!FIN.from){FIN.from=dstr(a);FIN.to=dstr(new Date(b.getTime()-864e5))}
+  const presets=[['today','Сегодня'],['7','7 дней'],['30','30 дней'],['month','Этот месяц'],['prev','Прошлый месяц'],['year','Этот год'],['custom','Свой период']];
+  B.innerHTML=`<div class="fin-ctl"><div class="fld"><label>Период</label><select id="fnPreset" class="sel">${presets.map(([k,l])=>`<option value="${k}"${FIN.preset===k?' selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="fld"><label>С</label><input type="date" id="fnFrom" value="${dstr(a)}"></div><div class="fld"><label>По</label><input type="date" id="fnTo" value="${dstr(new Date(b.getTime()-864e5))}"></div>
+    <button class="btn ghost" id="fnCsv">Скачать CSV</button></div><div id="fnOut"><p class="note">Считаю…</p></div>`;
+  $('#fnPreset').onchange=e=>{FIN.preset=e.target.value;FIN.from='';renderFinance()};
+  ['fnFrom','fnTo'].forEach(id=>$('#'+id).onchange=()=>{FIN.preset='custom';FIN.from=$('#fnFrom').value;FIN.to=$('#fnTo').value;renderFinance()});
+  $('#fnCsv').onclick=finCsv;
+  try{FIN.data=await api('report',{from:a.toISOString(),to:b.toISOString()})}catch(e){$('#fnOut').innerHTML=`<div class="status bad" style="display:block">${esc(e.message)}</div>`;return}
+  if(A.tab!=='finance')return;
+  const R=FIN.data, T=R.totals, m=v=>fmt(v);
+  const maxDay=Math.max(1,...R.byDay.map(x=>x.amount));
+  const grp=(title,arr)=>{const tot=arr.reduce((t,x)=>t+x.amount,0)||1;return `<div class="box"><h3>${title}</h3>${arr.length?arr.slice(0,8).map(x=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span>${esc(x.key)} <span class="muted">· ${x.items} шт.</span></span><b>${m(x.amount)}</b></div><div class="share"><i style="width:${(x.amount/tot*100).toFixed(1)}%"></i></div></div>`).join(''):'<p class="note">Нет продаж</p>'}</div>`};
+  $('#fnOut').innerHTML=`${R.yookassa?'':'<div class="status bad" style="display:block;margin:0 0 14px">ЮKassa не подключена — в отчёте только ручные продажи.</div>'}
+    <div class="kpis"><div class="kpi main"><span>Выручка</span><b>${m(T.gross)}</b></div><div class="kpi"><span>Чистыми (после комиссии и возвратов)</span><b>${m(T.net)}</b></div>
+    <div class="kpi"><span>Заказов · футболок</span><b>${T.orders} · ${T.items}</b></div><div class="kpi"><span>Средний чек</span><b>${m(T.avg)}</b></div>
+    <div class="kpi"><span>Онлайн через ЮKassa</span><b>${m(T.online)}</b></div><div class="kpi"><span>Вручную (перевод, наличные)</span><b>${m(T.manual)}</b></div>
+    <div class="kpi"><span>Комиссия ЮKassa</span><b>${m(T.fee)}</b></div><div class="kpi"><span>Возвраты</span><b>${m(T.refunds)}</b></div></div>
+    <div class="box"><h3>Выручка по дням</h3>${R.byDay.length?`<div class="bars">${R.byDay.map(x=>`<i style="height:${(x.amount/maxDay*100).toFixed(1)}%" data-t="${x.day.slice(8)}.${x.day.slice(5,7)}: ${m(x.amount)}"></i>`).join('')}</div><div class="bars-x"><span>${R.byDay[0].day.split('-').reverse().join('.')}</span><span>${R.byDay.at(-1).day.split('-').reverse().join('.')}</span></div>`:'<p class="note">Нет продаж за период</p>'}</div>
+    <div class="grp">${grp('По породам',R.byBreed)}${grp('По размерам',R.bySize)}${grp('По доставке',R.byDelivery)}</div>
+    <div class="box" style="margin-top:16px"><h3>Добавить продажу вручную</h3><p class="note" style="margin-bottom:12px">Для заказов, оплаченных не через сайт: переводом, наличными, из-за рубежа.</p>
+      <div class="row2"><div class="fld"><label>Дата</label><input type="date" id="msDate" value="${dstr(new Date())}"></div><div class="fld"><label>Сумма, ₽</label><input id="msAmount" inputmode="decimal" placeholder="4900"></div></div>
+      <div class="row2"><div class="fld"><label>Порода</label><input id="msBreed" list="msBreeds"><datalist id="msBreeds">${D.breeds.map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist></div><div class="row2"><div class="fld"><label>Размер</label><input id="msSize" placeholder="L"></div><div class="fld"><label>Кол-во</label><input id="msQty" value="1" inputmode="numeric"></div></div></div>
+      <div class="row2"><div class="fld"><label>Покупатель</label><input id="msBuyer"></div><div class="fld"><label>Способ оплаты</label><input id="msMethod" placeholder="перевод / наличные / из-за рубежа"></div></div>
+      <div class="fld"><label>Комментарий</label><input id="msCom"></div><button class="btn" id="msAdd">Добавить продажу</button></div>
+    <div class="box"><h3>Продажи · ${R.rows.length}</h3><div class="tbl-w"><table class="tbl"><thead><tr><th>Дата</th><th>Заказ</th><th>Покупатель</th><th>Порода</th><th>Размер</th><th class="r">Сумма</th><th></th></tr></thead><tbody>
+      ${R.rows.map(r=>`<tr><td>${new Date(r.date).toLocaleDateString('ru-RU')}</td><td>${esc(r.order||r.id)}<div class="src">${r.source==='manual'?esc(r.method||'вручную'):'ЮKassa'}</div></td><td>${esc(r.buyer)}</td><td>${esc(r.breed)}</td><td>${esc(r.size)}${r.qty>1?' × '+r.qty:''}</td><td class="r">${m(r.amount)}${r.refunded?`<div class="src">возврат ${m(r.refunded)}</div>`:''}</td><td>${r.source==='manual'?`<button class="ico del" data-sdel="${esc(r.id)}" title="Удалить">✕</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7" class="note">Нет продаж за период</td></tr>'}
+    </tbody></table></div></div>`;
+  $('#msAdd').onclick=async()=>{try{await api('saleAdd',{date:new Date($('#msDate').value+'T12:00').toISOString(),amount:Number($('#msAmount').value.replace(',','.').replace(/[^\d.]/g,'')),breed:$('#msBreed').value,size:$('#msSize').value,qty:$('#msQty').value,buyer:$('#msBuyer').value,method:$('#msMethod').value,comment:$('#msCom').value});toast('Продажа добавлена');renderFinance()}catch(e){toast(e.message)}};
+  $$('[data-sdel]').forEach(b=>b.onclick=async()=>{if(!confirmDel('продажу '+b.dataset.sdel))return;try{await api('saleDelete',{id:b.dataset.sdel});toast('Удалено');renderFinance()}catch(e){toast(e.message)}});
+}
+function finCsv(){
+  const R=FIN.data; if(!R)return toast('Сначала дождитесь отчёта');
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=[['Дата','Источник','Заказ','Покупатель','Порода','Размер','Кол-во','Доставка','Город','Сумма','Получено','Возврат','Способ оплаты'].join(';'),
+    ...R.rows.map(r=>[new Date(r.date).toLocaleString('ru-RU'),r.source==='manual'?'вручную':'ЮKassa',r.order||r.id,r.buyer,r.breed,r.size,r.qty,r.delivery,r.city||'',String(r.amount).replace('.',','),String(r.income).replace('.',','),String(r.refunded||0).replace('.',','),r.method||''].map(q).join(';'))];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=`poroda-finance-${R.period.from.slice(0,10)}_${R.period.to.slice(0,10)}.csv`;a.click();
+}
 
 /* ---- GitHub publish ---- */
 async function publish(){
