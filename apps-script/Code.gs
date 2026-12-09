@@ -86,7 +86,7 @@ function create_(o, P) {
 
   var id = 'P' + new Date().getTime().toString(36).toUpperCase().slice(-6);
   var now = new Date();
-  var row = [id, now, 'Новый', cell_(o.breed, 60), cell_(o.size, 10), Math.max(1, Math.min(10, parseInt(o.qty, 10) || 1)),
+  var row = [id, now, 'Новый', cell_(o.breed, 400), cell_(o.size, 80), Math.max(1, Math.min(100, parseInt(o.qty, 10) || 1)),
              name, "'" + phone.replace(/^'/, ''), email, cell_(o.tg, 40), cell_(o.deliveryName, 80), cell_(o.city, 60),
              cell_(o.zip, 8), cell_(o.address, 160), cell_(o.comment, 400), Number(o.total) || 0,
              cell_(o.payment || 'не оплачен', 40), '', now, '', cell_(o.lang || 'ru', 4)];
@@ -96,7 +96,7 @@ function create_(o, P) {
   if (tgToken && tgChat) {
     var t = [
       '🧾 Новый заказ ' + id,
-      'Порода: ' + row[3], 'Размер: ' + row[4] + ' × ' + row[5],
+      (o.items && o.items.length ? o.items.map(function (x, i) { return (i + 1) + '. ' + cell_(x.breed, 60) + ', ' + cell_(x.size, 10) + ' — ' + (parseInt(x.qty, 10) || 1) + ' шт.'; }).join('\n') + '\nВсего: ' + row[5] + ' шт.' : 'Порода: ' + row[3] + '\nРазмер: ' + row[4] + ' × ' + row[5]),
       row[15] ? 'Сумма: ' + row[15] + ' ₽' : '',
       '', '👤 ' + name, '📞 ' + phone, email ? '✉️ ' + email : '', row[9] ? '💬 ' + row[9] : '',
       '', '🚚 ' + row[10], '📍 ' + row[11] + (row[12] ? ', ' + row[12] : ''), '🏠 ' + row[13], row[14] ? '📝 ' + row[14] : ''

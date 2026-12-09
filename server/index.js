@@ -334,7 +334,8 @@ async function tg(text) {
 }
 function orderCard(m, title) {
   return [
-    `<b>${title}</b>`, `Заказ: <b>${html(m.order)}</b>`, `Порода: ${html(m.breed)}`, `Размер: ${html(m.size)} × ${html(m.qty)}`,
+    `<b>${title}</b>`, `Заказ: <b>${html(m.order)}</b>`,
+    m.items ? m.items.split(';').map((l, i) => { const [br, sz, q] = l.split('|'); return `${i + 1}. ${html(br)}, ${html(sz)} — ${html(q)} шт.`; }).join('\n') + `\nВсего: ${html(m.qty)} шт.` : `Порода: ${html(m.breed)}\nРазмер: ${html(m.size)} × ${html(m.qty)}`,
     m.amount ? `Сумма: ${html(m.amount)}` : '', '',
     `👤 ${html(m.name)}`, `📞 ${html(m.phone)}`, `✉️ ${html(m.email)}`, m.tg ? `💬 ${html(m.tg)}` : '', '',
     `🚚 ${html(m.delivery)}`, `📍 ${html(m.city)}${m.zip ? ', ' + html(m.zip) : ''}`, `🏠 ${html(m.address)}`, m.comment ? `📝 ${html(m.comment)}` : '',
@@ -350,17 +351,26 @@ async function createPayment(b) {
   const P = data.payment || {};
   const price = Number(P.priceNum) || 0;
   if (price <= 0) fail(400, 'Цена не настроена');
-  const breed = (data.breeds || []).find((x) => x.id === b.breedId && x.visible !== false);
-  if (!breed) fail(400, 'Порода не найдена');
   const sizes = String(data.constructor?.sizes || '').split(',').map((s) => s.trim()).filter(Boolean);
-  if (!sizes.includes(b.size)) fail(400, 'Неверный размер');
-  const qty = Math.min(10, Math.max(1, parseInt(b.qty, 10) || 1));
+  // корзина: несколько футболок; старый формат (одна порода) тоже принимаем
+  const raw = Array.isArray(b.items) && b.items.length ? b.items : [{ breedId: b.breedId, size: b.size, qty: b.qty }];
+  if (raw.length > 20) fail(400, 'Слишком много позиций');
+  const lines = raw.map((it) => {
+    const br = (data.breeds || []).find((x) => x.id === it.breedId && x.visible !== false);
+    if (!br) fail(400, 'Порода не найдена');
+    if (!sizes.includes(it.size)) fail(400, 'Неверный размер');
+    return { breed: br.name, size: it.size, qty: Math.min(10, Math.max(1, parseInt(it.qty, 10) || 1)) };
+  });
+  const qty = lines.reduce((t, x) => t + x.qty, 0);
+  if (qty > 50) fail(400, 'Слишком много футболок в одном заказе');
   const del = (P.delivery || [])[Number(b.delivery)];
   if (!del) fail(400, 'Выберите доставку');
   const delPrice = Number(del.price) || 0;
   const m = {
     order: clip(b.order, 20) || 'P' + Date.now().toString(36).toUpperCase(),
-    breed: breed.name, size: b.size, qty: String(qty),
+    breed: clip(lines.map((x) => `${x.breed} ${x.size}${x.qty > 1 ? ' ×' + x.qty : ''}`).join('; '), 500),
+    size: clip(lines.map((x) => x.size).join(', '), 200), qty: String(qty),
+    items: clip(lines.map((x) => `${x.breed}|${x.size}|${x.qty}|${price}`).join(';'), 500),
     name: clip(b.name, 80), phone: clip(b.phone, 20), email: clip(b.email, 80), tg: clip(b.tg, 40),
     delivery: clip(del.name, 80), city: clip(b.city, 60), zip: clip(b.zip, 6), address: clip(b.address, 160), comment: clip(b.comment, 400),
   };
@@ -370,11 +380,11 @@ async function createPayment(b) {
   const body = {
     amount: { value: total.toFixed(2), currency: 'RUB' }, capture: true,
     confirmation: { type: 'redirect', return_url: `${SITE}/#paid` },
-    description: clip(`Poroda ${m.order}: ${m.breed}, ${m.size} × ${qty}`, 128), metadata: m,
+    description: clip(`Poroda ${m.order}: ${qty} шт. — ${m.breed}`, 128), metadata: m,
   };
   if (env.RECEIPT === '1') {
     const vat = Number(env.VAT_CODE || 1);
-    const items = [{ description: clip(`Футболка Poroda «${m.breed}», размер ${m.size}`, 128), quantity: String(qty), amount: { value: price.toFixed(2), currency: 'RUB' }, vat_code: vat, payment_subject: 'commodity', payment_mode: 'full_payment' }];
+    const items = lines.map((x) => ({ description: clip(`Футболка Poroda «${x.breed}», размер ${x.size}`, 128), quantity: String(x.qty), amount: { value: price.toFixed(2), currency: 'RUB' }, vat_code: vat, payment_subject: 'commodity', payment_mode: 'full_payment' }));
     if (delPrice > 0) items.push({ description: clip(`Доставка: ${m.delivery}`, 128), quantity: '1', amount: { value: delPrice.toFixed(2), currency: 'RUB' }, vat_code: vat, payment_subject: 'service', payment_mode: 'full_payment' });
     body.receipt = { customer: { email: m.email }, items };
   }
@@ -427,16 +437,29 @@ async function report(b, event) {
   const rows = pays.map((p) => ({
     id: p.id, source: 'online', date: p.captured_at || p.created_at, order: p.metadata?.order || '',
     buyer: p.metadata?.name || '', breed: p.metadata?.breed || '', size: p.metadata?.size || '', qty: Number(p.metadata?.qty) || 1,
-    delivery: p.metadata?.delivery || '', city: p.metadata?.city || '',
+    delivery: p.metadata?.delivery || '', city: p.metadata?.city || '', itemsRaw: p.metadata?.items || '',
     amount: num(p.amount?.value), income: num(p.income_amount?.value ?? p.amount?.value), refunded: num(p.refunded_amount?.value), method: p.payment_method?.type || 'online',
   }));
   const manual = salesStore.obj.sales.filter((s) => s.date >= F && s.date < T).map((s) => ({ ...s, source: 'manual', income: s.amount, refunded: 0 }));
   const all = [...rows, ...manual].sort((a, b2) => (a.date < b2.date ? 1 : -1));
   const sum = (arr, k) => num(arr.reduce((t, r) => t + (Number(r[k]) || 0), 0));
   const refundTotal = num(refunds.reduce((t, r) => t + (Number(r.amount?.value) || 0), 0));
+  // позиции: заказ из корзины раскладываем по футболкам, чтобы считать породы и размеры честно
+  const linesOf = (r) => {
+    if (r.itemsRaw) {
+      const ls = r.itemsRaw.split(';').map((l) => { const [breed, size, q, pr] = l.split('|'); return { breed, size, qty: Number(q) || 1, amount: (Number(pr) || 0) * (Number(q) || 1) }; });
+      const sumL = ls.reduce((t, x) => t + x.amount, 0) || 1;
+      return ls.map((x) => ({ ...x, amount: num(r.amount * x.amount / sumL) })); // доставка распределяется пропорционально
+    }
+    return [{ breed: r.breed, size: r.size, qty: r.qty || 1, amount: r.amount }];
+  };
   const group = (k) => {
     const m = new Map();
-    for (const r of all) { const key = r[k] || '—'; const g = m.get(key) || { key, orders: 0, items: 0, amount: 0 }; g.orders += 1; g.items += r.qty || 1; g.amount = num(g.amount + r.amount); m.set(key, g); }
+    const src = k === 'delivery' ? all.map((r) => [{ delivery: r.delivery, qty: r.qty || 1, amount: r.amount }]) : all.map(linesOf);
+    for (const ls of src) {
+      const seen = new Set();
+      for (const r of ls) { const key = r[k] || '—'; const g = m.get(key) || { key, orders: 0, items: 0, amount: 0 }; if (!seen.has(key)) { g.orders += 1; seen.add(key); } g.items += r.qty || 1; g.amount = num(g.amount + r.amount); m.set(key, g); }
+    }
     return [...m.values()].sort((a, b2) => b2.amount - a.amount);
   };
   const byDay = new Map();
