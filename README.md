@@ -3,9 +3,9 @@
 Статический сайт (без сервера): `index.html` + `data.json` + `img/`. Хостинг — GitHub Pages.
 
 ## Запуск на GitHub Pages
-1. Создайте репозиторий, например `aapapapsp-ui/Poroda-`, и загрузите туда все файлы из архива.
+1. Создайте репозиторий, например `sansetdev-team/Poroda-`, и загрузите туда все файлы из архива.
 2. Settings → Pages → Source: `Deploy from a branch`, ветка `main`, папка `/ (root)`.
-3. Сайт откроется по адресу `https://aapapapsp-ui.github.io/Poroda-/`.
+3. Сайт откроется по адресу `https://sansetdev-team.github.io/Poroda-/`.
 
 ## Админка
 - Открыть: `адрес-сайта/#admin` или ссылка «Вход для администратора» внизу страницы.

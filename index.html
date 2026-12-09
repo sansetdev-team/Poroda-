@@ -827,7 +827,7 @@ function admRender(){
     const g=JSON.parse(localStorage.getItem(LS_GH)||'{}');
     h=`<div class="box"><h3>Как это работает</h3><p class="note">«Сохранить черновик» — изменения видны только в этом браузере. Чтобы их увидели все, нажмите «Опубликовать»: админка запишет <b>data.json</b> и новые фото прямо в GitHub-репозиторий сайта, и GitHub Pages обновит сайт через ~1 минуту.</p></div>
     <div class="box"><h3>GitHub</h3><div class="row2">
-      <div class="fld"><label>Владелец</label><input id="ghOwner" value="${esc(g.owner||'aapapapsp-ui')}"></div>
+      <div class="fld"><label>Владелец</label><input id="ghOwner" value="${esc(g.owner||'sansetdev-team')}"></div>
       <div class="fld"><label>Репозиторий</label><input id="ghRepo" value="${esc(g.repo||'Poroda-')}"></div></div>
       <div class="row2"><div class="fld"><label>Ветка</label><input id="ghBranch" value="${esc(g.branch||'main')}"></div>
       <div class="fld"><label>Токен (fine-grained, Contents: read & write)</label><input id="ghToken" type="password" value="${esc(g.token||'')}"></div></div>
