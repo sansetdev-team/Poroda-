@@ -1883,8 +1883,9 @@ try{
   const dl=new THREE.DirectionalLight(0xffffff,1.4); dl.position.set(3,4,5); scene.add(dl);
   scene.add(new THREE.AmbientLight(0xffffff,.25));
 
-  function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const s=Math.min(1.15,w/h*.9);g.scale.setScalar(s)}
+  function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const s=Math.min(1.15,w/h*.9)*.86;g.scale.setScalar(s)}
   addEventListener('resize',size); size();
+  const heroEl=document.getElementById('jHero'); let sp=0,lastBl='',lastOp='';
   let mx=0,my=0,drag=null,moved=0,spin=0,vel=0,jumpT=-9,waveT=-9,nextWave=2.5,pokeT=-9,nextPoke=1.2;
   addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
   canvas.addEventListener('pointerdown',e=>{drag=e.clientX;moved=0;canvas.setPointerCapture(e.pointerId)});
@@ -1905,11 +1906,15 @@ try{
     // прыжок по нажатию: присед → взлёт с оборотом → приземление
     const hop=jumping?Math.max(0,Math.sin(Math.PI*ease((jt-.15)/.7))):0;
     const squash=jumping?(jt<.15?-bump(jt/.3)*.18:jt>.85?-bump((jt-.85)/.3)*.14:hop*.08):0;
-    g.position.y=Math.sin(t*1.1)*.08+hop*.55;
+    g.position.y=Math.sin(t*1.1)*.08+hop*.4;
+    // переход при прокрутке: лапка разворачивается, приближается и размывается — в пределах своей зоны, не заходя на текст
+    const hr=heroEl.getBoundingClientRect(); const sp0=Math.min(1,Math.max(0,-hr.top/(hr.height*.75))); sp+=(sp0-sp)*.12;
+    g.position.z=sp*1.1;
+    const bl=(sp*9).toFixed(1), op=(1-sp*.85).toFixed(2); if(bl!==lastBl||op!==lastOp){canvas.style.filter=+bl?`blur(${bl}px)`:'';canvas.style.opacity=op;lastBl=bl;lastOp=op}
     body.scale.set(1-squash*.6,1+squash,1-squash*.6);
     const wave=wt>=0&&wt<1?Math.sin(wt*Math.PI*4)*.32*bump(wt):0;
     // взгляд за курсором/пальцем
-    g.rotation.y+=((Math.sin(t*.5)*.25+spin+mx*1.1+(jumping?ease((jt-.15)/.7)*Math.PI*2:0))-g.rotation.y)*(jumping?.25:.08);
+    g.rotation.y+=((Math.sin(t*.5)*.25+spin+mx*1.1+(jumping?ease((jt-.15)/.7)*Math.PI*2:0)+sp*Math.PI*.9)-g.rotation.y)*(jumping?.25:.08);
     g.rotation.x+=((-.12+my*.8)-g.rotation.x)*.08;
     g.rotation.z+=((wave-mx*.15)-g.rotation.z)*.15;
     const breath=1+Math.sin(t*2.2)*.025;
