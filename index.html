@@ -1869,28 +1869,63 @@ try{
   };
   const pad=new THREE.Shape(padPts(1.16).getPoints(80)); pad.holes.push(new THREE.Path(padPts(.8).getPoints(80).reverse()));
   const shapes=[ring(20,40,10,4.2),ring(37,20,10,4.2),ring(63,20,10,4.2),ring(80,40,10,4.2),pad];
-  const geo=new THREE.ExtrudeGeometry(shapes,{depth:.34,bevelEnabled:true,bevelThickness:.06,bevelSize:.035,bevelSegments:6,curveSegments:64});
-  geo.center();
+  // каждую подушечку делаем отдельной деталью — так лапка «оживает», как маскот Sanset Dev
+  const EXT={depth:.34,bevelEnabled:true,bevelThickness:.06,bevelSize:.035,bevelSegments:6,curveSegments:64};
+  const all=new THREE.ExtrudeGeometry(shapes,EXT); all.computeBoundingBox(); const C=new THREE.Vector3(); all.boundingBox.getCenter(C); all.dispose();
   const mat=new THREE.MeshPhysicalMaterial({color:0xFF2C2C,roughness:.22,metalness:.05,clearcoat:1,clearcoatRoughness:.08,sheen:.3});
-  const paw=new THREE.Mesh(geo,mat); const g=new THREE.Group(); g.add(paw); scene.add(g);
+  const g=new THREE.Group(), body=new THREE.Group(); g.add(body); scene.add(g);
+  const parts=shapes.map((sh,i)=>{
+    const ge=new THREE.ExtrudeGeometry(sh,EXT); ge.translate(-C.x,-C.y,-C.z); ge.computeBoundingBox();
+    const c=new THREE.Vector3(); ge.boundingBox.getCenter(c); ge.translate(-c.x,-c.y,0);
+    const m=new THREE.Mesh(ge,mat), p=new THREE.Group(); p.position.set(c.x,c.y,0); p.add(m); body.add(p);
+    return {p,home:c.clone(),dir:c.clone().setZ(0).normalize(),toe:i<4,i};
+  });
   const dl=new THREE.DirectionalLight(0xffffff,1.4); dl.position.set(3,4,5); scene.add(dl);
   scene.add(new THREE.AmbientLight(0xffffff,.25));
 
   function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const s=Math.min(1.15,w/h*.9);g.scale.setScalar(s)}
   addEventListener('resize',size); size();
-  let mx=0,my=0,drag=null,spin=0,vel=0;
+  let mx=0,my=0,drag=null,moved=0,spin=0,vel=0,jumpT=-9,waveT=-9,nextWave=2.5,pokeT=-9,nextPoke=1.2;
   addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-  canvas.addEventListener('pointerdown',e=>{drag=e.clientX;canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener('pointermove',e=>{if(drag!==null){vel=(e.clientX-drag)*.01;spin+=vel;drag=e.clientX}});
-  canvas.addEventListener('pointerup',()=>drag=null);
+  canvas.addEventListener('pointerdown',e=>{drag=e.clientX;moved=0;canvas.setPointerCapture(e.pointerId)});
+  canvas.addEventListener('pointermove',e=>{if(drag!==null){const d=e.clientX-drag;moved+=Math.abs(d);vel=d*.01;spin+=vel;drag=e.clientX}});
+  canvas.addEventListener('pointerup',()=>{if(drag!==null&&moved<6) jumpT=clock.getElapsedTime(); drag=null});
+  canvas.style.cursor='pointer';
   const clock=new THREE.Clock(); let visible=true;
   new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(stage);
+  const ease=x=>x<0?0:x>1?1:x, bump=(x)=>x<=0||x>=1?0:Math.sin(Math.PI*x);
   (function loop(){requestAnimationFrame(loop); if(!visible) return;
-    const t=clock.getElapsedTime(), sc=0;
+    const t=clock.getElapsedTime();
     if(drag===null){vel*=.95;spin+=vel}
-    g.rotation.y+=((Math.sin(t*.5)*.45+spin+sc*2.4+mx*.6)-g.rotation.y)*.08;
-    g.rotation.x+=((-.12+my*.4+sc*.5)-g.rotation.x)*.08;
-    g.position.y=Math.sin(t*1.1)*.08;
+    // «моргание»: подушечки по очереди подмигивают; «привет»: лапка машет
+    if(t>nextPoke){pokeT=t;nextPoke=t+3.2+Math.random()*2}
+    if(t>nextWave){waveT=t;nextWave=t+7+Math.random()*3}
+    const jt=(t-jumpT)/1.1, wt=(t-waveT)/1.6;
+    const jumping=jt>=0&&jt<1;
+    // прыжок по нажатию: присед → взлёт с оборотом → приземление
+    const hop=jumping?Math.max(0,Math.sin(Math.PI*ease((jt-.15)/.7))):0;
+    const squash=jumping?(jt<.15?-bump(jt/.3)*.18:jt>.85?-bump((jt-.85)/.3)*.14:hop*.08):0;
+    g.position.y=Math.sin(t*1.1)*.08+hop*.55;
+    body.scale.set(1-squash*.6,1+squash,1-squash*.6);
+    const wave=wt>=0&&wt<1?Math.sin(wt*Math.PI*4)*.32*bump(wt):0;
+    // взгляд за курсором/пальцем
+    g.rotation.y+=((Math.sin(t*.5)*.25+spin+mx*1.1+(jumping?ease((jt-.15)/.7)*Math.PI*2:0))-g.rotation.y)*(jumping?.25:.08);
+    g.rotation.x+=((-.12+my*.8)-g.rotation.x)*.08;
+    g.rotation.z+=((wave-mx*.15)-g.rotation.z)*.15;
+    const breath=1+Math.sin(t*2.2)*.025;
+    parts.forEach(o=>{
+      if(o.toe){
+        const pk=bump(((t-pokeT)-o.i*.09)/.32);           // подмигивание по очереди
+        const wv=wt>=0&&wt<1?Math.sin(wt*Math.PI*6-o.i*.9)*.06*bump(wt):0;
+        const spread=jumping?hop*.22:0;                     // пальцы растопыриваются в прыжке
+        o.p.position.copy(o.home).addScaledVector(o.dir,spread+pk*.05+wv);
+        o.p.position.z=pk*.25;
+        const k=1+pk*.16+Math.sin(t*2.2+o.i*.7)*.02; o.p.scale.set(k,k,k);
+        o.p.rotation.z=wv*2;
+      } else {
+        o.p.scale.set(breath,breath*(1-squash*.3),1);
+      }
+    });
     renderer.render(scene,cam);
   })();
 }catch(e){stage.classList.add('nogl')}
