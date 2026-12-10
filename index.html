@@ -251,8 +251,9 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
 
 
 /* ===== journey (cinematic scroll) ===== */
-.journey{position:relative;background:#000;color:#fff}
-.j-pin{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#000}
+.journey{position:relative;background:#000;color:#fff;height:230svh}
+@media (prefers-reduced-motion:reduce){.journey{height:auto}}
+.j-pin{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;background:#000}
 .j-hud,.j-hint,#jScenes{display:none!important}
 .j-layer{position:absolute;inset:0;will-change:transform,opacity;transform-origin:50% 45%;backface-visibility:hidden}
 .j-hero{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(9svh + 52px + env(safe-area-inset-top));background:radial-gradient(80% 55% at 50% 40%,#2a0607 0%,#000 70%)}
@@ -262,6 +263,8 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
 @keyframes chrome{0%,35%{background-position:150% 0,0 0}75%,100%{background-position:-60% 0,0 0}}
 .j-hero .stage{position:relative;width:100%;height:30svh;margin:-1svh 0 0;-webkit-box-reflect:below -4px linear-gradient(transparent 62%,rgba(255,255,255,.22));z-index:1}
 .j-hero .stage .fallback{width:auto;height:80%}
+#jHero #paw3d{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;pointer-events:none;will-change:filter,opacity}
+.j-mirror,.j-copy{will-change:transform,opacity}
 .j-floor{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 35%,#000 80%);pointer-events:none}
 .j-copy{position:absolute;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom));text-align:center;padding:0 22px;z-index:2}
 .j-copy .eyebrow,.dark-s .eyebrow{color:#EC2B33}
@@ -703,10 +706,10 @@ body.co-lock{overflow:hidden}
           <div class="j-word" aria-hidden="true" data-t="PORODA">PORODA</div>
         </div>
         <div class="stage nogl" id="stage">
-          <canvas id="paw3d" aria-label="3D-лапа Poroda"></canvas>
           <svg class="fallback"><use href="#paw"/></svg>
         </div>
-        <div class="j-floor"></div>
+        <div class="j-floor" id="jFloor"></div>
+        <canvas id="paw3d" aria-label="3D-лапа Poroda"></canvas>
         <div class="j-copy">
           <div class="eyebrow" data-k="hero.eyebrow"></div>
           <h1 class="j-title" data-k="hero.title"></h1>
@@ -1128,7 +1131,7 @@ function renderJourney(){
   $('#jAll').textContent=String(all).padStart(2,'0');
   J.layers=[$('#jHero'),...$$('#jScenes .j-layer')];
   J.caps=J.layers.map(l=>l.querySelector('.j-cap,.j-copy'));
-  $('#journey').style.height=(J.layers.length*100+40)+'svh';
+  $('#journey').style.height=(matchMedia('(prefers-reduced-motion:reduce)').matches?100:230)+'svh';
   J.cur=-1; jFrame(true);
 }
 function renderProcess(){
@@ -1848,19 +1851,32 @@ load().then(()=>{onScroll();if(location.hash==='#admin')openAdmin();checkPaid();
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const stage=document.getElementById('stage'), canvas=document.getElementById('paw3d');
+const hero=document.getElementById('jHero'), journey=document.getElementById('journey');
+const word=hero.querySelector('.j-mirror'), copy=hero.querySelector('.j-copy'), floor=document.getElementById('jFloor');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+// прогресс прокрутки закреплённого первого экрана (как у маскота Sanset Dev):
+// 0–0.3 — надпись и текст уходят; 0.3–1 — лапка разворачивается, летит на камеру и размывается
+function scrollP(){ if(reduce) return 0; const r=journey.getBoundingClientRect(); return Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight))) }
+let lastA=-1;
+function textPhase(p){ const a=sm(p/.28); if(Math.abs(a-lastA)<.002) return; lastA=a;
+  word.style.opacity=(1-a).toFixed(3); word.style.transform=a?`translateY(${(-a*70).toFixed(1)}px) scale(${(1-a*.06).toFixed(3)})`:'';
+  copy.style.opacity=(1-a).toFixed(3); copy.style.transform=a?`translateY(${(a*60).toFixed(1)}px)`:'';
+  copy.style.pointerEvents=a>.6?'none':'';
+}
+addEventListener('scroll',()=>textPhase(scrollP()),{passive:true}); textPhase(scrollP());
 try{
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
   stage.classList.remove("nogl");
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+  renderer.autoClear=false;
   const scene=new THREE.Scene();
   const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
-  const cam=new THREE.PerspectiveCamera(30,1,.1,100); cam.position.set(0,0,9);
-
-  // paw built from rings (toes) + pad ring, same geometry as the logo (100x100 → centered, y flipped)
+  const cam=new THREE.PerspectiveCamera(30,1,.1,100); const CZ=9; cam.position.set(0,0,CZ);
   const T=(x,y)=>[(x-50)/25,-(y-56)/25];
   const ring=(cx,cy,r,w)=>{const [x,y]=T(cx,cy);const s=new THREE.Shape();s.absarc(x,y,(r+w)/25,0,Math.PI*2,false);const h=new THREE.Path();h.absarc(x,y,(r-w)/25,0,Math.PI*2,true);s.holes.push(h);return s};
-  const padPts=k=>{ // pad outline, scaled around its centre
+  const padPts=k=>{
     const c=[50,70]; const P=(x,y)=>{const [a,b]=T(c[0]+(x-c[0])*k,c[1]+(y-c[1])*k);return new THREE.Vector2(a,b)};
     const path=new THREE.Path(); const m=P(50,52); path.moveTo(m.x,m.y);
     const segs=[[62,52,72,61,74,71],[76,82,68,88,61,86],[56,85,54,83,50,83],[46,83,44,85,39,86],[32,88,24,82,26,71],[28,61,38,52,50,52]];
@@ -1869,10 +1885,10 @@ try{
   };
   const pad=new THREE.Shape(padPts(1.16).getPoints(80)); pad.holes.push(new THREE.Path(padPts(.8).getPoints(80).reverse()));
   const shapes=[ring(20,40,10,4.2),ring(37,20,10,4.2),ring(63,20,10,4.2),ring(80,40,10,4.2),pad];
-  // каждую подушечку делаем отдельной деталью — так лапка «оживает», как маскот Sanset Dev
   const EXT={depth:.34,bevelEnabled:true,bevelThickness:.06,bevelSize:.035,bevelSegments:6,curveSegments:64};
-  const all=new THREE.ExtrudeGeometry(shapes,EXT); all.computeBoundingBox(); const C=new THREE.Vector3(); all.boundingBox.getCenter(C); all.dispose();
+  const all=new THREE.ExtrudeGeometry(shapes,EXT); all.computeBoundingBox(); const C=new THREE.Vector3(), S=new THREE.Vector3(); all.boundingBox.getCenter(C); all.boundingBox.getSize(S); all.dispose();
   const mat=new THREE.MeshPhysicalMaterial({color:0xFF2C2C,roughness:.22,metalness:.05,clearcoat:1,clearcoatRoughness:.08,sheen:.3});
+  const refl=new THREE.MeshStandardMaterial({color:0xFF2C2C,roughness:.4,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false});
   const g=new THREE.Group(), body=new THREE.Group(); g.add(body); scene.add(g);
   const parts=shapes.map((sh,i)=>{
     const ge=new THREE.ExtrudeGeometry(sh,EXT); ge.translate(-C.x,-C.y,-C.z); ge.computeBoundingBox();
@@ -1883,54 +1899,75 @@ try{
   const dl=new THREE.DirectionalLight(0xffffff,1.4); dl.position.set(3,4,5); scene.add(dl);
   scene.add(new THREE.AmbientLight(0xffffff,.25));
 
-  function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const s=Math.min(1.15,w/h*.9)*.86;g.scale.setScalar(s)}
-  addEventListener('resize',size); size();
-  const heroEl=document.getElementById('jHero'); let sp=0,lastBl='',lastOp='';
-  let mx=0,my=0,drag=null,moved=0,spin=0,vel=0,jumpT=-9,waveT=-9,nextWave=2.5,pokeT=-9,nextPoke=1.2;
+  // раскладка: лапка стоит в своей зоне под надписью и никогда не залезает на буквы
+  let base=1, y0=0, hopA=.3, floorY=-2, W=1, H=1, k=1;
+  function size(){
+    W=hero.clientWidth; H=hero.clientHeight; renderer.setSize(W,H,false); cam.aspect=W/H; cam.updateProjectionMatrix();
+    k=2*CZ*Math.tan(THREE.MathUtils.degToRad(15))/H;              // мир на 1 px
+    const hr=hero.getBoundingClientRect(), sr=stage.getBoundingClientRect(), wr=word.getBoundingClientRect(), cr=copy.getBoundingClientRect();
+    const top=wr.bottom-hr.top-wr.height*.12+8, bot=Math.min(sr.bottom-hr.top, cr.top-hr.top-16);   // свободная полоса между буквами и текстом
+    const room=Math.max(60,bot-top);
+    hopA=room*.1*k;
+    const ph=(room-room*.1-room*.12)*k;                           // высота лапки с запасом на прыжок и наклон
+    base=Math.min(ph/S.y,(W*.62*k)/S.x);
+    const cy=top+room*.1+(room*.9)/2;
+    y0=(H/2-cy)*k; floorY=y0-S.y*base/2-.04;
+    g.scale.setScalar(base);
+  }
+  addEventListener('resize',size); size(); setTimeout(size,600); document.fonts&&document.fonts.ready.then(size);
+
+  let mx=0,my=0,drag=null,moved=0,spin=0,vel=0,jumpT=-9,waveT=-9,nextWave=2.5,pokeT=-9,nextPoke=1.2,sp=0,lastF='',lastO='';
   addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-  canvas.addEventListener('pointerdown',e=>{drag=e.clientX;moved=0;canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener('pointermove',e=>{if(drag!==null){const d=e.clientX-drag;moved+=Math.abs(d);vel=d*.01;spin+=vel;drag=e.clientX}});
-  canvas.addEventListener('pointerup',()=>{if(drag!==null&&moved<6) jumpT=clock.getElapsedTime(); drag=null});
-  canvas.style.cursor='pointer';
+  // нажатие/перетаскивание — только по самой лапке
+  const onPaw=e=>{const hr=hero.getBoundingClientRect();const px=e.clientX-hr.left,py=e.clientY-hr.top;const cx=W/2,cy=H/2-g.position.y/k;const rx=S.x*base/2/k,ry=S.y*base/2/k;return ((px-cx)/rx)**2+((py-cy)/ry)**2<1.1 && sp<.05};
+  hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button')||!onPaw(e))return;drag=e.clientX;moved=0});
+  addEventListener('pointermove',e=>{if(drag!==null){const d=e.clientX-drag;moved+=Math.abs(d);vel=d*.01;spin+=vel;drag=e.clientX}});
+  addEventListener('pointerup',()=>{if(drag!==null&&moved<6) jumpT=clock.getElapsedTime(); drag=null});
+  hero.addEventListener('pointermove',e=>{hero.style.cursor=onPaw(e)?'pointer':''});
   const clock=new THREE.Clock(); let visible=true;
-  new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(stage);
-  const ease=x=>x<0?0:x>1?1:x, bump=(x)=>x<=0||x>=1?0:Math.sin(Math.PI*x);
+  new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(hero);
+  const ease=x=>x<0?0:x>1?1:x, bump=x=>x<=0||x>=1?0:Math.sin(Math.PI*x);
   (function loop(){requestAnimationFrame(loop); if(!visible) return;
     const t=clock.getElapsedTime();
+    const p=scrollP(); sp+=(p-sp)*.14; if(Math.abs(p-sp)<.0005) sp=p;
+    const se=sm((sp-.3)/.7);                                         // фаза полёта — только когда надпись и текст уже ушли
     if(drag===null){vel*=.95;spin+=vel}
-    // «моргание»: подушечки по очереди подмигивают; «привет»: лапка машет
     if(t>nextPoke){pokeT=t;nextPoke=t+3.2+Math.random()*2}
     if(t>nextWave){waveT=t;nextWave=t+7+Math.random()*3}
-    const jt=(t-jumpT)/1.1, wt=(t-waveT)/1.6;
-    const jumping=jt>=0&&jt<1;
-    // прыжок по нажатию: присед → взлёт с оборотом → приземление
+    const jt=(t-jumpT)/1.1, wt=(t-waveT)/1.6, jumping=jt>=0&&jt<1;
     const hop=jumping?Math.max(0,Math.sin(Math.PI*ease((jt-.15)/.7))):0;
     const squash=jumping?(jt<.15?-bump(jt/.3)*.18:jt>.85?-bump((jt-.85)/.3)*.14:hop*.08):0;
-    g.position.y=Math.sin(t*1.1)*.08+hop*.4;
-    // переход при прокрутке: лапка разворачивается, приближается и размывается — в пределах своей зоны, не заходя на текст
-    const hr=heroEl.getBoundingClientRect(); const sp0=Math.min(1,Math.max(0,-hr.top/(hr.height*.75))); sp+=(sp0-sp)*.12;
-    g.position.z=sp*1.1;
-    const bl=(sp*9).toFixed(1), op=(1-sp*.85).toFixed(2); if(bl!==lastBl||op!==lastOp){canvas.style.filter=+bl?`blur(${bl}px)`:'';canvas.style.opacity=op;lastBl=bl;lastOp=op}
+    const calm=1-se;
+    g.position.y=(y0*(1-se))+(Math.sin(t*1.1)*.05+hop*hopA)*calm;
+    cam.position.z=CZ*(1-se*.6);
     body.scale.set(1-squash*.6,1+squash,1-squash*.6);
-    const wave=wt>=0&&wt<1?Math.sin(wt*Math.PI*4)*.32*bump(wt):0;
-    // взгляд за курсором/пальцем
-    g.rotation.y+=((Math.sin(t*.5)*.25+spin+mx*1.1+(jumping?ease((jt-.15)/.7)*Math.PI*2:0)+sp*Math.PI*.9)-g.rotation.y)*(jumping?.25:.08);
-    g.rotation.x+=((-.12+my*.8)-g.rotation.x)*.08;
-    g.rotation.z+=((wave-mx*.15)-g.rotation.z)*.15;
+    const wave=wt>=0&&wt<1?Math.sin(wt*Math.PI*4)*.28*bump(wt):0;
+    g.rotation.y+=((Math.sin(t*.5)*.25*calm+spin+mx*1.1*calm+(jumping?ease((jt-.15)/.7)*Math.PI*2:0)+se*Math.PI*1.2)-g.rotation.y)*(jumping?.25:.1);
+    g.rotation.x+=((-.12+my*.6*calm-se*.25)-g.rotation.x)*.08;
+    g.rotation.z+=((wave*calm-mx*.12*calm)-g.rotation.z)*.15;
     const breath=1+Math.sin(t*2.2)*.025;
     parts.forEach(o=>{
       if(o.toe){
-        const pk=bump(((t-pokeT)-o.i*.09)/.32);           // подмигивание по очереди
+        const pk=bump(((t-pokeT)-o.i*.09)/.32);
         const wv=wt>=0&&wt<1?Math.sin(wt*Math.PI*6-o.i*.9)*.06*bump(wt):0;
-        const spread=jumping?hop*.22:0;                     // пальцы растопыриваются в прыжке
+        const spread=(jumping?hop*.22:0)+se*.12;
         o.p.position.copy(o.home).addScaledVector(o.dir,spread+pk*.05+wv);
         o.p.position.z=pk*.25;
-        const k=1+pk*.16+Math.sin(t*2.2+o.i*.7)*.02; o.p.scale.set(k,k,k);
+        const kk=1+pk*.16+Math.sin(t*2.2+o.i*.7)*.02; o.p.scale.set(kk,kk,kk);
         o.p.rotation.z=wv*2;
-      } else {
-        o.p.scale.set(breath,breath*(1-squash*.3),1);
-      }
+      } else o.p.scale.set(breath,breath*(1-squash*.3),1);
     });
+    const f=se>.3?`blur(${((se-.3)/.7*12).toFixed(1)}px)`:'', o=(1-Math.max(0,(se-.72)/.28)).toFixed(3);
+    if(f!==lastF){canvas.style.filter=f;lastF=f} if(o!==lastO){canvas.style.opacity=o;floor.style.opacity=(1-se).toFixed(3);lastO=o}
+    renderer.clear();
+    // отражение на «полу», как у надписи
+    const ro=.11*(1-sm(sp/.15));
+    if(ro>.005){
+      const py=g.position.y,rx=g.rotation.x,rz=g.rotation.z;
+      g.position.y=floorY-(py-floorY)*.45; g.scale.y=-base*.45; g.rotation.x=-rx; g.rotation.z=-rz;
+      refl.opacity=ro; scene.overrideMaterial=refl; renderer.render(scene,cam); scene.overrideMaterial=null;
+      g.position.y=py; g.scale.y=base; g.rotation.x=rx; g.rotation.z=rz;
+    }
     renderer.render(scene,cam);
   })();
 }catch(e){stage.classList.add('nogl')}
