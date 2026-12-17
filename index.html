@@ -203,9 +203,9 @@ section{position:relative}
 .bowl:hover img{transform:scale(1.04)}
 
 /* about */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px 64px;align-items:center}
 .about p{font-size:19px;line-height:1.5;color:#a1a1a6}
-.about p+p{margin-top:18px}
+
 .mo{font-size:clamp(120px,18vw,240px);font-weight:700;letter-spacing:-.07em;line-height:.8;color:var(--red)}
 
 /* finale */
@@ -484,7 +484,7 @@ footer{background:var(--bg2);font-size:12px;color:var(--ink2);padding:40px 0 60p
 .navcart b{animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 4px rgba(208,18,27,.25)}}
 /* мигающий курсор у логотипа — фирменная деталь портфолио */
-.nav .logo sup::after{content:"";display:inline-block;width:5px;height:11px;background:var(--logo);margin-left:3px;vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+
 @keyframes blink{50%{opacity:0}}
 
 /* ===== cart ===== */
@@ -841,12 +841,10 @@ body.co-lock{overflow:hidden}
       <div class="rv">
         <div class="eyebrow">О бренде</div>
         <h2 class="h-l" data-k="about.title"></h2>
-        <div class="mo grad" style="margin-top:40px">Mo.</div>
       </div>
-      <div class="rv d1">
-        <p data-k="about.text"></p>
-        <p data-k="about.story"></p>
-      </div>
+      <div class="rv d1"><p data-k="about.text"></p></div>
+      <div class="rv"><div class="mo grad">Mo.</div></div>
+      <div class="rv d1"><p data-k="about.story"></p></div>
     </div>
   </section>
 
