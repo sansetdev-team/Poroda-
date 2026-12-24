@@ -162,7 +162,7 @@
     "abroadText": "Карты иностранных банков не принимаются онлайн — напишите нам в Telegram, подберём удобный способ оплаты. Paying from abroad? Message us on Telegram."
   },
   "orders": {
-    "endpoint": ""
+    "endpoint": "https://script.google.com/macros/s/AKfycbxuWB31CtPxw84YF_uBpTbCafCvYZE529k3eE0X5dxN_L78k-KzA-kAXtHtZepZ6m_9/exec"
   },
   "en": {
     "hero": {
