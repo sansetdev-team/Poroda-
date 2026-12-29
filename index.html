@@ -1277,7 +1277,7 @@ function openCheckout(){
   const en=LANG==='en';
   $('#coAgreeTxt').innerHTML=(en?'I agree to the ':'Согласен(на) с ')+(P.offerUrl?`<a href="${esc(P.offerUrl)}" target="_blank" rel="noopener">${en?'terms of sale':'условиями оферты'}</a>`:(en?'order terms':'условиями заказа'))+(en?' and the ':' и ')+(P.privacyUrl?`<a href="${esc(P.privacyUrl)}" target="_blank" rel="noopener">${en?'processing of personal data':'обработкой персональных данных'}</a>`:(en?'processing of personal data':'обработкой персональных данных'));
   try{const sv=JSON.parse(localStorage.getItem('poroda_buyer')||'{}');['name','phone','email','tg','city','zip','address'].forEach(k=>{const el=$('#coForm [name='+k+']');if(el&&!el.value&&sv[k])el.value=sv[k]})}catch(e){}
-  const live=!!P.endpoint;
+  const live=!!(P.endpoint&&priceNum());
   $('#coPay').dataset.live=live?'1':'';
   $('#coFootNote').textContent=live?t('Вы перейдёте на защищённую страницу оплаты ЮKassa'):(D.orders?.endpoint?'':t('Онлайн-оплата скоро заработает — пока заказ уйдёт нам в Telegram'));
   $('#coErr').textContent=''; $$('#coForm .bad').forEach(x=>x.classList.remove('bad'));
